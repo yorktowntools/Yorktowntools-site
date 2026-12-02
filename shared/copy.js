@@ -108,6 +108,7 @@ export const CATEGORIES = [
   { name: "Portable power (Jackery)", path: "/portable-power.html" },
   { name: "Measuring and layout", path: "/Measuring%20tools.html" },
   { name: "Bits, blades, and abrasives", path: "/Bits-blades.html" },
+  { name: "Fasteners", path: "/Fasteners.html" },
   { name: "Storage and organization", path: "/Storage-organization.html" },
   { name: "Safety and PPE", path: "/Safety-PPE.html" },
   { name: "Ladders (Werner)", path: "/Ladders.html" },
