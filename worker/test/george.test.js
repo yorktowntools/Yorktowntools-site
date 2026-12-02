@@ -63,13 +63,13 @@ test("instant price matches the shelf, and the margin floor blocks a deeper cut"
     rules.matchPercentBelow = 0;
   }
   const firm = priceEntry(catalog.items.find((item) => item.sku === "VICTORY-GLOVE"), 0);
-  assert.equal(paymentOnTop(19.99, rules.cardFeeRate, rules.achFeeRate).card, 20.59);
-  assert.equal(paymentOnTop(19.99, rules.cardFeeRate, rules.achFeeRate).ach, 20.19);
-  assert.equal(firm.estimate, 19.99);
+  assert.equal(paymentOnTop(24.99, rules.cardFeeRate, rules.achFeeRate).card, 25.74);
+  assert.equal(paymentOnTop(24.99, rules.cardFeeRate, rules.achFeeRate).ach, 25.24);
+  assert.equal(firm.estimate, 24.99);
   rules.matchPercentBelow = 5;
   try {
-    const gloves = priceFromShelf({ fixedPrice: true, listPrice: 19.99, source: "A" });
-    assert.equal(gloves.estimate, 19.99);
+    const gloves = priceFromShelf({ fixedPrice: true, listPrice: 24.99, source: "A" });
+    assert.equal(gloves.estimate, 24.99);
     assert.equal(gloves.confirm, false);
   } finally {
     rules.matchPercentBelow = 0;
@@ -279,13 +279,13 @@ test("prompt tells George the rules and the email does not leak them", () => {
     items: [{
       name: "Victory Series drivers gloves",
       qty: 10,
-      estimate: 19.99,
+      estimate: 24.99,
       kind: "listed",
       manufacturerUrl: "https://yorktowntools.com/victory-gloves.html",
       categoryPage: "https://yorktowntools.com/Safety-PPE.html",
     }],
   });
-  assert.match(mail.html, /\$19\.99/);
+  assert.match(mail.html, /\$24\.99/);
   assert.match(mail.text, /Delivery is free with no minimum/);
   assert.doesNotMatch(mail.text, /Zachary will send your bulk pricing/);
   const visible = `${mail.html.replace(/style="[^"]*"/g, "")} ${mail.text}`;
@@ -330,22 +330,22 @@ test("chat prices match the computed quote, not the raw shelf", () => {
   assert.match(reply, /^- /m);
 
   const gloves = replyWithFinalPrices(
-    "1 × Victory Series drivers gloves: $19.99 estimate. Victory Series gloves are listed for a pair. I can prepare a quote for you. Victory Series gloves are $19.99 a pair. We keep them on hand.",
+    "1 × Victory Series drivers gloves: $24.99 estimate. Victory Series gloves are listed for a pair. I can prepare a quote for you. Victory Series gloves are $24.99 a pair. We keep them on hand.",
     [{
       name: "Victory Series drivers gloves",
       sku: "VICTORY-GLOVE",
       qty: 1,
-      estimate: 19.99,
+      estimate: 24.99,
       manufacturerUrl: "https://yorktowntools.com/victory-gloves.html",
       categoryPage: "https://yorktowntools.com/victory-gloves.html",
     }],
   );
-  assert.match(gloves, /\$19\.99 a pair/);
-  assert.match(gloves, /\$20\.59/);
+  assert.match(gloves, /\$24\.99 a pair/);
+  assert.match(gloves, /\$25\.74/);
   assert.match(gloves, /\[Our page\]\(https:\/\/yorktowntools\.com\/victory-gloves\.html\)/);
   assert.doesNotMatch(gloves, /listed for a pair/i);
   assert.doesNotMatch(gloves, /prepare a quote for you/i);
-  assert.equal((gloves.match(/\$19\.99/g) || []).length, 1);
+  assert.equal((gloves.match(/\$24\.99/g) || []).length, 1);
   assert.match(gloves, /No fee by check/);
   assert.match(gloves, /We keep them on hand/);
 
