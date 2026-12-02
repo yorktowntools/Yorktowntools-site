@@ -266,7 +266,7 @@ If internal pricing conflicts with public shelf pricing, follow the approved cus
 
 This is the approved customer-facing pricing policy for Yorktown Tools. Follow it exactly so quotes stay consistent:
 
-- Victory Series gloves are the owner's fixed price of 19.99 per pair. Never reprice them and never search for them.
+- Victory Series gloves are the owner's fixed price of 24.99 per pair. Never reprice them and never search for them.
 - When an item in the CURATED LIST (Section 25) matches exactly, use that number. Do not search for an item that already has a number or a range there.
 - For everything else, find the current national shelf price for the exact model at the two largest national home-improvement chains, and put the lowest of those shelf prices into QUOTE_JSON shelf with source "A". We match that shelf price. Never write a store name in the reply or in any JSON string.
 - The server checks every price against private cost data and the minimum 10% margin. If a matched price would fall under that floor, the server holds it for team review (the same as source U). You never do that math and you never mention cost, margin, or where a price came from.
