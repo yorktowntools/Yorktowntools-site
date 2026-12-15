@@ -1,7 +1,7 @@
 {
   "discountPercent": 0,
   "currency": "USD",
-  "updated": "2026-12-02",
+  "updated": "2026-12-15",
   "readme": "Customer-facing starter list. discountPercent 0 means a listed shelfPrice is matched, not discounted. The real rules (margin, fuel, tax, fees) live in worker/config/rules.js and are applied only on the server. fixedPrice items are the price already printed on the site. Do not put retailer names, cost, or supplier names in this file.",
   "items": [
     {
@@ -160,6 +160,97 @@
       "date": "2026-11-15",
       "confidence": "unsure",
       "notes": "Ask for height and duty rating (Type IA or IAA). Do not invent a price."
+    },
+    {
+      "sku": "JOBOX-CHEST",
+      "model": "Jobox jobsite chest",
+      "name": "Jobox jobsite chest",
+      "aliases": ["jobox", "jobox chest", "jobox box", "jobox jobsite box"],
+      "manufacturer": "Jobox",
+      "manufacturerUrl": "https://www.crescenttool.com/all-tools/storage-material-handling/onsite-storage/onsite-chests",
+      "categoryPage": "https://yorktowntools.com/Storage-organization.html",
+      "source": "needs-model",
+      "date": "2026-12-15",
+      "confidence": "unsure",
+      "notes": "Jobsite chests and boxes. Ask which size."
+    },
+    {
+      "sku": "DIAMOND-BLADES",
+      "model": "Diamond Products blade",
+      "name": "Diamond Products diamond blade",
+      "aliases": ["diamond products blade", "diamond products blades"],
+      "manufacturer": "Diamond Products",
+      "manufacturerUrl": "https://www.diamondproducts.com/product-category/blades/",
+      "categoryPage": "https://yorktowntools.com/Bits-blades.html",
+      "source": "needs-model",
+      "date": "2026-12-15",
+      "confidence": "unsure",
+      "notes": "Diamond blades. Ask which blade."
+    },
+    {
+      "sku": "DIAMOND-CORE-BITS",
+      "model": "Diamond Products core bit",
+      "name": "Diamond Products core bit",
+      "aliases": ["diamond products core bit", "diamond products bits"],
+      "manufacturer": "Diamond Products",
+      "manufacturerUrl": "https://www.diamondproducts.com/product-category/bits/",
+      "categoryPage": "https://yorktowntools.com/Bits-blades.html",
+      "source": "needs-model",
+      "date": "2026-12-15",
+      "confidence": "unsure",
+      "notes": "Core bits. Ask which diameter."
+    },
+    {
+      "sku": "DIAMOND-CORE-DRILLS",
+      "model": "Diamond Products core drill",
+      "name": "Diamond Products core drill",
+      "aliases": ["diamond products core drill", "diamond products drill motor"],
+      "manufacturer": "Diamond Products",
+      "manufacturerUrl": "https://www.diamondproducts.com/product-category/rigs/drill-motors/",
+      "categoryPage": "https://yorktowntools.com/Power-tools.html",
+      "source": "needs-model",
+      "date": "2026-12-15",
+      "confidence": "unsure",
+      "notes": "Core drill motors. Ask which motor."
+    },
+    {
+      "sku": "AEROSMITH-PINS",
+      "model": "Aerosmith drive pin",
+      "name": "Aerosmith drive pin",
+      "aliases": ["aerosmith", "aerosmith fasteners", "aerosmith pin", "aerosmith concrete nail"],
+      "manufacturer": "Aerosmith Fasteners",
+      "manufacturerUrl": "https://www.aerosmithfastening.com/fasteners",
+      "categoryPage": "https://yorktowntools.com/Fasteners.html",
+      "source": "needs-model",
+      "date": "2026-12-15",
+      "confidence": "unsure",
+      "notes": "Concrete pins and drive pins. Ask which pin."
+    },
+    {
+      "sku": "VOLTEC-CORDS",
+      "model": "Voltec extension cord",
+      "name": "Voltec extension cord",
+      "aliases": ["voltec", "voltec cord", "voltec extension cord", "voltec temporary power"],
+      "manufacturer": "Voltec",
+      "manufacturerUrl": "https://voltecindustries.com/collections/extension-cords",
+      "categoryPage": "https://yorktowntools.com/Power-tools.html",
+      "source": "needs-model",
+      "date": "2026-12-15",
+      "confidence": "unsure",
+      "notes": "Extension cords. Ask which gauge and length. Listed on the power tools page because the site has no cords page."
+    },
+    {
+      "sku": "SAFEWAZE",
+      "model": "Safewaze fall protection",
+      "name": "Safewaze fall protection",
+      "aliases": ["safewaze", "safewaze harness", "safewaze lanyard", "safewaze anchor"],
+      "manufacturer": "Safewaze",
+      "manufacturerUrl": "https://safewaze.com/products/",
+      "categoryPage": "https://yorktowntools.com/Safety-PPE.html",
+      "source": "needs-model",
+      "date": "2026-12-15",
+      "confidence": "unsure",
+      "notes": "Harnesses, lanyards, and anchors. Ask which piece."
     }
   ]
 }
