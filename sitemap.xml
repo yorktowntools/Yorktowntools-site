@@ -5,9 +5,22 @@
     <!-- Homepage -->
     <url>
         <loc>https://yorktowntools.com/</loc>
-        <lastmod>2026-11-25</lastmod>
+        <lastmod>2026-12-23</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
+    </url>
+
+    <url>
+        <loc>https://yorktowntools.com/shop.html</loc>
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.95</priority>
+    </url>
+    <url>
+        <loc>https://yorktowntools.com/accounts.html</loc>
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
     </url>
 
     <!-- Main Category Pages -->

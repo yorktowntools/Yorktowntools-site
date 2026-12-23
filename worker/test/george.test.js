@@ -837,7 +837,7 @@ test("a handler exception comes back as a friendly reply", async () => {
 
 test("Jackery quotes the MAP, confirms a thin margin, and shows a pre-order", async () => {
   assert.equal(jackeryCatalog.length, 91);
-  assert.doesNotMatch(JSON.stringify(jackeryCatalog), /privateCost|costSource|power 77/i);
+  assert.doesNotMatch(JSON.stringify(jackeryCatalog), /privateCost|costSource|power 77|shelfPrice|stockNote/i);
   const bare = loadPrivateCosts(JSON.stringify({ "JACKERY-E1000V2": { privateCost: 400 } }));
   assert.equal(bare["JACKERY-E1000V2"].costSource, "dealer");
   const map = priceFromShelf({ shelf: 559, source: "A", privateCost: 400, mapPrice: true });
