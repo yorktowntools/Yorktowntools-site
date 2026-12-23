@@ -29,15 +29,17 @@ test("public catalog is sell-price-only for Victory Series and points at Tekton 
   assert.ok(catalog.quoteBrands.some((brand) => brand.name === "Jackery"));
 });
 
-test("Tekton public catalog is exact MSRP only and has no photos or internal pricing", () => {
+test("Tekton public catalog is exact MSRP with official image filenames and no internal pricing", () => {
   assert.equal(tekton.brand, "Tekton");
   assert.equal(tekton.pricingRule, "MAP_EXACT_MSRP");
+  assert.equal(tekton.imagePrefix, "https://images.tekton.com/assets/");
   assert.equal(tekton.count, 10320);
   assert.equal(tekton.items.length, 10320);
+  assert.ok(Array.isArray(tekton.featuredSkus) && tekton.featuredSkus.length >= 8);
   const skus = new Set();
   for (const row of tekton.items) {
-    assert.equal(row.length, 6);
-    const [sku, name, categoryLabel, group, packaging, msrp] = row;
+    assert.equal(row.length, 7);
+    const [sku, name, categoryLabel, group, packaging, msrp, image] = row;
     assert.ok(sku);
     assert.ok(name);
     assert.ok(categoryLabel);
@@ -45,16 +47,22 @@ test("Tekton public catalog is exact MSRP only and has no photos or internal pri
     assert.ok(packaging);
     assert.equal(typeof msrp, "number");
     assert.ok(msrp > 0);
+    assert.ok(image);
+    assert.doesNotMatch(image, /^https?:/i);
     assert.equal(skus.has(sku), false);
     skus.add(sku);
   }
+  for (const sku of tekton.featuredSkus) assert.equal(skus.has(sku), true);
   assert.equal(tekton.items.find((row) => row[0] === "SKT96300-T")[5], 1615);
-  assert.doesNotMatch(tektonBlob, /privateCost|costSource|gross margin|tekton\.com|Home Depot|Lowe'?s|Yorktown Tools LLC/i);
+  assert.match(tekton.items.find((row) => row[0] === "SKT96300-T")[6], /skt96300/i);
+  assert.doesNotMatch(tektonBlob, /privateCost|costSource|gross margin|Home Depot|Lowe'?s|Yorktown Tools LLC/i);
   assert.equal(tekton.items.some((row) => /in stock|qty on hand/i.test(row[1])), false);
   assert.doesNotMatch(tektonBlob, /—/);
-  assert.doesNotMatch(shopJs, /tekton\.com|cdn\.|hotlink/i);
   assert.match(shopJs, /Add to Local Delivery Order/);
   assert.match(shopJs, /MAP_EXACT_MSRP/);
+  assert.match(shopJs, /loading="lazy"/);
+  assert.match(shopJs, /decoding="async"/);
+  assert.match(shopJs, /Featured Tekton Contractor Picks|featuredSkus/);
 });
 
 test("public Jackery catalog keeps models and drops expired promo prices", () => {

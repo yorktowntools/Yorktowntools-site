@@ -12,6 +12,9 @@ const shopState = {
     query: "",
     brand: "",
     group: "",
+    browseAll: false,
+    featuredSkus: [],
+    imagePrefix: "https://images.tekton.com/assets/",
     searchTimer: 0,
 };
 
@@ -133,8 +136,8 @@ function applyFilters() {
 
 function cardHtml(item) {
     const image = item.image
-        ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy">`
-        : `<div class="sku-card-plain" aria-hidden="true"><span>${escapeHtml(item.brand)}</span></div>`;
+        ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" data-fallback-brand="${escapeHtml(item.brand)}">`
+        : `<div class="sku-image-fallback">${escapeHtml(item.brand)} photo unavailable</div>`;
     const packaging = item.brand === "Tekton" && item.packaging ? `<div class="sku-meta">Packaging: ${escapeHtml(item.packaging)}</div>` : "";
     const variant = item.variant ? ` · ${escapeHtml(item.variant)}` : "";
     return `
@@ -156,12 +159,55 @@ function cardHtml(item) {
     `;
 }
 
+function bindImageFallbacks(root = document) {
+    root.querySelectorAll("img[data-fallback-brand]").forEach((img) => {
+        img.addEventListener("error", () => {
+            const fallback = document.createElement("div");
+            fallback.className = "sku-image-fallback";
+            fallback.textContent = `${img.dataset.fallbackBrand || "Product"} photo unavailable`;
+            img.replaceWith(fallback);
+        }, { once: true });
+    });
+}
+
+function isFeaturedView() {
+    return !shopState.query && !shopState.brand && !shopState.group && !shopState.browseAll;
+}
+
+function renderFeaturedHome() {
+    const home = document.getElementById("featured-home");
+    const results = document.getElementById("results-panel");
+    const victoryGrid = document.getElementById("victory-grid");
+    const featuredGrid = document.getElementById("featured-grid");
+    const categoryCards = document.getElementById("category-cards");
+    if (!home || !results) return;
+    home.hidden = false;
+    results.hidden = true;
+    const victory = shopState.items.filter((item) => item.brand === "Victory Series");
+    const featured = shopState.featuredSkus.map((sku) => shopState.bySku.get(sku)).filter(Boolean);
+    if (victoryGrid) victoryGrid.innerHTML = victory.map(cardHtml).join("");
+    if (featuredGrid) featuredGrid.innerHTML = featured.map(cardHtml).join("");
+    if (categoryCards) {
+        const groups = [...new Set(shopState.items.map((item) => item.group).filter(Boolean))];
+        categoryCards.innerHTML = groups.map((group) => `<button type="button" class="category-card" data-group="${escapeHtml(group)}">${escapeHtml(group)}</button>`).join("");
+    }
+    bindImageFallbacks(home);
+}
+
 function renderCatalog() {
+    const home = document.getElementById("featured-home");
+    const results = document.getElementById("results-panel");
     const grid = document.getElementById("sku-grid");
     const empty = document.getElementById("sku-empty");
     const countEl = document.getElementById("sku-count");
     const moreBtn = document.getElementById("load-more");
     if (!grid) return;
+    if (isFeaturedView()) {
+        renderFeaturedHome();
+        return;
+    }
+    if (home) home.hidden = true;
+    if (results) results.hidden = false;
     applyFilters();
     const items = shopState.filtered;
     if (countEl) {
@@ -177,6 +223,7 @@ function renderCatalog() {
     }
     if (empty) empty.hidden = true;
     grid.innerHTML = items.slice(0, shopState.visible).map(cardHtml).join("");
+    bindImageFallbacks(grid);
     if (moreBtn) moreBtn.hidden = shopState.visible >= items.length;
 }
 
@@ -287,6 +334,9 @@ function normalizeVictory(item) {
 }
 
 function normalizeTekton(payload) {
+    const prefix = payload.imagePrefix || shopState.imagePrefix;
+    shopState.imagePrefix = prefix;
+    shopState.featuredSkus = payload.featuredSkus || [];
     return (payload.items || []).map((row) => {
         const item = {
             sku: row[0],
@@ -295,6 +345,7 @@ function normalizeTekton(payload) {
             group: row[3],
             packaging: row[4],
             bronzePrice: Number(row[5]),
+            image: row[6] ? `${prefix}${row[6]}` : "",
             brand: "Tekton",
             brandId: "tekton",
             category: row[3],
@@ -312,6 +363,7 @@ function readQueryParams() {
     shopState.brand = params.get("brand") || "";
     shopState.group = params.get("group") || "";
     shopState.query = params.get("q") || "";
+    shopState.browseAll = Boolean(shopState.brand || shopState.group || shopState.query || params.get("all"));
     const search = document.getElementById("shop-search");
     if (search && shopState.query) search.value = shopState.query;
 }
@@ -349,10 +401,16 @@ async function bootShop() {
             }
         }
         const tab = event.target.closest("[data-group]");
-        if (tab && tab.classList.contains("category-tab")) {
+        if (tab && (tab.classList.contains("category-tab") || tab.classList.contains("category-card"))) {
             shopState.group = tab.dataset.group || "";
+            shopState.browseAll = !shopState.group;
             shopState.visible = PAGE_SIZE;
             fillFilters();
+            renderCatalog();
+        }
+        if (event.target.id === "browse-all") {
+            shopState.browseAll = true;
+            shopState.visible = PAGE_SIZE;
             renderCatalog();
         }
         if (event.target.id === "load-more") {
@@ -390,6 +448,7 @@ async function bootShop() {
             window.clearTimeout(shopState.searchTimer);
             shopState.searchTimer = window.setTimeout(() => {
                 shopState.query = event.target.value.trim();
+                shopState.browseAll = Boolean(shopState.query);
                 shopState.visible = PAGE_SIZE;
                 renderCatalog();
             }, 160);
@@ -397,6 +456,7 @@ async function bootShop() {
         document.getElementById("shop-brand")?.addEventListener("change", (event) => {
             shopState.brand = event.target.value;
             shopState.group = "";
+            shopState.browseAll = Boolean(shopState.brand);
             shopState.visible = PAGE_SIZE;
             fillFilters();
             renderCatalog();

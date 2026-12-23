@@ -108,11 +108,32 @@
             <select id="shop-brand" aria-label="Filter by brand"></select>
         </div>
         <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Catalog categories"></div>
-        <p id="sku-count" class="sku-count">Loading priced catalog...</p>
 
-        <div id="sku-grid" class="sku-grid"></div>
-        <p id="sku-empty" class="cart-empty" hidden>No priced items match that search or filter. Try All categories, or request a quote and we will price the list.</p>
-        <p class="load-more-wrap"><button type="button" class="btn-secondary" id="load-more" hidden>Load more</button></p>
+        <section id="featured-home" class="featured-home">
+            <div class="featured-block">
+                <h2>Victory Series</h2>
+                <p>House brand drivers gloves at the Bronze commercial price of $24.99.</p>
+                <div id="victory-grid" class="sku-grid"></div>
+            </div>
+            <div class="featured-block">
+                <h2>Featured Tekton Contractor Picks</h2>
+                <p>Popular socket sets, wrench sets, impact sockets, pliers, screwdrivers, and USA-made tools at exact MSRP.</p>
+                <div id="featured-grid" class="sku-grid"></div>
+            </div>
+            <div class="featured-block">
+                <h2>Browse by Category</h2>
+                <p>Open a category to see every matching priced item, 36 at a time.</p>
+                <div id="category-cards" class="category-card-grid"></div>
+                <p class="load-more-wrap"><button type="button" class="btn" id="browse-all">Browse all priced items</button></p>
+            </div>
+        </section>
+
+        <section id="results-panel" hidden>
+            <p id="sku-count" class="sku-count">Loading priced catalog...</p>
+            <div id="sku-grid" class="sku-grid"></div>
+            <p id="sku-empty" class="cart-empty" hidden>No priced items match that search or filter. Try All categories, or request a quote and we will price the list.</p>
+            <p class="load-more-wrap"><button type="button" class="btn-secondary" id="load-more" hidden>Load more</button></p>
+        </section>
 
         <section class="quote-brand-panel" id="quote">
             <h2>Need a Brand Without Posted Prices?</h2>
@@ -189,6 +210,7 @@
         <p>Yorktown, Virginia. Veteran-Owned Small Business</p>
         <p><a href="/accounts.html">Account Tiers</a> | <a href="/privacy.html">Privacy</a></p>
         <p>© Yorktown Tools. All rights reserved.</p>
+        <p class="trademark-line">Tekton® is a registered trademark of Tekton, Inc.</p>
     </footer>
     <script src="/shop.js"></script>
     <script type="module" src="/george/george.js"></script>
