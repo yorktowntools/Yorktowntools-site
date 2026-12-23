@@ -2,11 +2,11 @@
   "currency": "USD",
   "updated": "2026-12-23",
   "priceTier": "bronze",
-  "readme": "Public sell prices only. Victory Series, Pyramex, and Voltec posted numbers are the standard Bronze commercial rate. Tekton posted numbers live in data/tekton-public.json and must stay at exact MSRP. Pyramex posted numbers live in data/pyramex-public.json. Voltec posted numbers live in data/voltec-public.json. Do not put cost, margin, supplier, or distributor details in this file. Add a newly cleared brand by appending brand and item rows. Leave bronzePrice off any SKU that is not cleared for the public site.",
+  "readme": "Public sell prices only. Victory Series, Pyramex, Voltec, FastenMaster, and Aerosmith posted numbers are the standard Bronze commercial rate. Tekton posted numbers live in data/tekton-public.json and must stay at exact MSRP. Jackery posted numbers live in data/jackery-public.json and must stay at exact MSRP. Pyramex posted numbers live in data/pyramex-public.json. Voltec posted numbers live in data/voltec-public.json. FastenMaster posted numbers live in data/fastenmaster-public.json. Aerosmith posted numbers live in data/aerosmith-public.json. Do not put cost, margin, supplier, or vendor details in this file. Add a newly cleared brand by appending brand and item rows. Leave bronzePrice off any SKU that is not cleared for the public site.",
   "notices": {
     "localDelivery": "Local Delivery Only (No Shipping): Free delivery straight to your commercial jobsite, shop, or trailer across Hampton Roads and the Virginia Peninsula. Prices and availability are subject to change.",
     "priceChange": "Prices and availability are subject to change.",
-    "bronzeRate": "Victory Series, Pyramex, and Voltec posted prices reflect our standard Bronze commercial rate. Tekton posted prices are exact MSRP. Silver and Gold account holders receive their account pricing on quotes and invoices, except where a brand requires exact advertised MSRP.",
+    "bronzeRate": "Victory Series, Pyramex, Voltec, FastenMaster, and Aerosmith posted prices reflect our standard Bronze commercial rate. Tekton and Jackery posted prices are exact MSRP. Silver and Gold account holders receive their account pricing on quotes and invoices, except where a brand requires exact advertised MSRP.",
     "voltecCopper": "Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change.",
     "unpricedBrands": "Request a Quote: Not every brand on our 600+ line card shows live pricing online. Send your list to sales@yorktowntools.com or text (757) 940-5171 for fast commercial pricing and free local delivery.",
     "copperVolatility": "Copper Market Note: Copper prices move month to month. Buying cords or temp power in bulk for a jobsite run? Call or text (757) 940-5171 or click Request a Quote to confirm current volume pricing."
@@ -56,6 +56,36 @@
       "pricingRule": "BRONZE",
       "catalogFile": "/data/voltec-public.json",
       "notes": ["copperVolatility"]
+    },
+    {
+      "id": "jackery",
+      "name": "Jackery",
+      "priced": true,
+      "category": "Portable Power",
+      "page": "/shop.html?brand=Jackery",
+      "pricingRule": "MAP_EXACT_MSRP",
+      "catalogFile": "/data/jackery-public.json",
+      "notes": []
+    },
+    {
+      "id": "fastenmaster",
+      "name": "FastenMaster",
+      "priced": true,
+      "category": "Fasteners",
+      "page": "/shop.html?brand=FastenMaster",
+      "pricingRule": "BRONZE",
+      "catalogFile": "/data/fastenmaster-public.json",
+      "notes": []
+    },
+    {
+      "id": "aerosmith",
+      "name": "Aerosmith",
+      "priced": true,
+      "category": "Fasteners",
+      "page": "/shop.html?brand=Aerosmith",
+      "pricingRule": "BRONZE",
+      "catalogFile": "/data/aerosmith-public.json",
+      "notes": []
     }
   ],
   "items": [
@@ -139,7 +169,6 @@
     }
   ],
   "quoteBrands": [
-    { "name": "Jackery", "category": "Portable Power", "page": "/portable-power.html" },
     { "name": "Keson", "category": "Measuring & Layout", "page": "/Measuring tools.html" },
     { "name": "SOLA", "category": "Measuring & Layout", "page": "/Measuring tools.html" },
     { "name": "Milwaukee", "category": "Power Tools", "page": "/Power-tools.html" },

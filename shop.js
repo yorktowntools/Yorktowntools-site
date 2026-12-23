@@ -16,6 +16,9 @@ const shopState = {
     featuredSkus: [],
     pyramexFeaturedSkus: [],
     voltecFeaturedSkus: [],
+    jackeryFeaturedSkus: [],
+    fastenmasterFeaturedSkus: [],
+    aerosmithFeaturedSkus: [],
     voltecCopperNotice: "Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change.",
     imagePrefix: "https://images.tekton.com/assets/",
     searchTimer: 0,
@@ -168,16 +171,41 @@ function categoryBadge(item) {
         "Flextreme Performance Rubber": "HOS",
         "Flextreme Hot Water Performance Rubber": "HOS",
         "Sprinkler Hose": "HOS",
+        "Power Stations": "PWR",
+        "Solar Generators": "SOL",
+        "Red Cross Series": "PWR",
+        "Battery Packs": "BAT",
+        "Solar Panels": "SOL",
+        Timberlok: "TLK",
+        Headlok: "HLK",
+        Ledgerlok: "LLK",
+        Thrulok: "THK",
+        "Carbon Steel Wedge Anchors": "ANC",
+        "304 Stainless Steel Wedge Anchors": "ANC",
+        "316 Stainless Steel Wedge Anchors": "ANC",
+        "Carbon Steel Drop ins": "DRP",
+        "Carbon Steel Sleeve Anchors": "SLV",
     };
-    const fallback = item.brand === "Voltec" ? "Jobsite Power" : "Safety PPE";
-    const code = labels[item.group] || (item.brand === "Voltec" ? "PWR" : "PPE");
-    return `<div class="sku-ppe-badge"><span>${escapeHtml(code)}</span><strong>${escapeHtml(item.group || fallback)}</strong></div>`;
+    const brandFallback = {
+        Voltec: ["PWR", "Jobsite Power"],
+        Jackery: ["PWR", "Portable Power"],
+        FastenMaster: ["FST", "Fasteners"],
+        Aerosmith: ["ANC", "Anchoring"],
+        Pyramex: ["PPE", "Safety PPE"],
+    };
+    const [fallbackCode, fallbackLabel] = brandFallback[item.brand] || ["SKU", item.brand || "Product"];
+    const code = labels[item.group] || fallbackCode;
+    return `<div class="sku-ppe-badge"><span>${escapeHtml(code)}</span><strong>${escapeHtml(item.group || fallbackLabel)}</strong></div>`;
+}
+
+function usesCategoryBadge(brand) {
+    return ["Pyramex", "Voltec", "Jackery", "FastenMaster", "Aerosmith"].includes(brand);
 }
 
 function cardHtml(item) {
     const image = item.image
         ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" data-fallback-brand="${escapeHtml(item.brand)}" data-fallback-group="${escapeHtml(item.group || "")}">`
-        : item.brand === "Pyramex" || item.brand === "Voltec"
+        : usesCategoryBadge(item.brand)
             ? categoryBadge(item)
             : `<div class="sku-image-fallback">${escapeHtml(item.brand)} photo unavailable</div>`;
     const packaging = item.brand === "Tekton" && item.packaging ? `<div class="sku-meta">Packaging: ${escapeHtml(item.packaging)}</div>` : "";
@@ -206,7 +234,7 @@ function cardHtml(item) {
 function bindImageFallbacks(root = document) {
     root.querySelectorAll("img[data-fallback-brand]").forEach((img) => {
         img.addEventListener("error", () => {
-            if ((img.dataset.fallbackBrand || "") === "Pyramex" || (img.dataset.fallbackBrand || "") === "Voltec") {
+            if (usesCategoryBadge(img.dataset.fallbackBrand || "")) {
                 const wrap = document.createElement("div");
                 wrap.innerHTML = categoryBadge({ brand: img.dataset.fallbackBrand, group: img.dataset.fallbackGroup || "" });
                 img.replaceWith(wrap.firstElementChild);
@@ -231,6 +259,9 @@ function renderFeaturedHome() {
     const featuredGrid = document.getElementById("featured-grid");
     const pyramexGrid = document.getElementById("pyramex-featured-grid");
     const voltecGrid = document.getElementById("voltec-featured-grid");
+    const jackeryGrid = document.getElementById("jackery-featured-grid");
+    const fastenmasterGrid = document.getElementById("fastenmaster-featured-grid");
+    const aerosmithGrid = document.getElementById("aerosmith-featured-grid");
     const categoryCards = document.getElementById("category-cards");
     if (!home || !results) return;
     home.hidden = false;
@@ -239,10 +270,16 @@ function renderFeaturedHome() {
     const featured = shopState.featuredSkus.map((sku) => shopState.bySku.get(sku)).filter(Boolean);
     const pyramexFeatured = shopState.pyramexFeaturedSkus.map((sku) => shopState.bySku.get(sku)).filter(Boolean);
     const voltecFeatured = shopState.voltecFeaturedSkus.map((sku) => shopState.bySku.get(sku)).filter(Boolean);
+    const jackeryFeatured = shopState.jackeryFeaturedSkus.map((sku) => shopState.bySku.get(sku)).filter(Boolean);
+    const fastenmasterFeatured = shopState.fastenmasterFeaturedSkus.map((sku) => shopState.bySku.get(sku)).filter(Boolean);
+    const aerosmithFeatured = shopState.aerosmithFeaturedSkus.map((sku) => shopState.bySku.get(sku)).filter(Boolean);
     if (victoryGrid) victoryGrid.innerHTML = victory.map(cardHtml).join("");
     if (pyramexGrid) pyramexGrid.innerHTML = pyramexFeatured.map(cardHtml).join("");
     if (featuredGrid) featuredGrid.innerHTML = featured.map(cardHtml).join("");
     if (voltecGrid) voltecGrid.innerHTML = voltecFeatured.map(cardHtml).join("");
+    if (jackeryGrid) jackeryGrid.innerHTML = jackeryFeatured.map(cardHtml).join("");
+    if (fastenmasterGrid) fastenmasterGrid.innerHTML = fastenmasterFeatured.map(cardHtml).join("");
+    if (aerosmithGrid) aerosmithGrid.innerHTML = aerosmithFeatured.map(cardHtml).join("");
     if (categoryCards) {
         const groups = [...new Set(shopState.items.map((item) => item.group).filter(Boolean))];
         categoryCards.innerHTML = groups.map((group) => `<button type="button" class="category-card" data-group="${escapeHtml(group)}">${escapeHtml(group)}</button>`).join("");
@@ -298,7 +335,7 @@ function fillFilters() {
     }
     const pills = document.getElementById("brand-pills");
     if (pills) {
-        const order = ["Victory Series", "Pyramex", "Tekton", "Voltec"];
+        const order = ["Victory Series", "Tekton", "Pyramex", "Voltec", "Jackery", "FastenMaster", "Aerosmith"];
         pills.innerHTML = [`<button type="button" class="brand-pill${shopState.brand ? "" : " active"}" data-brand="">All Brands</button>`]
             .concat(order.filter((brand) => brands.includes(brand)).map((brand) => `<button type="button" class="brand-pill${shopState.brand === brand ? " active" : ""}" data-brand="${escapeHtml(brand)}">${escapeHtml(brand)}</button>`))
             .join("");
@@ -452,6 +489,30 @@ function normalizeVoltec(payload) {
     });
 }
 
+function normalizePricedBrand(payload, brand, brandId, featuredKey) {
+    if (featuredKey) shopState[featuredKey] = payload.featuredSkus || [];
+    const pricingRule = payload.pricingRule === "MAP_EXACT_MSRP" ? "MAP_EXACT_MSRP" : "BRONZE";
+    return (payload.items || []).map((row) => {
+        const item = {
+            sku: row[0],
+            name: row[1],
+            categoryLabel: row[2],
+            group: row[2],
+            packaging: "",
+            unit: row[3] || "each",
+            bronzePrice: Number(row[4]),
+            image: row[5] ? `${payload.imagePrefix || ""}${row[5]}` : "",
+            brand,
+            brandId,
+            category: row[2],
+            pricingRule,
+            mapCompliant: true,
+        };
+        item.hay = `${item.sku} ${item.brand} ${item.name} ${item.categoryLabel} ${item.group}`.toLowerCase();
+        return item;
+    });
+}
+
 function normalizeTekton(payload) {
     const prefix = payload.imagePrefix || shopState.imagePrefix;
     shopState.imagePrefix = prefix;
@@ -559,18 +620,32 @@ async function bootShop() {
     grid.innerHTML = `<p class="cart-empty">Loading priced catalog...</p>`;
     try {
         readQueryParams();
-        const [catalogResponse, tektonResponse, pyramexResponse, voltecResponse] = await Promise.all([
+        const [catalogResponse, tektonResponse, pyramexResponse, voltecResponse, jackeryResponse, fastenmasterResponse, aerosmithResponse] = await Promise.all([
             fetch("/data/catalog-public.json"),
             fetch("/data/tekton-public.json"),
             fetch("/data/pyramex-public.json"),
             fetch("/data/voltec-public.json"),
+            fetch("/data/jackery-public.json"),
+            fetch("/data/fastenmaster-public.json"),
+            fetch("/data/aerosmith-public.json"),
         ]);
         const catalog = await catalogResponse.json();
         const tekton = tektonResponse.ok ? await tektonResponse.json() : { items: [] };
         const pyramex = pyramexResponse.ok ? await pyramexResponse.json() : { items: [] };
         const voltec = voltecResponse.ok ? await voltecResponse.json() : { items: [] };
+        const jackery = jackeryResponse.ok ? await jackeryResponse.json() : { items: [] };
+        const fastenmaster = fastenmasterResponse.ok ? await fastenmasterResponse.json() : { items: [] };
+        const aerosmith = aerosmithResponse.ok ? await aerosmithResponse.json() : { items: [] };
         if (catalog.notices?.voltecCopper) shopState.voltecCopperNotice = catalog.notices.voltecCopper;
-        const items = [...(catalog.items || []).map(normalizeVictory), ...normalizePyramex(pyramex), ...normalizeTekton(tekton), ...normalizeVoltec(voltec)];
+        const items = [
+            ...(catalog.items || []).map(normalizeVictory),
+            ...normalizePyramex(pyramex),
+            ...normalizeTekton(tekton),
+            ...normalizeVoltec(voltec),
+            ...normalizePricedBrand(jackery, "Jackery", "jackery", "jackeryFeaturedSkus"),
+            ...normalizePricedBrand(fastenmaster, "FastenMaster", "fastenmaster", "fastenmasterFeaturedSkus"),
+            ...normalizePricedBrand(aerosmith, "Aerosmith", "aerosmith", "aerosmithFeaturedSkus"),
+        ];
         shopState.items = items;
         shopState.bySku = new Map(items.map((item) => [item.sku, item]));
         window.__ytCatalog = { ...catalog, items };
