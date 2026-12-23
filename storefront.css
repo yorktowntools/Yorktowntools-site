@@ -65,9 +65,43 @@
 
 .shop-toolbar {
     display: grid;
-    grid-template-columns: 1.6fr 1fr 1fr;
+    grid-template-columns: 1.8fr 1fr;
     gap: 0.8rem;
     margin: 0 0 1.2rem;
+}
+.category-tabs {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.2rem 0 0.9rem;
+    scrollbar-width: thin;
+}
+.category-tab {
+    flex: 0 0 auto;
+    border: 2px solid var(--navy);
+    background: #fff;
+    color: var(--navy);
+    border-radius: 999px;
+    padding: 0.45rem 0.9rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+}
+.category-tab.active, .category-tab:hover {
+    background: var(--navy);
+    color: #fff;
+}
+.sku-count { color: #495057; font-weight: 600; margin: 0 0 0.9rem; }
+.load-more-wrap { text-align: center; margin: 1.2rem 0 0; }
+.sku-card-plain {
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0b1e3f 0%, #16325c 100%);
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.04em;
 }
 .shop-toolbar input, .shop-toolbar select, .cart-form input, .cart-form textarea, .cart-form select {
     width: 100%;

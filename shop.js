@@ -1,7 +1,19 @@
 const CART_KEY = "yorktownDeliveryCart";
 const FORMSPREE = "https://formspree.io/f/xanlvyan";
+const PAGE_SIZE = 36;
 
 const money = (value) => `$${Number(value).toFixed(2)}`;
+
+const shopState = {
+    items: [],
+    bySku: new Map(),
+    filtered: [],
+    visible: PAGE_SIZE,
+    query: "",
+    brand: "",
+    group: "",
+    searchTimer: 0,
+};
 
 function loadCart() {
     try {
@@ -22,6 +34,10 @@ function cartCount(cart = loadCart()) {
     return cart.reduce((sum, line) => sum + Number(line.qty || 0), 0);
 }
 
+function priceLabel(item) {
+    return item.pricingRule === "MAP_EXACT_MSRP" ? "MSRP" : "Bronze";
+}
+
 function addToCart(item, qty = 1) {
     const amount = Math.max(1, Number(qty) || 1);
     const cart = loadCart();
@@ -34,7 +50,9 @@ function addToCart(item, qty = 1) {
             variant: item.variant || "",
             brand: item.brand,
             unit: item.unit || "each",
+            packaging: item.packaging || "",
             bronzePrice: Number(item.bronzePrice),
+            pricingRule: item.pricingRule || "BRONZE",
             qty: amount,
         });
     }
@@ -74,21 +92,21 @@ function renderCart() {
     const cart = loadCart();
     if (!cart.length) {
         mount.innerHTML = `<p class="cart-empty">Your local delivery cart is empty. Add priced items, or send a quote request for any brand on our line card.</p>`;
-        if (totalEl) totalEl.textContent = "Bronze cart total: $0.00";
+        if (totalEl) totalEl.textContent = "Cart total: $0.00";
         return;
     }
     mount.innerHTML = cart.map((line) => `
         <div class="cart-line">
             <div>
                 <strong>${escapeHtml(lineLabel(line))}</strong>
-                <div class="sku-meta">${escapeHtml(line.brand)} · ${money(line.bronzePrice)} Bronze · ${escapeHtml(line.unit)}</div>
+                <div class="sku-meta">${escapeHtml(line.brand)} · ${money(line.bronzePrice)} ${escapeHtml(priceLabel(line))}${line.packaging ? ` · ${escapeHtml(line.packaging)}` : ""} · ${escapeHtml(line.unit)}</div>
             </div>
             <input type="number" min="1" value="${Number(line.qty)}" data-qty-sku="${escapeHtml(line.sku)}" aria-label="Quantity for ${escapeHtml(line.sku)}">
             <div>${money(line.bronzePrice * line.qty)}</div>
             <button type="button" class="cart-remove" data-remove-sku="${escapeHtml(line.sku)}" aria-label="Remove ${escapeHtml(line.sku)}">Remove</button>
         </div>
     `).join("");
-    if (totalEl) totalEl.textContent = `Bronze cart total: ${money(cartTotal(cart))}`;
+    if (totalEl) totalEl.textContent = `Cart total: ${money(cartTotal(cart))}`;
 }
 
 function escapeHtml(value) {
@@ -101,57 +119,89 @@ function escapeHtml(value) {
 
 function matchesQuery(item, query) {
     if (!query) return true;
-    const hay = `${item.sku} ${item.brand} ${item.name} ${item.variant} ${item.category}`.toLowerCase();
-    return query.toLowerCase().split(/\s+/).filter(Boolean).every((part) => hay.includes(part));
+    return query.toLowerCase().split(/\s+/).filter(Boolean).every((part) => item.hay.includes(part));
 }
 
-function renderCatalog(catalog) {
-    const grid = document.getElementById("sku-grid");
-    const empty = document.getElementById("sku-empty");
-    if (!grid) return;
-    const query = (document.getElementById("shop-search")?.value || "").trim();
-    const brand = document.getElementById("shop-brand")?.value || "";
-    const category = document.getElementById("shop-category")?.value || "";
-    const items = (catalog.items || []).filter((item) => {
+function applyFilters() {
+    shopState.filtered = shopState.items.filter((item) => {
         if (item.bronzePrice == null) return false;
-        if (brand && item.brand !== brand) return false;
-        if (category && item.category !== category) return false;
-        return matchesQuery(item, query);
+        if (shopState.brand && item.brand !== shopState.brand) return false;
+        if (shopState.group && item.group !== shopState.group) return false;
+        return matchesQuery(item, shopState.query);
     });
-    if (!items.length) {
-        grid.innerHTML = "";
-        if (empty) empty.hidden = false;
-        return;
-    }
-    if (empty) empty.hidden = true;
-    grid.innerHTML = items.map((item) => `
+}
+
+function cardHtml(item) {
+    const image = item.image
+        ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy">`
+        : `<div class="sku-card-plain" aria-hidden="true"><span>${escapeHtml(item.brand)}</span></div>`;
+    const packaging = item.brand === "Tekton" && item.packaging ? `<div class="sku-meta">Packaging: ${escapeHtml(item.packaging)}</div>` : "";
+    const variant = item.variant ? ` · ${escapeHtml(item.variant)}` : "";
+    return `
         <article class="sku-card">
-            <img src="${escapeHtml(item.image || "/img/opt/yorktown.webp")}" alt="${escapeHtml(item.name)}" loading="lazy">
+            ${image}
             <div class="sku-card-body">
                 <h3>${escapeHtml(item.name)}</h3>
-                <div class="sku-meta">${escapeHtml(item.brand)} · ${escapeHtml(item.variant || "")}</div>
+                <div class="sku-meta">${escapeHtml(item.brand)}${variant}</div>
                 <div class="sku-meta">SKU ${escapeHtml(item.sku)}</div>
-                <div class="sku-price">${money(item.bronzePrice)} <small>Bronze commercial price per ${escapeHtml(item.unit || "each")}</small></div>
+                <div class="sku-meta">${escapeHtml(item.categoryLabel || item.group || item.category || "")}</div>
+                ${packaging}
+                <div class="sku-price">${money(item.bronzePrice)} <small>${item.pricingRule === "MAP_EXACT_MSRP" ? "Exact MSRP" : "Bronze commercial price"} per ${escapeHtml(item.unit || "each")}</small></div>
                 <div class="sku-actions">
                     <input type="number" min="1" value="1" data-add-qty="${escapeHtml(item.sku)}" aria-label="Quantity for ${escapeHtml(item.sku)}">
-                    <button type="button" class="add-cart-btn" data-add-sku="${escapeHtml(item.sku)}">Add to cart</button>
+                    <button type="button" class="add-cart-btn" data-add-sku="${escapeHtml(item.sku)}">Add to Local Delivery Order</button>
                 </div>
             </div>
         </article>
-    `).join("");
+    `;
 }
 
-function fillFilters(catalog) {
+function renderCatalog() {
+    const grid = document.getElementById("sku-grid");
+    const empty = document.getElementById("sku-empty");
+    const countEl = document.getElementById("sku-count");
+    const moreBtn = document.getElementById("load-more");
+    if (!grid) return;
+    applyFilters();
+    const items = shopState.filtered;
+    if (countEl) {
+        countEl.textContent = items.length
+            ? `Showing ${Math.min(shopState.visible, items.length)} of ${items.length} priced items`
+            : "No priced items match that search.";
+    }
+    if (!items.length) {
+        grid.innerHTML = "";
+        if (empty) empty.hidden = false;
+        if (moreBtn) moreBtn.hidden = true;
+        return;
+    }
+    if (empty) empty.hidden = true;
+    grid.innerHTML = items.slice(0, shopState.visible).map(cardHtml).join("");
+    if (moreBtn) moreBtn.hidden = shopState.visible >= items.length;
+}
+
+function fillFilters() {
     const brandSelect = document.getElementById("shop-brand");
-    const categorySelect = document.getElementById("shop-category");
-    const brands = [...new Set((catalog.items || []).map((item) => item.brand).filter(Boolean))].sort();
-    const categories = [...new Set((catalog.items || []).map((item) => item.category).filter(Boolean))].sort();
+    const brands = [...new Set(shopState.items.map((item) => item.brand).filter(Boolean))].sort();
     if (brandSelect) {
         brandSelect.innerHTML = `<option value="">All priced brands</option>` + brands.map((brand) => `<option value="${escapeHtml(brand)}">${escapeHtml(brand)}</option>`).join("");
+        if (shopState.brand) brandSelect.value = shopState.brand;
     }
-    if (categorySelect) {
-        categorySelect.innerHTML = `<option value="">All categories</option>` + categories.map((category) => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`).join("");
-    }
+    const tabs = document.getElementById("category-tabs");
+    if (!tabs) return;
+    const groups = [...new Set(shopState.items.map((item) => item.group).filter(Boolean))];
+    const preferred = ["Safety & PPE", "Hand Drive Sockets", "Impact Sockets", "Wrenches", "Ratchets and Breaker Bars", "Screwdrivers", "Pliers", "Hex Keys", "Organization"];
+    groups.sort((a, b) => {
+        const ai = preferred.indexOf(a);
+        const bi = preferred.indexOf(b);
+        if (ai === -1 && bi === -1) return a.localeCompare(b);
+        if (ai === -1) return 1;
+        if (bi === -1) return -1;
+        return ai - bi;
+    });
+    tabs.innerHTML = [`<button type="button" class="category-tab${shopState.group ? "" : " active"}" data-group="">All categories</button>`]
+        .concat(groups.map((group) => `<button type="button" class="category-tab${shopState.group === group ? " active" : ""}" data-group="${escapeHtml(group)}">${escapeHtml(group)}</button>`))
+        .join("");
 }
 
 function renderQuoteBrands(catalog) {
@@ -164,7 +214,7 @@ function renderQuoteBrands(catalog) {
 
 function cartMessage(form) {
     const cart = loadCart();
-    const lines = cart.map((line) => `${line.qty} x ${lineLabel(line)} at ${money(line.bronzePrice)} Bronze`).join("\n");
+    const lines = cart.map((line) => `${line.qty} x ${lineLabel(line)} at ${money(line.bronzePrice)} ${priceLabel(line)}`).join("\n");
     const requestType = form.request_type.value;
     return [
         `Request type: ${requestType}`,
@@ -180,7 +230,7 @@ function cartMessage(form) {
         "Notes / unpriced brands:",
         form.notes.value || "None",
         "",
-        cart.length ? `Bronze cart total: ${money(cartTotal(cart))}` : "",
+        cart.length ? `Cart total: ${money(cartTotal(cart))}` : "",
     ].filter((line) => line !== "").join("\n");
 }
 
@@ -223,6 +273,49 @@ async function submitCart(event) {
     }
 }
 
+function normalizeVictory(item) {
+    const normalized = {
+        ...item,
+        group: item.category || "Safety & PPE",
+        categoryLabel: item.category || "Safety & PPE",
+        packaging: "",
+        pricingRule: "BRONZE",
+        unit: item.unit || "pair",
+    };
+    normalized.hay = `${normalized.sku} ${normalized.brand} ${normalized.name} ${normalized.variant} ${normalized.category} ${normalized.group}`.toLowerCase();
+    return normalized;
+}
+
+function normalizeTekton(payload) {
+    return (payload.items || []).map((row) => {
+        const item = {
+            sku: row[0],
+            name: row[1],
+            categoryLabel: row[2],
+            group: row[3],
+            packaging: row[4],
+            bronzePrice: Number(row[5]),
+            brand: "Tekton",
+            brandId: "tekton",
+            category: row[3],
+            unit: "each",
+            pricingRule: "MAP_EXACT_MSRP",
+            mapCompliant: true,
+        };
+        item.hay = `${item.sku} ${item.brand} ${item.name} ${item.categoryLabel} ${item.group} ${item.packaging}`.toLowerCase();
+        return item;
+    });
+}
+
+function readQueryParams() {
+    const params = new URLSearchParams(window.location.search);
+    shopState.brand = params.get("brand") || "";
+    shopState.group = params.get("group") || "";
+    shopState.query = params.get("q") || "";
+    const search = document.getElementById("shop-search");
+    if (search && shopState.query) search.value = shopState.query;
+}
+
 async function bootShop() {
     const grid = document.getElementById("sku-grid");
     updateCartChrome();
@@ -239,8 +332,8 @@ async function bootShop() {
 
     document.body.addEventListener("click", (event) => {
         const addBtn = event.target.closest("[data-add-sku]");
-        if (addBtn && window.__ytCatalog) {
-            const item = window.__ytCatalog.items.find((row) => row.sku === addBtn.dataset.addSku);
+        if (addBtn) {
+            const item = shopState.bySku.get(addBtn.dataset.addSku);
             const qtyInput = document.querySelector(`[data-add-qty="${CSS.escape(addBtn.dataset.addSku)}"]`);
             if (item) addToCart(item, qtyInput ? qtyInput.value : 1);
         }
@@ -255,6 +348,17 @@ async function bootShop() {
                 notes.value = `${notes.value ? `${notes.value}\n` : ""}Please quote ${quoteChip.dataset.quoteBrand}.`;
             }
         }
+        const tab = event.target.closest("[data-group]");
+        if (tab && tab.classList.contains("category-tab")) {
+            shopState.group = tab.dataset.group || "";
+            shopState.visible = PAGE_SIZE;
+            fillFilters();
+            renderCatalog();
+        }
+        if (event.target.id === "load-more") {
+            shopState.visible += PAGE_SIZE;
+            renderCatalog();
+        }
     });
 
     document.body.addEventListener("change", (event) => {
@@ -266,16 +370,36 @@ async function bootShop() {
     if (form) form.addEventListener("submit", submitCart);
 
     if (!grid) return;
+    grid.innerHTML = `<p class="cart-empty">Loading priced catalog...</p>`;
     try {
-        const response = await fetch("/data/catalog-public.json");
-        const catalog = await response.json();
-        window.__ytCatalog = catalog;
-        fillFilters(catalog);
+        readQueryParams();
+        const [catalogResponse, tektonResponse] = await Promise.all([
+            fetch("/data/catalog-public.json"),
+            fetch("/data/tekton-public.json"),
+        ]);
+        const catalog = await catalogResponse.json();
+        const tekton = tektonResponse.ok ? await tektonResponse.json() : { items: [] };
+        const items = [...(catalog.items || []).map(normalizeVictory), ...normalizeTekton(tekton)];
+        shopState.items = items;
+        shopState.bySku = new Map(items.map((item) => [item.sku, item]));
+        window.__ytCatalog = { ...catalog, items };
+        fillFilters();
         renderQuoteBrands(catalog);
-        renderCatalog(catalog);
-        document.getElementById("shop-search")?.addEventListener("input", () => renderCatalog(catalog));
-        ["shop-brand", "shop-category"].forEach((id) => {
-            document.getElementById(id)?.addEventListener("change", () => renderCatalog(catalog));
+        renderCatalog();
+        document.getElementById("shop-search")?.addEventListener("input", (event) => {
+            window.clearTimeout(shopState.searchTimer);
+            shopState.searchTimer = window.setTimeout(() => {
+                shopState.query = event.target.value.trim();
+                shopState.visible = PAGE_SIZE;
+                renderCatalog();
+            }, 160);
+        });
+        document.getElementById("shop-brand")?.addEventListener("change", (event) => {
+            shopState.brand = event.target.value;
+            shopState.group = "";
+            shopState.visible = PAGE_SIZE;
+            fillFilters();
+            renderCatalog();
         });
         const banner = document.getElementById("delivery-banner");
         if (banner && catalog.notices?.localDelivery) banner.textContent = catalog.notices.localDelivery;

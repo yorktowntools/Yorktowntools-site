@@ -4,13 +4,13 @@
     <style>:where(img[width][height]){width:auto;height:auto}</style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Shop publicly priced Yorktown Tools items for commercial contractors. Bronze prices, free local delivery across Hampton Roads, and one-click quote requests for 600+ brands.">
+    <meta name="description" content="Shop publicly priced Yorktown Tools items for commercial contractors. Victory Series Bronze prices, Tekton exact MSRP, free local delivery across Hampton Roads, and quote requests for 600+ brands.">
     <meta name="author" content="Zachary Barber">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://yorktowntools.com/shop.html">
     <title>Shop Priced Items | Yorktown Tools</title>
     <meta property="og:title" content="Shop Priced Items | Yorktown Tools">
-    <meta property="og:description" content="Browse Bronze commercial prices, build a local delivery cart, or request a quote for any brand on the Yorktown Tools line card.">
+    <meta property="og:description" content="Browse Victory Series Bronze prices and Tekton exact MSRP, build a local delivery cart, or request a quote for any brand on the Yorktown Tools line card.">
     <meta property="og:url" content="https://yorktowntools.com/shop.html">
     <meta property="og:type" content="website">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -94,7 +94,7 @@
     <main>
         <section class="shop-hero">
             <h1>Priced Catalog for Working Crews</h1>
-            <p>Search posted Bronze prices, add what the job needs, and send a local delivery order or quote request in one pass. Built for commercial contractors, trades, and facilities buyers.</p>
+            <p>Search Victory Series Bronze prices and Tekton exact MSRP, add what the job needs, and send a local delivery order or quote request in one pass. Built for commercial contractors, trades, and facilities buyers.</p>
             <a class="btn" href="#cart">Open Cart</a>
             <a class="btn-secondary" href="/accounts.html" style="margin-left:0.5rem;">See Account Tiers</a>
         </section>
@@ -104,13 +104,15 @@
         </div>
 
         <div class="shop-toolbar">
-            <input id="shop-search" type="search" placeholder="Search SKU, item, brand, or size" aria-label="Search priced catalog">
+            <input id="shop-search" type="search" placeholder="Search SKU or product name" aria-label="Search priced catalog">
             <select id="shop-brand" aria-label="Filter by brand"></select>
-            <select id="shop-category" aria-label="Filter by category"></select>
         </div>
+        <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Catalog categories"></div>
+        <p id="sku-count" class="sku-count">Loading priced catalog...</p>
 
         <div id="sku-grid" class="sku-grid"></div>
-        <p id="sku-empty" class="cart-empty" hidden>No priced items match that search. Request a quote and we will price the list.</p>
+        <p id="sku-empty" class="cart-empty" hidden>No priced items match that search or filter. Try All categories, or request a quote and we will price the list.</p>
+        <p class="load-more-wrap"><button type="button" class="btn-secondary" id="load-more" hidden>Load more</button></p>
 
         <section class="quote-brand-panel" id="quote">
             <h2>Need a Brand Without Posted Prices?</h2>
@@ -121,11 +123,11 @@
 
         <section class="cart-panel" id="cart">
             <h2>Local Delivery Order / Quote Cart</h2>
-            <p class="price-change-note" style="text-align:center;">Prices and availability are subject to change. Posted prices are the Bronze commercial rate. We deliver locally only. We do not ship.</p>
+            <p class="price-change-note" style="text-align:center;">Prices and availability are subject to change. Victory Series prices are the Bronze commercial rate. Tekton prices are exact MSRP. We deliver locally only. We do not ship.</p>
             <div class="cart-layout" style="margin-top:1.2rem;">
                 <div>
                     <div id="cart-lines" class="cart-lines"></div>
-                    <p class="cart-total" id="cart-total">Bronze cart total: $0.00</p>
+                    <p class="cart-total" id="cart-total">Cart total: $0.00</p>
                 </div>
                 <form class="cart-form" id="cart-form">
                     <div>
@@ -174,7 +176,7 @@
             <h2>Local Delivery Only across Hampton Roads</h2>
             <p>Yorktown Tools serves commercial and industrial buyers across Hampton Roads and the Virginia Peninsula: Yorktown, Newport News, Hampton, Williamsburg, Gloucester, Norfolk, Portsmouth, Chesapeake, Virginia Beach, and local military installations and shipyards. We offer strictly local delivery only. We do not ship orders. Delivery is free to your jobsite, shop, or trailer.</p>
             <h2>Pricing and Availability</h2>
-            <p>Prices and availability are subject to change. Posted prices reflect our standard Bronze commercial rate. Silver and Gold account holders receive their account pricing on quotes and invoices.</p>
+            <p>Prices and availability are subject to change. Victory Series posted prices reflect our standard Bronze commercial rate. Tekton posted prices are exact MSRP. Silver and Gold account holders receive their account pricing on quotes and invoices, except where a brand requires exact advertised MSRP.</p>
             <h2>Need a Brand Without Posted Prices?</h2>
             <p>We supply 600+ commercial and industrial brands, including full lines that are not priced online. Send us your part numbers, quantities, or takeoff list and we will send back a commercial quote, usually the same day.</p>
         </section>
