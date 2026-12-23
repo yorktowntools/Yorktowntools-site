@@ -4,10 +4,12 @@ import test from "node:test";
 
 const catalog = JSON.parse(readFileSync(new URL("../../data/catalog-public.json", import.meta.url), "utf8"));
 const tekton = JSON.parse(readFileSync(new URL("../../data/tekton-public.json", import.meta.url), "utf8"));
+const pyramex = JSON.parse(readFileSync(new URL("../../data/pyramex-public.json", import.meta.url), "utf8"));
 const jackery = JSON.parse(readFileSync(new URL("../config/jackery-catalog.json", import.meta.url), "utf8"));
 const shopJs = readFileSync(new URL("../../shop.js", import.meta.url), "utf8");
 const publicBlob = JSON.stringify(catalog);
 const tektonBlob = JSON.stringify(tekton);
+const pyramexBlob = JSON.stringify(pyramex);
 
 test("public catalog is sell-price-only for Victory Series and points at Tekton MSRP data", () => {
   assert.equal(catalog.priceTier, "bronze");
@@ -20,7 +22,9 @@ test("public catalog is sell-price-only for Victory Series and points at Tekton 
     assert.equal(item.margin, undefined);
   }
   assert.ok(catalog.brands.some((brand) => brand.id === "tekton" && brand.priced === true));
+  assert.ok(catalog.brands.some((brand) => brand.id === "pyramex" && brand.priced === true));
   assert.equal(catalog.quoteBrands.some((brand) => brand.name === "Tekton"), false);
+  assert.equal(catalog.quoteBrands.some((brand) => brand.name === "Pyramex"), false);
   assert.doesNotMatch(publicBlob, /privateCost|costSource|gross margin|Home Depot|Lowe'?s|Yorktown Tools LLC/i);
   assert.doesNotMatch(publicBlob, /—/);
   assert.match(catalog.notices.priceChange, /Prices and availability are subject to change/);
@@ -63,6 +67,35 @@ test("Tekton public catalog is exact MSRP with official image filenames and no i
   assert.match(shopJs, /loading="lazy"/);
   assert.match(shopJs, /decoding="async"/);
   assert.match(shopJs, /Featured Tekton Contractor Picks|featuredSkus/);
+});
+
+test("Pyramex public catalog is sell-price-only with no images, cost, or margin fields", () => {
+  assert.equal(pyramex.brand, "Pyramex");
+  assert.equal(pyramex.pricingRule, "BRONZE");
+  assert.equal(pyramex.count, 2322);
+  assert.equal(pyramex.items.length, 2322);
+  assert.ok(Array.isArray(pyramex.featuredSkus) && pyramex.featuredSkus.length >= 6);
+  const skus = new Set();
+  for (const row of pyramex.items) {
+    assert.equal(row.length, 6);
+    const [sku, name, category, series, unit, price] = row;
+    assert.ok(sku);
+    assert.ok(name);
+    assert.ok(category);
+    assert.ok(series);
+    assert.ok(unit);
+    assert.equal(typeof price, "number");
+    assert.ok(price > 0);
+    assert.equal(skus.has(sku), false);
+    skus.add(sku);
+  }
+  for (const sku of pyramex.featuredSkus) assert.equal(skus.has(sku), true);
+  assert.equal(pyramex.items.find((row) => row[0] === "SB5710D")[5], 3.43);
+  assert.doesNotMatch(pyramexBlob, /privateCost|costSource|gross margin|MARGIN|IMAP|20%|Home Depot|Lowe'?s|Yorktown Tools LLC|https?:\/\//i);
+  assert.doesNotMatch(pyramexBlob, /—/);
+  assert.match(shopJs, /pyramex-public\.json/);
+  assert.match(shopJs, /Featured Pyramex PPE Picks|pyramexFeaturedSkus/);
+  assert.match(shopJs, /All Brands/);
 });
 
 test("public Jackery catalog keeps models and drops expired promo prices", () => {

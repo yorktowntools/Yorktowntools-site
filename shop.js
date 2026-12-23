@@ -14,6 +14,7 @@ const shopState = {
     group: "",
     browseAll: false,
     featuredSkus: [],
+    pyramexFeaturedSkus: [],
     imagePrefix: "https://images.tekton.com/assets/",
     searchTimer: 0,
 };
@@ -122,7 +123,10 @@ function escapeHtml(value) {
 
 function matchesQuery(item, query) {
     if (!query) return true;
-    return query.toLowerCase().split(/\s+/).filter(Boolean).every((part) => item.hay.includes(part));
+    const exact = query.trim().toLowerCase();
+    const exactSku = shopState.items.some((row) => row.sku.toLowerCase() === exact);
+    if (exactSku) return item.sku.toLowerCase() === exact;
+    return exact.split(/\s+/).filter(Boolean).every((part) => item.hay.includes(part));
 }
 
 function applyFilters() {
@@ -134,10 +138,29 @@ function applyFilters() {
     });
 }
 
+function ppeBadge(item) {
+    const labels = {
+        Eyewear: "EYE",
+        Gloves: "GLV",
+        "Head Protection": "HAT",
+        Workwear: "HIV",
+        "Hearing Protection": "EAR",
+        Rainwear: "RAN",
+        "Welding Protection": "WLD",
+        Accessories: "ACC",
+        Ergonomics: "ERG",
+        Respirators: "RSP",
+    };
+    const code = labels[item.group] || "PPE";
+    return `<div class="sku-ppe-badge"><span>${escapeHtml(code)}</span><strong>${escapeHtml(item.group || "Safety PPE")}</strong></div>`;
+}
+
 function cardHtml(item) {
-    const image = item.image
-        ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" data-fallback-brand="${escapeHtml(item.brand)}">`
-        : `<div class="sku-image-fallback">${escapeHtml(item.brand)} photo unavailable</div>`;
+    const image = item.brand === "Pyramex"
+        ? ppeBadge(item)
+        : item.image
+            ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" data-fallback-brand="${escapeHtml(item.brand)}">`
+            : `<div class="sku-image-fallback">${escapeHtml(item.brand)} photo unavailable</div>`;
     const packaging = item.brand === "Tekton" && item.packaging ? `<div class="sku-meta">Packaging: ${escapeHtml(item.packaging)}</div>` : "";
     const variant = item.variant ? ` · ${escapeHtml(item.variant)}` : "";
     return `
@@ -179,13 +202,16 @@ function renderFeaturedHome() {
     const results = document.getElementById("results-panel");
     const victoryGrid = document.getElementById("victory-grid");
     const featuredGrid = document.getElementById("featured-grid");
+    const pyramexGrid = document.getElementById("pyramex-featured-grid");
     const categoryCards = document.getElementById("category-cards");
     if (!home || !results) return;
     home.hidden = false;
     results.hidden = true;
     const victory = shopState.items.filter((item) => item.brand === "Victory Series");
     const featured = shopState.featuredSkus.map((sku) => shopState.bySku.get(sku)).filter(Boolean);
+    const pyramexFeatured = shopState.pyramexFeaturedSkus.map((sku) => shopState.bySku.get(sku)).filter(Boolean);
     if (victoryGrid) victoryGrid.innerHTML = victory.map(cardHtml).join("");
+    if (pyramexGrid) pyramexGrid.innerHTML = pyramexFeatured.map(cardHtml).join("");
     if (featuredGrid) featuredGrid.innerHTML = featured.map(cardHtml).join("");
     if (categoryCards) {
         const groups = [...new Set(shopState.items.map((item) => item.group).filter(Boolean))];
@@ -231,13 +257,21 @@ function fillFilters() {
     const brandSelect = document.getElementById("shop-brand");
     const brands = [...new Set(shopState.items.map((item) => item.brand).filter(Boolean))].sort();
     if (brandSelect) {
-        brandSelect.innerHTML = `<option value="">All priced brands</option>` + brands.map((brand) => `<option value="${escapeHtml(brand)}">${escapeHtml(brand)}</option>`).join("");
+        brandSelect.innerHTML = `<option value="">All Brands</option>` + brands.map((brand) => `<option value="${escapeHtml(brand)}">${escapeHtml(brand)}</option>`).join("");
         if (shopState.brand) brandSelect.value = shopState.brand;
+    }
+    const pills = document.getElementById("brand-pills");
+    if (pills) {
+        const order = ["Victory Series", "Pyramex", "Tekton"];
+        pills.innerHTML = [`<button type="button" class="brand-pill${shopState.brand ? "" : " active"}" data-brand="">All Brands</button>`]
+            .concat(order.filter((brand) => brands.includes(brand)).map((brand) => `<button type="button" class="brand-pill${shopState.brand === brand ? " active" : ""}" data-brand="${escapeHtml(brand)}">${escapeHtml(brand)}</button>`))
+            .join("");
     }
     const tabs = document.getElementById("category-tabs");
     if (!tabs) return;
-    const groups = [...new Set(shopState.items.map((item) => item.group).filter(Boolean))];
-    const preferred = ["Safety & PPE", "Hand Drive Sockets", "Impact Sockets", "Wrenches", "Ratchets and Breaker Bars", "Screwdrivers", "Pliers", "Hex Keys", "Organization"];
+    const groupSource = shopState.brand ? shopState.items.filter((item) => item.brand === shopState.brand) : shopState.items;
+    const groups = [...new Set(groupSource.map((item) => item.group).filter(Boolean))];
+    const preferred = ["Safety & PPE", "Eyewear", "Gloves", "Head Protection", "Workwear", "Hearing Protection", "Rainwear", "Welding Protection", "Hand Drive Sockets", "Impact Sockets", "Wrenches", "Ratchets and Breaker Bars", "Screwdrivers", "Pliers", "Hex Keys", "Organization"];
     groups.sort((a, b) => {
         const ai = preferred.indexOf(a);
         const bi = preferred.indexOf(b);
@@ -333,6 +367,29 @@ function normalizeVictory(item) {
     return normalized;
 }
 
+function normalizePyramex(payload) {
+    shopState.pyramexFeaturedSkus = payload.featuredSkus || [];
+    return (payload.items || []).map((row) => {
+        const item = {
+            sku: row[0],
+            name: row[1],
+            categoryLabel: row[2],
+            group: row[2],
+            series: row[3],
+            packaging: "",
+            unit: row[4] || "each",
+            bronzePrice: Number(row[5]),
+            brand: "Pyramex",
+            brandId: "pyramex",
+            category: row[2],
+            pricingRule: "BRONZE",
+            mapCompliant: true,
+        };
+        item.hay = `${item.sku} ${item.brand} ${item.name} ${item.categoryLabel} ${item.series} ${item.group}`.toLowerCase();
+        return item;
+    });
+}
+
 function normalizeTekton(payload) {
     const prefix = payload.imagePrefix || shopState.imagePrefix;
     shopState.imagePrefix = prefix;
@@ -400,6 +457,15 @@ async function bootShop() {
                 notes.value = `${notes.value ? `${notes.value}\n` : ""}Please quote ${quoteChip.dataset.quoteBrand}.`;
             }
         }
+        const brandPill = event.target.closest("[data-brand]");
+        if (brandPill && brandPill.classList.contains("brand-pill")) {
+            shopState.brand = brandPill.dataset.brand || "";
+            shopState.group = "";
+            shopState.browseAll = Boolean(shopState.brand);
+            shopState.visible = PAGE_SIZE;
+            fillFilters();
+            renderCatalog();
+        }
         const tab = event.target.closest("[data-group]");
         if (tab && (tab.classList.contains("category-tab") || tab.classList.contains("category-card"))) {
             shopState.group = tab.dataset.group || "";
@@ -431,13 +497,15 @@ async function bootShop() {
     grid.innerHTML = `<p class="cart-empty">Loading priced catalog...</p>`;
     try {
         readQueryParams();
-        const [catalogResponse, tektonResponse] = await Promise.all([
+        const [catalogResponse, tektonResponse, pyramexResponse] = await Promise.all([
             fetch("/data/catalog-public.json"),
             fetch("/data/tekton-public.json"),
+            fetch("/data/pyramex-public.json"),
         ]);
         const catalog = await catalogResponse.json();
         const tekton = tektonResponse.ok ? await tektonResponse.json() : { items: [] };
-        const items = [...(catalog.items || []).map(normalizeVictory), ...normalizeTekton(tekton)];
+        const pyramex = pyramexResponse.ok ? await pyramexResponse.json() : { items: [] };
+        const items = [...(catalog.items || []).map(normalizeVictory), ...normalizePyramex(pyramex), ...normalizeTekton(tekton)];
         shopState.items = items;
         shopState.bySku = new Map(items.map((item) => [item.sku, item]));
         window.__ytCatalog = { ...catalog, items };
