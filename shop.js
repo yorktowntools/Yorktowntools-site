@@ -15,6 +15,8 @@ const shopState = {
     browseAll: false,
     featuredSkus: [],
     pyramexFeaturedSkus: [],
+    voltecFeaturedSkus: [],
+    voltecCopperNotice: "Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change.",
     imagePrefix: "https://images.tekton.com/assets/",
     searchTimer: 0,
 };
@@ -138,7 +140,7 @@ function applyFilters() {
     });
 }
 
-function ppeBadge(item) {
+function categoryBadge(item) {
     const labels = {
         Eyewear: "EYE",
         Gloves: "GLV",
@@ -150,18 +152,36 @@ function ppeBadge(item) {
         Accessories: "ACC",
         Ergonomics: "ERG",
         Respirators: "RSP",
+        Lighting: "LGT",
+        "Temporary Power": "TMP",
+        "Outdoor 300V Extension Cords": "CRD",
+        "Outdoor 600V Extension Cords": "CRD",
+        "Workbench Cords": "CRD",
+        "Indoor Air Conditioning/Appliance Cords": "CRD",
+        "Power Supply & Range/Dryer Cords": "CRD",
+        "Cord Reels": "REL",
+        Adapters: "ADP",
+        "Wiring Devices": "WIR",
+        "Surge Power Centers": "SRG",
+        "Flexon Water Hoses": "HOS",
+        "Flextreme Professional": "HOS",
+        "Flextreme Performance Rubber": "HOS",
+        "Flextreme Hot Water Performance Rubber": "HOS",
+        "Sprinkler Hose": "HOS",
     };
-    const code = labels[item.group] || "PPE";
-    return `<div class="sku-ppe-badge"><span>${escapeHtml(code)}</span><strong>${escapeHtml(item.group || "Safety PPE")}</strong></div>`;
+    const fallback = item.brand === "Voltec" ? "Jobsite Power" : "Safety PPE";
+    const code = labels[item.group] || (item.brand === "Voltec" ? "PWR" : "PPE");
+    return `<div class="sku-ppe-badge"><span>${escapeHtml(code)}</span><strong>${escapeHtml(item.group || fallback)}</strong></div>`;
 }
 
 function cardHtml(item) {
     const image = item.image
         ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" data-fallback-brand="${escapeHtml(item.brand)}" data-fallback-group="${escapeHtml(item.group || "")}">`
-        : item.brand === "Pyramex"
-            ? ppeBadge(item)
+        : item.brand === "Pyramex" || item.brand === "Voltec"
+            ? categoryBadge(item)
             : `<div class="sku-image-fallback">${escapeHtml(item.brand)} photo unavailable</div>`;
     const packaging = item.brand === "Tekton" && item.packaging ? `<div class="sku-meta">Packaging: ${escapeHtml(item.packaging)}</div>` : "";
+    const copper = item.brand === "Voltec" ? `<div class="sku-copper-note">${escapeHtml(shopState.voltecCopperNotice)}</div>` : "";
     const variant = item.variant ? ` · ${escapeHtml(item.variant)}` : "";
     return `
         <article class="sku-card">
@@ -172,6 +192,7 @@ function cardHtml(item) {
                 <div class="sku-meta">SKU ${escapeHtml(item.sku)}</div>
                 <div class="sku-meta">${escapeHtml(item.categoryLabel || item.group || item.category || "")}</div>
                 ${packaging}
+                ${copper}
                 <div class="sku-price">${money(item.bronzePrice)} <small>${item.pricingRule === "MAP_EXACT_MSRP" ? "Exact MSRP" : "Bronze commercial price"} per ${escapeHtml(item.unit || "each")}</small></div>
                 <div class="sku-actions">
                     <input type="number" min="1" value="1" data-add-qty="${escapeHtml(item.sku)}" aria-label="Quantity for ${escapeHtml(item.sku)}">
@@ -185,9 +206,9 @@ function cardHtml(item) {
 function bindImageFallbacks(root = document) {
     root.querySelectorAll("img[data-fallback-brand]").forEach((img) => {
         img.addEventListener("error", () => {
-            if ((img.dataset.fallbackBrand || "") === "Pyramex") {
+            if ((img.dataset.fallbackBrand || "") === "Pyramex" || (img.dataset.fallbackBrand || "") === "Voltec") {
                 const wrap = document.createElement("div");
-                wrap.innerHTML = ppeBadge({ group: img.dataset.fallbackGroup || "Safety PPE" });
+                wrap.innerHTML = categoryBadge({ brand: img.dataset.fallbackBrand, group: img.dataset.fallbackGroup || "" });
                 img.replaceWith(wrap.firstElementChild);
                 return;
             }
@@ -209,6 +230,7 @@ function renderFeaturedHome() {
     const victoryGrid = document.getElementById("victory-grid");
     const featuredGrid = document.getElementById("featured-grid");
     const pyramexGrid = document.getElementById("pyramex-featured-grid");
+    const voltecGrid = document.getElementById("voltec-featured-grid");
     const categoryCards = document.getElementById("category-cards");
     if (!home || !results) return;
     home.hidden = false;
@@ -216,9 +238,11 @@ function renderFeaturedHome() {
     const victory = shopState.items.filter((item) => item.brand === "Victory Series");
     const featured = shopState.featuredSkus.map((sku) => shopState.bySku.get(sku)).filter(Boolean);
     const pyramexFeatured = shopState.pyramexFeaturedSkus.map((sku) => shopState.bySku.get(sku)).filter(Boolean);
+    const voltecFeatured = shopState.voltecFeaturedSkus.map((sku) => shopState.bySku.get(sku)).filter(Boolean);
     if (victoryGrid) victoryGrid.innerHTML = victory.map(cardHtml).join("");
     if (pyramexGrid) pyramexGrid.innerHTML = pyramexFeatured.map(cardHtml).join("");
     if (featuredGrid) featuredGrid.innerHTML = featured.map(cardHtml).join("");
+    if (voltecGrid) voltecGrid.innerHTML = voltecFeatured.map(cardHtml).join("");
     if (categoryCards) {
         const groups = [...new Set(shopState.items.map((item) => item.group).filter(Boolean))];
         categoryCards.innerHTML = groups.map((group) => `<button type="button" class="category-card" data-group="${escapeHtml(group)}">${escapeHtml(group)}</button>`).join("");
@@ -242,6 +266,12 @@ function renderCatalog() {
     if (results) results.hidden = false;
     applyFilters();
     const items = shopState.filtered;
+    const voltecNotice = document.getElementById("voltec-filter-notice");
+    if (voltecNotice) {
+        const showVoltecNotice = shopState.brand === "Voltec" || (items.length > 0 && items.every((item) => item.brand === "Voltec"));
+        voltecNotice.hidden = !showVoltecNotice;
+        voltecNotice.textContent = shopState.voltecCopperNotice;
+    }
     if (countEl) {
         countEl.textContent = items.length
             ? `Showing ${Math.min(shopState.visible, items.length)} of ${items.length} priced items`
@@ -268,7 +298,7 @@ function fillFilters() {
     }
     const pills = document.getElementById("brand-pills");
     if (pills) {
-        const order = ["Victory Series", "Pyramex", "Tekton"];
+        const order = ["Victory Series", "Pyramex", "Tekton", "Voltec"];
         pills.innerHTML = [`<button type="button" class="brand-pill${shopState.brand ? "" : " active"}" data-brand="">All Brands</button>`]
             .concat(order.filter((brand) => brands.includes(brand)).map((brand) => `<button type="button" class="brand-pill${shopState.brand === brand ? " active" : ""}" data-brand="${escapeHtml(brand)}">${escapeHtml(brand)}</button>`))
             .join("");
@@ -277,7 +307,7 @@ function fillFilters() {
     if (!tabs) return;
     const groupSource = shopState.brand ? shopState.items.filter((item) => item.brand === shopState.brand) : shopState.items;
     const groups = [...new Set(groupSource.map((item) => item.group).filter(Boolean))];
-    const preferred = ["Safety & PPE", "Eyewear", "Gloves", "Head Protection", "Workwear", "Hearing Protection", "Rainwear", "Welding Protection", "Hand Drive Sockets", "Impact Sockets", "Wrenches", "Ratchets and Breaker Bars", "Screwdrivers", "Pliers", "Hex Keys", "Organization"];
+    const preferred = ["Safety & PPE", "Eyewear", "Gloves", "Head Protection", "Workwear", "Hearing Protection", "Rainwear", "Welding Protection", "Outdoor 300V Extension Cords", "Outdoor 600V Extension Cords", "Temporary Power", "Lighting", "Hand Drive Sockets", "Impact Sockets", "Wrenches", "Ratchets and Breaker Bars", "Screwdrivers", "Pliers", "Hex Keys", "Organization"];
     groups.sort((a, b) => {
         const ai = preferred.indexOf(a);
         const bi = preferred.indexOf(b);
@@ -397,6 +427,31 @@ function normalizePyramex(payload) {
     });
 }
 
+function normalizeVoltec(payload) {
+    shopState.voltecFeaturedSkus = payload.featuredSkus || [];
+    if (payload.copperNotice) shopState.voltecCopperNotice = payload.copperNotice;
+    return (payload.items || []).map((row) => {
+        const item = {
+            sku: row[0],
+            name: row[1],
+            categoryLabel: row[2],
+            group: row[2],
+            series: row[3],
+            packaging: "",
+            unit: row[4] || "each",
+            bronzePrice: Number(row[5]),
+            image: row[6] ? `${payload.imagePrefix || ""}${row[6]}` : "",
+            brand: "Voltec",
+            brandId: "voltec",
+            category: row[2],
+            pricingRule: "BRONZE",
+            mapCompliant: true,
+        };
+        item.hay = `${item.sku} ${item.brand} ${item.name} ${item.categoryLabel} ${item.series} ${item.group}`.toLowerCase();
+        return item;
+    });
+}
+
 function normalizeTekton(payload) {
     const prefix = payload.imagePrefix || shopState.imagePrefix;
     shopState.imagePrefix = prefix;
@@ -504,15 +559,18 @@ async function bootShop() {
     grid.innerHTML = `<p class="cart-empty">Loading priced catalog...</p>`;
     try {
         readQueryParams();
-        const [catalogResponse, tektonResponse, pyramexResponse] = await Promise.all([
+        const [catalogResponse, tektonResponse, pyramexResponse, voltecResponse] = await Promise.all([
             fetch("/data/catalog-public.json"),
             fetch("/data/tekton-public.json"),
             fetch("/data/pyramex-public.json"),
+            fetch("/data/voltec-public.json"),
         ]);
         const catalog = await catalogResponse.json();
         const tekton = tektonResponse.ok ? await tektonResponse.json() : { items: [] };
         const pyramex = pyramexResponse.ok ? await pyramexResponse.json() : { items: [] };
-        const items = [...(catalog.items || []).map(normalizeVictory), ...normalizePyramex(pyramex), ...normalizeTekton(tekton)];
+        const voltec = voltecResponse.ok ? await voltecResponse.json() : { items: [] };
+        if (catalog.notices?.voltecCopper) shopState.voltecCopperNotice = catalog.notices.voltecCopper;
+        const items = [...(catalog.items || []).map(normalizeVictory), ...normalizePyramex(pyramex), ...normalizeTekton(tekton), ...normalizeVoltec(voltec)];
         shopState.items = items;
         shopState.bySku = new Map(items.map((item) => [item.sku, item]));
         window.__ytCatalog = { ...catalog, items };

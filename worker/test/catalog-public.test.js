@@ -5,11 +5,14 @@ import test from "node:test";
 const catalog = JSON.parse(readFileSync(new URL("../../data/catalog-public.json", import.meta.url), "utf8"));
 const tekton = JSON.parse(readFileSync(new URL("../../data/tekton-public.json", import.meta.url), "utf8"));
 const pyramex = JSON.parse(readFileSync(new URL("../../data/pyramex-public.json", import.meta.url), "utf8"));
+const voltec = JSON.parse(readFileSync(new URL("../../data/voltec-public.json", import.meta.url), "utf8"));
 const jackery = JSON.parse(readFileSync(new URL("../config/jackery-catalog.json", import.meta.url), "utf8"));
 const shopJs = readFileSync(new URL("../../shop.js", import.meta.url), "utf8");
+const shopHtml = readFileSync(new URL("../../shop.html", import.meta.url), "utf8");
 const publicBlob = JSON.stringify(catalog);
 const tektonBlob = JSON.stringify(tekton);
 const pyramexBlob = JSON.stringify(pyramex);
+const voltecBlob = JSON.stringify(voltec);
 
 test("public catalog is sell-price-only for Victory Series and points at Tekton MSRP data", () => {
   assert.equal(catalog.priceTier, "bronze");
@@ -23,8 +26,11 @@ test("public catalog is sell-price-only for Victory Series and points at Tekton 
   }
   assert.ok(catalog.brands.some((brand) => brand.id === "tekton" && brand.priced === true));
   assert.ok(catalog.brands.some((brand) => brand.id === "pyramex" && brand.priced === true));
+  assert.ok(catalog.brands.some((brand) => brand.id === "voltec" && brand.priced === true));
   assert.equal(catalog.quoteBrands.some((brand) => brand.name === "Tekton"), false);
   assert.equal(catalog.quoteBrands.some((brand) => brand.name === "Pyramex"), false);
+  assert.equal(catalog.quoteBrands.some((brand) => brand.name === "Voltec"), false);
+  assert.equal(catalog.notices.voltecCopper, "Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change.");
   assert.doesNotMatch(publicBlob, /privateCost|costSource|gross margin|Home Depot|Lowe'?s|Yorktown Tools LLC/i);
   assert.doesNotMatch(publicBlob, /—/);
   assert.match(catalog.notices.priceChange, /Prices and availability are subject to change/);
@@ -117,6 +123,57 @@ test("Pyramex public catalog is sell-price-only with official image paths and no
   assert.match(shopJs, /All Brands/);
   assert.match(shopJs, /data-fallback-group/);
   assert.match(shopJs, /payload\.imagePrefix/);
+});
+
+test("Voltec public catalog is sell-price-only with official image paths and the copper notice", () => {
+  assert.equal(voltec.brand, "Voltec");
+  assert.equal(voltec.pricingRule, "BRONZE");
+  assert.equal(voltec.imagePrefix, "https://cdn.shopify.com/s/files/1/0651/3554/2517/");
+  assert.equal(voltec.copperNotice, "Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change.");
+  assert.equal(voltec.count, 243);
+  assert.equal(voltec.items.length, 243);
+  assert.ok(Array.isArray(voltec.featuredSkus) && voltec.featuredSkus.length >= 6);
+  const skus = new Set();
+  let pictured = 0;
+  let unpictured = 0;
+  for (const row of voltec.items) {
+    assert.equal(row.length, 7);
+    const [sku, name, category, subcategory, unit, price, image] = row;
+    assert.ok(sku);
+    assert.ok(name);
+    assert.ok(category);
+    assert.ok(subcategory);
+    assert.ok(unit);
+    assert.equal(typeof price, "number");
+    assert.ok(price > 0);
+    assert.equal(typeof image, "string");
+    if (image) {
+      pictured += 1;
+      assert.doesNotMatch(image, /^https?:/i);
+      assert.match(image, /^(products|files)\//);
+    } else {
+      unpictured += 1;
+    }
+    assert.equal(skus.has(sku), false);
+    skus.add(sku);
+  }
+  assert.equal(pictured, 215);
+  assert.equal(unpictured, 28);
+  for (const sku of voltec.featuredSkus) {
+    assert.equal(skus.has(sku), true);
+    assert.ok(voltec.items.find((row) => row[0] === sku)[6]);
+  }
+  assert.equal(voltec.items.find((row) => row[0] === "01-00039")[5], 4.17);
+  assert.match(voltec.items.find((row) => row[0] === "01-00039")[6], /01-00039/);
+  assert.equal(voltec.items.find((row) => row[0] === "PH5825")[6], "");
+  assert.doesNotMatch(voltecBlob, /privateCost|costSource|gross margin|MARGIN|IMAP|20%|Home Depot|Lowe'?s|Yorktown Tools LLC/i);
+  assert.doesNotMatch(voltecBlob.replaceAll(voltec.imagePrefix, ""), /https?:\/\//i);
+  assert.doesNotMatch(voltecBlob, /—/);
+  assert.match(shopJs, /voltec-public\.json/);
+  assert.match(shopJs, /Featured Voltec Power|voltecFeaturedSkus/);
+  assert.match(shopHtml, /Featured Voltec Power & Lighting Picks/);
+  assert.match(shopHtml, /Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change\./);
+  assert.match(shopJs, /Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change\./);
 });
 
 test("public Jackery catalog keeps models and drops expired promo prices", () => {

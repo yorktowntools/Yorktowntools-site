@@ -42,6 +42,22 @@
     font-size: 0.98rem;
     margin: 0.4rem 0 0;
 }
+.copper-notice {
+    background: #fff8e8;
+    border: 1px solid #ead9a8;
+    color: var(--navy);
+    border-radius: 12px;
+    padding: 0.75rem 0.9rem;
+    margin: 0 0 1rem;
+    font-weight: 600;
+    text-align: center;
+}
+.sku-copper-note {
+    color: #5c4a16;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
 
 .shop-hero, .accounts-hero {
     text-align: center;
