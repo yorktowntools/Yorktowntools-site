@@ -156,10 +156,10 @@ function ppeBadge(item) {
 }
 
 function cardHtml(item) {
-    const image = item.brand === "Pyramex"
-        ? ppeBadge(item)
-        : item.image
-            ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" data-fallback-brand="${escapeHtml(item.brand)}">`
+    const image = item.image
+        ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" data-fallback-brand="${escapeHtml(item.brand)}" data-fallback-group="${escapeHtml(item.group || "")}">`
+        : item.brand === "Pyramex"
+            ? ppeBadge(item)
             : `<div class="sku-image-fallback">${escapeHtml(item.brand)} photo unavailable</div>`;
     const packaging = item.brand === "Tekton" && item.packaging ? `<div class="sku-meta">Packaging: ${escapeHtml(item.packaging)}</div>` : "";
     const variant = item.variant ? ` · ${escapeHtml(item.variant)}` : "";
@@ -185,6 +185,12 @@ function cardHtml(item) {
 function bindImageFallbacks(root = document) {
     root.querySelectorAll("img[data-fallback-brand]").forEach((img) => {
         img.addEventListener("error", () => {
+            if ((img.dataset.fallbackBrand || "") === "Pyramex") {
+                const wrap = document.createElement("div");
+                wrap.innerHTML = ppeBadge({ group: img.dataset.fallbackGroup || "Safety PPE" });
+                img.replaceWith(wrap.firstElementChild);
+                return;
+            }
             const fallback = document.createElement("div");
             fallback.className = "sku-image-fallback";
             fallback.textContent = `${img.dataset.fallbackBrand || "Product"} photo unavailable`;
@@ -379,6 +385,7 @@ function normalizePyramex(payload) {
             packaging: "",
             unit: row[4] || "each",
             bronzePrice: Number(row[5]),
+            image: row[6] ? `${payload.imagePrefix || ""}${row[6]}` : "",
             brand: "Pyramex",
             brandId: "pyramex",
             category: row[2],

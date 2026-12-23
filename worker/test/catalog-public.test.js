@@ -69,16 +69,19 @@ test("Tekton public catalog is exact MSRP with official image filenames and no i
   assert.match(shopJs, /Featured Tekton Contractor Picks|featuredSkus/);
 });
 
-test("Pyramex public catalog is sell-price-only with no images, cost, or margin fields", () => {
+test("Pyramex public catalog is sell-price-only with official image paths and no cost or margin fields", () => {
   assert.equal(pyramex.brand, "Pyramex");
   assert.equal(pyramex.pricingRule, "BRONZE");
+  assert.equal(pyramex.imagePrefix, "https://cdn.shopify.com/s/files/1/0569/0202/5305/");
   assert.equal(pyramex.count, 2322);
   assert.equal(pyramex.items.length, 2322);
   assert.ok(Array.isArray(pyramex.featuredSkus) && pyramex.featuredSkus.length >= 6);
   const skus = new Set();
+  let pictured = 0;
+  let unpictured = 0;
   for (const row of pyramex.items) {
-    assert.equal(row.length, 6);
-    const [sku, name, category, series, unit, price] = row;
+    assert.equal(row.length, 7);
+    const [sku, name, category, series, unit, price, image] = row;
     assert.ok(sku);
     assert.ok(name);
     assert.ok(category);
@@ -86,16 +89,34 @@ test("Pyramex public catalog is sell-price-only with no images, cost, or margin 
     assert.ok(unit);
     assert.equal(typeof price, "number");
     assert.ok(price > 0);
+    assert.equal(typeof image, "string");
+    if (image) {
+      pictured += 1;
+      assert.doesNotMatch(image, /^https?:/i);
+      assert.match(image, /^(products|files)\//);
+    } else {
+      unpictured += 1;
+    }
     assert.equal(skus.has(sku), false);
     skus.add(sku);
   }
-  for (const sku of pyramex.featuredSkus) assert.equal(skus.has(sku), true);
+  assert.equal(pictured, 2196);
+  assert.equal(unpictured, 126);
+  for (const sku of pyramex.featuredSkus) {
+    assert.equal(skus.has(sku), true);
+    assert.ok(pyramex.items.find((row) => row[0] === sku)[6]);
+  }
   assert.equal(pyramex.items.find((row) => row[0] === "SB5710D")[5], 3.43);
-  assert.doesNotMatch(pyramexBlob, /privateCost|costSource|gross margin|MARGIN|IMAP|20%|Home Depot|Lowe'?s|Yorktown Tools LLC|https?:\/\//i);
+  assert.match(pyramex.items.find((row) => row[0] === "SB5710D")[6], /SB5710D/i);
+  assert.equal(pyramex.items.find((row) => row[0] === "GL621CVPL")[6], "");
+  assert.doesNotMatch(pyramexBlob, /privateCost|costSource|gross margin|MARGIN|IMAP|20%|Home Depot|Lowe'?s|Yorktown Tools LLC/i);
+  assert.doesNotMatch(pyramexBlob.replaceAll(pyramex.imagePrefix, ""), /https?:\/\//i);
   assert.doesNotMatch(pyramexBlob, /—/);
   assert.match(shopJs, /pyramex-public\.json/);
   assert.match(shopJs, /Featured Pyramex PPE Picks|pyramexFeaturedSkus/);
   assert.match(shopJs, /All Brands/);
+  assert.match(shopJs, /data-fallback-group/);
+  assert.match(shopJs, /payload\.imagePrefix/);
 });
 
 test("public Jackery catalog keeps models and drops expired promo prices", () => {
