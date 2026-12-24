@@ -84,8 +84,8 @@ const BRANDS = {
         id: "voltec",
         name: "Voltec",
         aliases: ["voltec"],
-        category: "Power & Lighting",
-        categoryPage: "/Power-tools.html",
+        category: "Portable Power",
+        categoryPage: "/portable-power.html",
         blurb: "Extension cords, jobsite power, work lights, and temporary power at the Bronze commercial price.",
         notice: "Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change.",
         hubs: [
@@ -117,7 +117,7 @@ const BRANDS = {
         id: "fastenmaster",
         name: "FastenMaster",
         aliases: ["fastenmaster", "fasten master"],
-        category: "Fasteners & Anchors",
+        category: "Fasteners",
         categoryPage: "/Fasteners.html",
         blurb: "TimberLOK, LedgerLOK, HeadLOK, ThruLOK, FlatLOK, Cortex, and TigerClaw at the Bronze commercial price.",
         notice: "",
@@ -132,7 +132,7 @@ const BRANDS = {
         id: "aerosmith",
         name: "Aerosmith",
         aliases: ["aerosmith"],
-        category: "Fasteners & Anchors",
+        category: "Fasteners",
         categoryPage: "/Fasteners.html",
         blurb: "Wedge anchors, concrete screws, drop-ins, epoxy, and gas tools at the Bronze commercial price.",
         notice: "",
@@ -149,9 +149,9 @@ const BRANDS = {
 const CATEGORY_DIRECTORY = [
     { id: "safety", title: "Safety & PPE", page: "/Safety-PPE.html", image: "/img/opt/safety-glasses.webp", brands: ["pyramex", "victory-series"] },
     { id: "hand-tools", title: "Hand Tools", page: "/precision-hand-tools.html", image: "/img/opt/texton-pics.webp", brands: ["tekton"] },
-    { id: "portable-power", title: "Portable Power", page: "/portable-power.html", image: "/img/opt/jackerypowerstation.webp", brands: ["jackery"] },
-    { id: "power-lighting", title: "Power & Lighting / Cords", page: "/Power-tools.html", image: "/img/opt/battery-packs.webp", brands: ["voltec"] },
-    { id: "fasteners", title: "Fasteners & Anchors", page: "/Fasteners.html", image: "/img/opt/fasteners.webp", brands: ["fastenmaster", "aerosmith"] },
+    { id: "portable-power", title: "Portable Power", page: "/portable-power.html", image: "/img/opt/jackerypowerstation.webp", brands: ["jackery", "voltec"] },
+    { id: "power-lighting", title: "Power Tools", page: "/Power-tools.html", image: "/img/opt/battery-packs.webp", brands: ["voltec"] },
+    { id: "fasteners", title: "Fasteners", page: "/Fasteners.html", image: "/img/opt/fasteners.webp", brands: ["fastenmaster", "aerosmith"] },
 ];
 
 function loadCart() {
@@ -485,6 +485,16 @@ function currentView() {
     return "landing";
 }
 
+function highlightShopNav() {
+    const links = document.querySelectorAll("#main-nav .mobile-nav a");
+    links.forEach((link) => link.classList.remove("active"));
+    const brand = BRANDS[shopState.brandId];
+    if (!brand) return;
+    links.forEach((link) => {
+        if (link.textContent.trim() === brand.category) link.classList.add("active");
+    });
+}
+
 function renderBreadcrumb() {
     const nav = document.getElementById("shop-breadcrumb");
     if (!nav) return;
@@ -500,11 +510,11 @@ function renderBreadcrumb() {
     if (brand) {
         crumbs.push(`<a href="${escapeHtml(brand.categoryPage)}">${escapeHtml(brand.category)}</a>`);
         crumbs.push(hub || shopState.query ? `<a href="${escapeHtml(shopUrl({ hub: "", query: "", series: "" }))}">${escapeHtml(brand.name)}</a>` : `<span>${escapeHtml(brand.name)}</span>`);
-    } else {
-        crumbs.push(`<a href="/shop.html">Shop</a>`);
+    } else if (shopState.query) {
+        crumbs.push(`<span>Search</span>`);
     }
     if (hub) crumbs.push(`<span>${escapeHtml(hub.title)}</span>`);
-    else if (shopState.query) crumbs.push(`<span>Search</span>`);
+    else if (brand && shopState.query) crumbs.push(`<span>Search</span>`);
     nav.hidden = false;
     nav.innerHTML = crumbs.join(`<span class="crumb-sep">/</span>`);
 }
@@ -631,6 +641,7 @@ function renderCatalog() {
     const moreBtn = document.getElementById("load-more");
     const backBtn = document.getElementById("results-back");
     const view = currentView();
+    highlightShopNav();
     renderBreadcrumb();
     if (hero) hero.hidden = view !== "landing" && view !== "search";
     if (home) home.hidden = view !== "landing";
