@@ -371,6 +371,14 @@
             <p>Milwaukee M18/FLEXVOLT, DeWalt 20V/60V, Makita XGT, Bosch drills, saws, impacts & combo kits.<br><strong>Veteran-owned • Free delivery • No minimums</strong></p>
         </section>
 
+        <section class="priced-brand-strip">
+            <h2>Priced brands on this page</h2>
+            <p>Voltec has posted Bronze prices. Open Voltec to browse extension cords, jobsite power, and work lights on Yorktown Tools.</p>
+            <div class="priced-brand-links">
+                <a href="/shop.html?brand=voltec">Voltec: browse categories</a>
+            </div>
+        </section>
+
         <section class="grid">
 
             <!-- Drills & Hammers -->
@@ -497,7 +505,7 @@
                         <option value="https://www.makitatools.com/products/search?searchtext=Charger">Makita Batteries & Chargers</option>
                         <option value="https://www.metabo.com/us/enus/tools/battery-pack-systems/">Metabo Batteries & Chargers</option>
                         <option value="https://www.milwaukeetool.com/products/batteries-and-chargers">Milwaukee Batteries & Chargers</option>
-                        <option value="https://voltecindustries.com/collections/extension-cords">Voltec Extension Cords</option>
+                        <option value="/shop.html?brand=voltec&amp;hub=extension-cords">Voltec Extension Cords</option>
                     </select>
 
                     <div class="custom-section" id="custom-batteries">
@@ -534,7 +542,7 @@
             const normalized = category.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
             const customSection = document.getElementById(`custom-${normalized}`);
 
-            if (select.value.startsWith('http')) {
+            if (select.value.startsWith('http') || select.value.includes('.html')) {
                 window.location.href = select.value;
             } else if (select.value === 'custom') {
                 customSection.style.display = 'block';

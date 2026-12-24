@@ -135,8 +135,10 @@ test("Pyramex public catalog is sell-price-only with official image paths and no
   assert.doesNotMatch(pyramexBlob, /—/);
   assert.match(shopJs, /pyramex-public\.json/);
   assert.match(shopJs, /Featured Pyramex PPE Picks|pyramexFeaturedSkus/);
-  assert.match(shopJs, /All Brands/);
+  assert.match(shopJs, /shop\.html\?brand=/);
   assert.match(shopJs, /data-fallback-group/);
+  assert.match(shopHtml, /Shop by Category/);
+  assert.match(shopHtml, /Shop by Brand/);
   assert.match(shopJs, /payload\.imagePrefix/);
 });
 
@@ -186,7 +188,6 @@ test("Voltec public catalog is sell-price-only with official image paths and the
   assert.doesNotMatch(voltecBlob, /—/);
   assert.match(shopJs, /voltec-public\.json/);
   assert.match(shopJs, /Featured Voltec Power|voltecFeaturedSkus/);
-  assert.match(shopHtml, /Featured Voltec Power & Lighting Picks/);
   assert.match(shopHtml, /Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change\./);
   assert.match(shopJs, /Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change\./);
 });
@@ -244,7 +245,7 @@ test("Jackery public catalog is exact MSRP with official image paths and no cost
   assert.equal(jackeryPublic.items.find((row) => row[0] === "21-0001-000360")[4], 249);
   assert.equal(jackeryPublic.items.find((row) => row[0] === "21-0001-000274")[5], "");
   assert.match(shopJs, /jackery-public\.json/);
-  assert.match(shopHtml, /Featured Jackery Portable Power/);
+  assert.match(shopHtml, /Jackery/);
 });
 
 test("FastenMaster public catalog is sell-price-only with official image paths", () => {
@@ -259,7 +260,7 @@ test("FastenMaster public catalog is sell-price-only with official image paths",
   });
   assert.equal(fastenmaster.items.find((row) => row[0] === "72000")[4], 17.14);
   assert.match(shopJs, /fastenmaster-public\.json/);
-  assert.match(shopHtml, /Featured FastenMaster Structural & Deck Fasteners/);
+  assert.match(shopHtml, /FastenMaster/);
 });
 
 test("Aerosmith public catalog is sell-price-only and keeps photos only when a URL is present", () => {
@@ -276,7 +277,7 @@ test("Aerosmith public catalog is sell-price-only and keeps photos only when a U
   assert.equal(aerosmith.items.find((row) => row[0] === "WAG38214")[5], "");
   assert.equal(aerosmith.items.find((row) => row[0] === "GT38LI")[2], "Gas Tools and Pins");
   assert.match(shopJs, /aerosmith-public\.json/);
-  assert.match(shopHtml, /Featured Aerosmith Anchoring/);
+  assert.match(shopHtml, /Aerosmith/);
   assert.match(shopJs, /Victory Series", "Tekton", "Pyramex", "Voltec", "Jackery", "FastenMaster", "Aerosmith"/);
 });
 

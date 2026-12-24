@@ -37,12 +37,12 @@
     </script>
     <style>
         * { margin:0; padding:0; box-sizing:border-box; }
-        body { font-family: Inter, system-ui, sans-serif; line-height:1.65; color:#212529; background:#fff; }
+        body { font-family: Inter, system-ui, sans-serif; line-height:1.65; color:#212529; background:#f4f6f8; }
         .top-red-banner { background: var(--red); color: #fff; text-align: center; padding: 0.65rem 1rem; font-weight: 700; font-size: clamp(0.78rem, 2.4vw, 1.05rem); }
         .gov-ids-header { background: var(--navy); color: #fff; padding: 0.5rem 0; font-size: 0.87rem; font-weight: 500; }
         .gov-items { display: flex; justify-content: center; gap: 1.6rem; flex-wrap: wrap; padding: 0.45rem 1rem; }
         .gov-items strong { color: #ffeb3b; }
-        .logo-header { text-align: center; padding: 1.5rem 1rem 1rem; }
+        .logo-header { text-align: center; padding: 1.5rem 1rem 1rem; background:#fff; }
         .logo-header img { max-width: 260px; width: 92%; height: auto; }
         nav { background: var(--navy); position: sticky; top: 0; z-index: 1000; }
         .mobile-nav { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0.9rem 0.8rem; gap: 0.75rem; }
@@ -53,7 +53,7 @@
             .mobile-nav a { background: transparent; padding: 0.7rem 1.2rem; font-size: 1rem; }
             .mobile-nav a:hover, .mobile-nav a.active { background: #fff; color: var(--navy); }
         }
-        main { max-width: 1200px; margin: 0 auto; padding: 0 1rem 6rem; }
+        main { max-width: 1200px; margin: 0 auto; padding: 0 1rem 7.5rem; }
         footer { background: var(--navy); color: #fff; text-align: center; padding: 3rem 1rem; margin-top: 3rem; }
         footer a { color: #fff; }
     </style>
@@ -92,74 +92,62 @@
     </nav>
 
     <main>
-        <section class="shop-hero">
-            <h1>Priced Catalog for Working Crews</h1>
-            <p>Search Victory Series, Pyramex, Voltec, FastenMaster, and Aerosmith Bronze prices, plus Tekton and Jackery exact MSRP. Add what the job needs, and send a local delivery order or quote request in one pass. Built for commercial contractors, trades, and facilities buyers.</p>
-            <a class="btn" href="#cart">Open Cart</a>
-            <a class="btn-secondary" href="/accounts.html" style="margin-left:0.5rem;">See Account Tiers</a>
+        <section class="shop-hero shop-hero-landing" id="shop-hero">
+            <p class="shop-kicker">Priced catalog for working crews</p>
+            <h1>Find the brand, then shop the line</h1>
+            <p>Search Victory Series, Pyramex, Voltec, FastenMaster, and Aerosmith Bronze prices, plus Tekton and Jackery exact MSRP. Open a brand to browse the same product families you already know from the manufacturer site.</p>
+            <form class="hero-search" id="hero-search-form" role="search">
+                <input id="shop-search" type="search" placeholder="Search 13,872 commercial SKUs by part number, brand, or product..." aria-label="Search priced catalog">
+                <button class="btn" type="submit">Search</button>
+            </form>
+            <div class="hero-actions">
+                <a class="btn-secondary" href="#cart">Open Cart</a>
+                <a class="btn-secondary" href="/accounts.html">See Account Tiers</a>
+            </div>
         </section>
 
         <div class="local-delivery-banner" id="delivery-banner">
-            <strong>Local Delivery Only (No Shipping):</strong> Free delivery straight to your commercial jobsite, shop, or trailer across Hampton Roads and the Virginia Peninsula. Prices and availability are subject to change.
+            <strong>Local Delivery Only (No Shipping):</strong> Free delivery straight to your commercial jobsite, shop, or trailer across Hampton Roads and the Virginia Peninsula. Bronze commercial pricing on Victory Series, Pyramex, Voltec, FastenMaster, and Aerosmith. Prices and availability are subject to change.
         </div>
 
-        <div class="shop-toolbar">
-            <input id="shop-search" type="search" placeholder="Search SKU or product name" aria-label="Search priced catalog">
-            <select id="shop-brand" aria-label="Filter by brand"></select>
-        </div>
-        <div id="brand-pills" class="brand-pills" role="tablist" aria-label="Brand filter"></div>
-        <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Catalog categories"></div>
+        <nav class="shop-breadcrumb" id="shop-breadcrumb" aria-label="Shop breadcrumb" hidden></nav>
 
         <section id="featured-home" class="featured-home">
-            <div class="featured-block">
-                <h2>Victory Series</h2>
-                <p>House brand drivers gloves at the Bronze commercial price of $24.99.</p>
-                <div id="victory-grid" class="sku-grid"></div>
+            <div class="directory-block">
+                <h2>Shop by Category</h2>
+                <p>Start with the job, then open a priced brand and browse the line the way the manufacturer organizes it.</p>
+                <div id="category-directory" class="directory-grid"></div>
             </div>
-            <div class="featured-block">
-                <h2>Featured Pyramex PPE Picks</h2>
-                <p>Popular safety glasses, cut-resistant gloves, hard hats, and high-vis workwear at the Bronze commercial price.</p>
-                <div id="pyramex-featured-grid" class="sku-grid"></div>
-            </div>
-            <div class="featured-block">
-                <h2>Featured Tekton Contractor Picks</h2>
-                <p>Popular socket sets, wrench sets, impact sockets, pliers, screwdrivers, and USA-made tools at exact MSRP.</p>
-                <div id="featured-grid" class="sku-grid"></div>
-            </div>
-            <div class="featured-block" id="voltec-featured">
-                <h2>Featured Voltec Power & Lighting Picks</h2>
-                <p>Extension cords, jobsite power, work lights, and temporary power at the Bronze commercial price.</p>
-                <p class="copper-notice" id="voltec-featured-notice">Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change.</p>
-                <div id="voltec-featured-grid" class="sku-grid"></div>
-            </div>
-            <div class="featured-block" id="jackery-featured">
-                <h2>Featured Jackery Portable Power</h2>
-                <p>Power stations, solar generators, and Red Cross Series units at exact MSRP.</p>
-                <div id="jackery-featured-grid" class="sku-grid"></div>
-            </div>
-            <div class="featured-block" id="fastenmaster-featured">
-                <h2>Featured FastenMaster Structural & Deck Fasteners</h2>
-                <p>TimberLOK, LedgerLOK, ThruLOK, Cortex, and FlatLOK packs at the Bronze commercial price.</p>
-                <div id="fastenmaster-featured-grid" class="sku-grid"></div>
-            </div>
-            <div class="featured-block" id="aerosmith-featured">
-                <h2>Featured Aerosmith Anchoring</h2>
-                <p>Wedge anchors, drop-in anchors, sleeve anchors, and epoxy at the Bronze commercial price.</p>
-                <div id="aerosmith-featured-grid" class="sku-grid"></div>
-            </div>
-            <div class="featured-block">
-                <h2>Browse by Category</h2>
-                <p>Open a category to see every matching priced item, 36 at a time.</p>
-                <div id="category-cards" class="category-card-grid"></div>
-                <p class="load-more-wrap"><button type="button" class="btn" id="browse-all">Browse all priced items</button></p>
+            <div class="directory-block">
+                <h2>Shop by Brand</h2>
+                <p>These seven brands have posted prices. Every other brand on the line card stays on Request a Quote.</p>
+                <div id="brand-directory" class="brand-directory-grid"></div>
             </div>
         </section>
 
+        <section id="brand-hub" class="brand-hub" hidden>
+            <div class="brand-hub-header" id="brand-hub-header"></div>
+            <p id="brand-hub-notice" class="copper-notice" hidden></p>
+            <form class="hub-search" id="hub-search-form" role="search">
+                <input id="hub-search" type="search" placeholder="Search this brand by part number or product" aria-label="Search this brand">
+                <button class="btn" type="submit">Search</button>
+            </form>
+            <div id="hub-tiles" class="hub-tile-grid"></div>
+        </section>
+
         <section id="results-panel" hidden>
+            <div class="results-toolbar">
+                <button type="button" class="back-link" id="results-back" hidden></button>
+                <form class="hub-search" id="results-search-form" role="search">
+                    <input id="results-search" type="search" placeholder="Search these products" aria-label="Search these products">
+                    <button class="btn" type="submit">Search</button>
+                </form>
+            </div>
+            <div id="series-pills" class="series-pills" hidden></div>
             <p id="voltec-filter-notice" class="copper-notice" hidden>Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change.</p>
             <p id="sku-count" class="sku-count">Loading priced catalog...</p>
             <div id="sku-grid" class="sku-grid"></div>
-            <p id="sku-empty" class="cart-empty" hidden>No priced items match that search or filter. Try All categories, or request a quote and we will price the list.</p>
+            <p id="sku-empty" class="cart-empty" hidden>No priced items match that search or filter. Try another category, or request a quote and we will price the list.</p>
             <p class="load-more-wrap"><button type="button" class="btn-secondary" id="load-more" hidden>Load more</button></p>
         </section>
 
