@@ -294,9 +294,22 @@ function hubItems(brandId = shopState.brandId, hubId = shopState.hub) {
     return brandItems(brandId).filter((item) => itemInHub(item, hub));
 }
 
-function tileImage(items, fallback) {
-    const pictured = items.find((item) => item.image);
-    return pictured?.image || fallback || "";
+function tileImage(items, fallback, prefer) {
+    const pictured = items.filter((item) => item.image);
+    if (prefer) {
+        const preferred = pictured.find((item) => prefer.test(`${item.name} ${item.categoryLabel || ""} ${item.group || ""}`));
+        if (preferred) return preferred.image;
+    }
+    return pictured[0]?.image || fallback || "";
+}
+
+function sortHubProducts(items) {
+    return [...items].sort((a, b) => {
+        const aAccessory = /adapter|replacement|accessor/i.test(a.name) ? 1 : 0;
+        const bAccessory = /adapter|replacement|accessor/i.test(b.name) ? 1 : 0;
+        if (aAccessory !== bAccessory) return aAccessory - bAccessory;
+        return a.name.localeCompare(b.name);
+    });
 }
 
 function formatCount(value) {
@@ -325,14 +338,14 @@ function syncUrl(replace = false) {
 }
 
 function applyFilters() {
-    shopState.filtered = shopState.items.filter((item) => {
+    shopState.filtered = sortHubProducts(shopState.items.filter((item) => {
         if (item.bronzePrice == null) return false;
         if (shopState.brand && item.brand !== shopState.brand) return false;
         if (shopState.hub && !itemInHub(item, hubConfig())) return false;
         if (shopState.group && item.group !== shopState.group) return false;
         if (shopState.series && (item.series || item.categoryLabel || "") !== shopState.series) return false;
         return matchesQuery(item, shopState.query);
-    });
+    }));
 }
 
 function categoryBadge(item) {
@@ -499,7 +512,7 @@ function renderLanding() {
         brandMount.innerHTML = BRAND_ORDER.map((name) => {
             const brand = Object.values(BRANDS).find((row) => row.name === name);
             const items = brandItems(brand.id);
-            const image = tileImage(items, brand.hubs[0]?.fallback || "");
+            const image = tileImage(items, brand.hubs[0]?.fallback || "", /glass|hard hat|glove|socket|wrench|power station|extension cord|timberlok|wedge/i);
             return `
                 <a class="brand-directory-card" href="${escapeHtml(shopUrl({ brandId: brand.id, hub: "", query: "", series: "" }))}">
                     <div class="brand-directory-photo">
@@ -524,7 +537,7 @@ function renderBrandHub() {
     const search = document.getElementById("hub-search");
     if (!brand || !header || !tiles) return;
     const items = brandItems(brand.id);
-    const image = tileImage(items, brand.hubs[0]?.fallback || "");
+    const image = tileImage(items, brand.hubs[0]?.fallback || "", /glass|hard hat|glove|socket|wrench|power station|extension cord|timberlok|wedge/i);
     header.innerHTML = `
         <div class="brand-hub-mark">
             ${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(brand.name)}" loading="eager" decoding="async">` : ""}
@@ -547,7 +560,7 @@ function renderBrandHub() {
     tiles.innerHTML = brand.hubs.map((hub) => {
         const hubRows = items.filter((item) => itemInHub(item, hub));
         if (!hubRows.length) return "";
-        const photo = tileImage(hubRows, hub.fallback || "");
+        const photo = tileImage(hubRows, hub.fallback || "", hub.id === "head-protection" ? /hard hat|ridgeline|helmet|cap style|full brim/i : hub.id === "safety-eyewear" ? /glass|goggle/i : null);
         return `
             <a class="hub-tile" href="${escapeHtml(shopUrl({ hub: hub.id, query: "", series: "" }))}" data-hub="${escapeHtml(hub.id)}">
                 <div class="hub-tile-photo">
