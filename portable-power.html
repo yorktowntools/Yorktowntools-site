@@ -325,43 +325,17 @@
     <nav id="main-nav">
         <div class="mobile-nav">
             <a href="index.html">Home</a>
-            <a href="/accounts.html">Account Tiers</a>
-            <a href="/shop.html#quote">Request a Quote</a>
             <a href="#powerstation">Power Stations</a>
             <a href="#generator">Solar Generators</a>
             <a href="#solar">Solar Panels</a>
             <a href="#battery">Battery Packs</a>
         </div>
     </nav>
-    <div class="storefront-strip">
-        Local Delivery Only (No Shipping) across Hampton Roads.
-        <a href="/shop.html">Priced brands</a>
-        <a href="/accounts.html">Account tiers</a>
-        <a href="/shop.html#quote">Request a Quote</a>
-    </div>
-
 
     <main>
         <section class="hero">
             <h1>Portable Power Solutions for Contractors</h1>
             <p>Portable power stations, solar generators, battery packs, and solar panels for job sites.<br><strong>Free delivery • Veteran-owned</strong></p>
-        </section>
-
-        <section class="priced-brand-strip">
-            <h2>Priced brands in Portable Power</h2>
-            <p>Jackery and Voltec have posted prices. Open a brand to browse power stations, solar generators, cords, and jobsite power on Yorktown Tools.</p>
-            <div class="category-brand-grid">
-                <a class="category-brand-card" href="/shop.html?brand=jackery">
-                    <img src="/img/opt/jackerypowerstation.webp" alt="Jackery portable power station" loading="lazy" decoding="async">
-                    <strong>Jackery</strong>
-                    <span>Browse power stations, solar generators, and accessories</span>
-                </a>
-                <a class="category-brand-card" href="/shop.html?brand=voltec">
-                    <img src="/img/opt/battery-packs.webp" alt="Voltec jobsite power and cords" loading="lazy" decoding="async">
-                    <strong>Voltec</strong>
-                    <span>Browse extension cords, jobsite power, and work lights</span>
-                </a>
-            </div>
         </section>
 
         <section class="grid">
@@ -373,8 +347,9 @@
                     <p>High-capacity, quiet lithium power stations perfect for running tools, lights, and charging on any job site.</p>
                     <select class="tool-select" data-category="Portable Power Stations" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
+                        <option class="priced-brand" value="/shop.html?brand=jackery" style="font-weight:700">Jackery</option>
+                        <option class="priced-brand" value="/shop.html?brand=voltec" style="font-weight:700">Voltec</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="/shop.html?brand=jackery&amp;hub=power-stations">Browse Jackery Power Stations</option>
                     </select>
 
                     <div class="custom-section" id="custom-portable-power-stations">
@@ -394,8 +369,9 @@
                     <p>Complete solar generator kits with panels. Clean, quiet power for extended job site use.</p>
                     <select class="tool-select" data-category="Solar Generators" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
+                        <option class="priced-brand" value="/shop.html?brand=jackery" style="font-weight:700">Jackery</option>
+                        <option class="priced-brand" value="/shop.html?brand=voltec" style="font-weight:700">Voltec</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="/shop.html?brand=jackery&amp;hub=solar">Browse Jackery Solar Generators</option>
                     </select>
 
                     <div class="custom-section" id="custom-solar-generators">
@@ -415,8 +391,9 @@
                     <p>High-efficiency foldable solar panels compatible with major power stations.</p>
                     <select class="tool-select" data-category="Solar Panels" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
+                        <option class="priced-brand" value="/shop.html?brand=jackery" style="font-weight:700">Jackery</option>
+                        <option class="priced-brand" value="/shop.html?brand=voltec" style="font-weight:700">Voltec</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="/shop.html?brand=jackery&amp;hub=solar">Browse Jackery Solar Panels</option>
                     </select>
 
                     <div class="custom-section" id="custom-solar-panels">
@@ -436,8 +413,9 @@
                     <p>Add extra runtime with expansion batteries for longer work days on remote sites.</p>
                     <select class="tool-select" data-category="Battery Packs" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
+                        <option class="priced-brand" value="/shop.html?brand=jackery" style="font-weight:700">Jackery</option>
+                        <option class="priced-brand" value="/shop.html?brand=voltec" style="font-weight:700">Voltec</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="/shop.html?brand=jackery&amp;hub=accessories">Browse Jackery Battery Packs</option>
                     </select>
 
                     <div class="custom-section" id="custom-battery-packs">
@@ -544,6 +522,7 @@
             });
         });
     </script>
+    <script src="/priced-select.js"></script>
     <script type="module" src="/george/george.js"></script>
 </body>
 </html>

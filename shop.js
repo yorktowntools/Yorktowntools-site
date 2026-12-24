@@ -1065,10 +1065,6 @@ async function bootShop() {
         if (search) search.placeholder = `Search ${formatCount(items.length)} commercial SKUs by part number, brand, or product...`;
         renderQuoteBrands(catalog);
         renderCatalog();
-        const banner = document.getElementById("delivery-banner");
-        if (banner && catalog.notices?.localDelivery) {
-            banner.innerHTML = `<strong>Local Delivery Only (No Shipping):</strong> Free delivery straight to your commercial jobsite, shop, or trailer across Hampton Roads and the Virginia Peninsula. Bronze commercial pricing on Victory Series, Pyramex, Voltec, FastenMaster, and Aerosmith. Prices and availability are subject to change.`;
-        }
     } catch (error) {
         grid.innerHTML = `<p class="cart-empty">The priced catalog could not load. Call or text (757) 940-5171 or request a quote.</p>`;
         console.error(error);

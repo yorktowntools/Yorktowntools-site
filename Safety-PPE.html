@@ -347,8 +347,6 @@
     <nav id="main-nav">
         <div class="mobile-nav">
             <a href="index.html">Home</a>
-            <a href="/accounts.html">Account Tiers</a>
-            <a href="/shop.html#quote">Request a Quote</a>
             <a href="#gloves">Work Gloves</a>
             <a href="#eyewear">Safety Glasses</a>
             <a href="#hearing">Hearing Protection</a>
@@ -358,35 +356,11 @@
             <a href="#fall">Fall Protection</a>
         </div>
     </nav>
-    <div class="storefront-strip">
-        Local Delivery Only (No Shipping) across Hampton Roads.
-        <a href="/shop.html">Priced brands</a>
-        <a href="/accounts.html">Account tiers</a>
-        <a href="/shop.html#quote">Request a Quote</a>
-    </div>
-
 
     <main>
         <section class="hero">
             <h1>Safety & PPE for Contractors</h1>
             <p>OSHA/ANSI-compliant gloves, safety glasses, hard hats, hearing protection, respirators, hi-vis, and fall protection.<br><strong>Veteran-owned • Free delivery • No minimums</strong></p>
-        </section>
-
-        <section class="priced-brand-strip">
-            <h2>Priced brands in Safety & PPE</h2>
-            <p>Pyramex and Victory Series have posted prices. Open a brand to browse hard hats, gloves, hi-vis, and the rest of the line on Yorktown Tools.</p>
-            <div class="category-brand-grid">
-                <a class="category-brand-card" href="/shop.html?brand=pyramex">
-                    <img src="/img/opt/safety-glasses.webp" alt="Pyramex safety glasses" loading="lazy" decoding="async">
-                    <strong>Pyramex</strong>
-                    <span>Browse eyewear, gloves, hard hats, hi-vis, and more</span>
-                </a>
-                <a class="category-brand-card" href="/shop.html?brand=victory-series">
-                    <img src="/img/opt/victoryglovescloseup.webp" alt="Victory Series drivers gloves" loading="lazy" decoding="async">
-                    <strong>Victory Series</strong>
-                    <span>Browse drivers gloves</span>
-                </a>
-            </div>
         </section>
 
         <section class="grid">
@@ -400,9 +374,9 @@
                     <p class="popular-note">Choose a brand to view their full catalog, or select "Request Quote / Other Brands" for custom pricing.</p>
                     <select class="tool-select" data-category="Work Gloves" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
-                        <option value="victory-gloves.html">Yorktown Tools Gloves</option>
+                        <option class="priced-brand" value="/shop.html?brand=pyramex" style="font-weight:700">Pyramex</option>
+                        <option class="priced-brand" value="/shop.html?brand=victory-series" style="font-weight:700">Victory Series</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="/shop.html?brand=pyramex&amp;hub=work-gloves">Pyramex Gloves</option>
                         <option value="https://www.3m.com/3M/en_US/p/c/ppe/apparel/work-gloves/">3M Gloves</option>
                         <option value="https://www.ergodyne.com/gloves">Ergodyne Gloves</option>
                         <option value="https://www.mechanix.com/us-en/all-work-gloves/?prefn1=technology&prefv1=High%20Dexterity">Mechanix Work Gloves</option>
@@ -428,8 +402,8 @@
                     <p class="popular-note">Choose a brand to view their full catalog, or select "Request Quote / Other Brands" for custom pricing.</p>
                     <select class="tool-select" data-category="Safety Glasses" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
+                        <option class="priced-brand" value="/shop.html?brand=pyramex" style="font-weight:700">Pyramex</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="/shop.html?brand=pyramex&amp;hub=safety-eyewear">Pyramex Eyewear</option>
                         <option value="https://www.3m.com/3M/en_US/p/c/ppe/eye-protection/glasses/">3M Safety Glasses</option>
                         <option value="https://www.bolle-safety.com/us/safety/protective-eyewear/safety-glasses/">Bollé Safety Glasses</option>
                         <option value="https://www.milwaukeetool.com/products/safety-solutions/personal-protective-equipment/eye-and-face-protection">Milwaukee Eye Protection</option>
@@ -454,8 +428,8 @@
                     <p class="popular-note">Choose a brand to view their full catalog, or select "Request Quote / Other Brands" for custom pricing.</p>
                     <select class="tool-select" data-category="Hearing Protection" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
+                        <option class="priced-brand" value="/shop.html?brand=pyramex" style="font-weight:700">Pyramex</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="/shop.html?brand=pyramex&amp;hub=hearing-protection">Pyramex Hearing Protection</option>
                         <option value="https://www.3m.com/3M/en_US/p/c/ppe/hearing-protection/">3M Hearing Protection</option>
                         <option value="https://www.howardleightshootingsports.com/collections/earplugs-bands">Howard Leight Earplugs</option>
                         <option value="https://www.milwaukeetool.com/products/safety-solutions/personal-protective-equipment/hearing-protection">Milwaukee Hearing Protection</option>
@@ -480,8 +454,8 @@
                     <p class="popular-note">Choose a brand to view their full catalog, or select "Request Quote / Other Brands" for custom pricing.</p>
                     <select class="tool-select" data-category="Hard Hats" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
+                        <option class="priced-brand" value="/shop.html?brand=pyramex" style="font-weight:700">Pyramex</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="/shop.html?brand=pyramex&amp;hub=head-protection">Pyramex Hard Hats</option>
                         <option value="https://liftsafety.com/collections/head-protection">Lift Safety Head Protection</option>
                         <option value="https://us.msasafety.com/Head-Protection/c/112">MSA Head Protection</option>
                         <option value="https://www.milwaukeetool.com/products/safety-solutions/personal-protective-equipment/head-protection">Milwaukee Hard Hats</option>
@@ -506,6 +480,7 @@
                     <p class="popular-note">Choose a brand to view their full catalog, or select "Request Quote / Other Brands" for custom pricing.</p>
                     <select class="tool-select" data-category="Respirators" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
+                        <option class="priced-brand" value="/shop.html?brand=pyramex" style="font-weight:700">Pyramex</option>
                         <option value="custom">Request Quote / Other Brands</option>
                         <option value="https://www.3m.com/3M/en_US/p/c/ppe/respiratory-protection/">3M Respirators</option>
                         <option value="https://www.milwaukeetool.com/products/safety-solutions/personal-protective-equipment/respirators">Milwaukee Respirators</option>
@@ -530,8 +505,8 @@
                     <p class="popular-note">Choose a brand to view their full catalog, or select "Request Quote / Other Brands" for custom pricing.</p>
                     <select class="tool-select" data-category="Hi-Vis Apparel" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
+                        <option class="priced-brand" value="/shop.html?brand=pyramex" style="font-weight:700">Pyramex</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="/shop.html?brand=pyramex&amp;hub=hi-vis-workwear">Pyramex Hi-Vis Workwear</option>
                         <option value="https://www.ergodyne.com/workwear">Ergodyne Hi-Vis & Workwear</option>
                         <option value="https://www.milwaukeetool.com/products/safety-solutions/personal-protective-equipment/high-visibility-safety-vests">Milwaukee Hi-Vis Vests</option>
                     </select>
@@ -555,6 +530,7 @@
                     <p class="popular-note">Choose a brand to view their full catalog, or select "Request Quote / Other Brands" for custom pricing.</p>
                     <select class="tool-select" data-category="Fall Protection" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
+                        <option class="priced-brand" value="/shop.html?brand=pyramex" style="font-weight:700">Pyramex</option>
                         <option value="custom">Request Quote / Other Brands</option>
                         <option value="https://www.3m.com/3M/en_US/p/c/ppe/fall-protection/">3M Fall Protection</option>
                         <option value="https://us.msasafety.com/products/fall-protection">MSA Fall Protection</option>
@@ -661,6 +637,7 @@
             });
         });
     </script>
+    <script src="/priced-select.js"></script>
     <script type="module" src="/george/george.js"></script>
 </body>
 </html>

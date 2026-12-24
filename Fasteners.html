@@ -347,8 +347,6 @@
     <nav id="main-nav">
         <div class="mobile-nav">
             <a href="index.html">Home</a>
-            <a href="/accounts.html">Account Tiers</a>
-            <a href="/shop.html#quote">Request a Quote</a>
             <a href="#structural-screws">Structural Screws</a>
             <a href="#screw-anchors">Screw Anchors</a>
             <a href="#concrete-screws">Concrete Screws</a>
@@ -357,35 +355,11 @@
             <a href="#drywall-screws">Drywall Screws</a>
         </div>
     </nav>
-    <div class="storefront-strip">
-        Local Delivery Only (No Shipping) across Hampton Roads.
-        <a href="/shop.html">Priced brands</a>
-        <a href="/accounts.html">Account tiers</a>
-        <a href="/shop.html#quote">Request a Quote</a>
-    </div>
-
 
     <main>
         <section class="hero">
             <h1>Fasteners for Contractors</h1>
             <p>Structural screws, deck fasteners, concrete anchors, powder-actuated and drywall fasteners, delivered free to the jobsite.</p>
-        </section>
-
-        <section class="priced-brand-strip">
-            <h2>Priced brands in Fasteners</h2>
-            <p>FastenMaster and Aerosmith have posted Bronze prices. Open a brand to browse structural screws, hidden deck fasteners, anchors, and pins on Yorktown Tools.</p>
-            <div class="category-brand-grid">
-                <a class="category-brand-card" href="/shop.html?brand=fastenmaster">
-                    <img src="/img/opt/fasteners.webp" alt="FastenMaster structural and deck fasteners" loading="lazy" decoding="async">
-                    <strong>FastenMaster</strong>
-                    <span>Browse structural screws, hidden deck fasteners, and framing</span>
-                </a>
-                <a class="category-brand-card" href="/shop.html?brand=aerosmith">
-                    <img src="/img/opt/wedge-anchor.webp" alt="Aerosmith anchors" loading="lazy" decoding="async">
-                    <strong>Aerosmith</strong>
-                    <span>Browse wedge anchors, concrete screws, epoxy, and pins</span>
-                </a>
-            </div>
         </section>
 
         <section class="grid">
@@ -398,9 +372,9 @@
                     <p class="popular-note">Choose a brand to view their full catalog, or select "Request Quote / Other Brands" for custom pricing.</p>
                     <select class="tool-select" data-category="Structural Screws & Deck Fasteners" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
+                        <option class="priced-brand" value="/shop.html?brand=fastenmaster" style="font-weight:700">FastenMaster</option>
+                        <option class="priced-brand" value="/shop.html?brand=aerosmith" style="font-weight:700">Aerosmith</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="/shop.html?brand=fastenmaster&amp;hub=structural">FastenMaster Structural Screws</option>
-                        <option value="/shop.html?brand=fastenmaster&amp;hub=hidden-deck">FastenMaster Deck Fasteners</option>
                     </select>
 
                     <div class="custom-section" id="custom-structural-screws-deck-fasteners">
@@ -421,6 +395,8 @@
                     <p class="popular-note">Choose a brand to view their full catalog, or select "Request Quote / Other Brands" for custom pricing.</p>
                     <select class="tool-select" data-category="Screw Anchors" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
+                        <option class="priced-brand" value="/shop.html?brand=fastenmaster" style="font-weight:700">FastenMaster</option>
+                        <option class="priced-brand" value="/shop.html?brand=aerosmith" style="font-weight:700">Aerosmith</option>
                         <option value="custom">Request Quote / Other Brands</option>
                         <option value="https://www.strongtie.com/products/go/anchors/titen-family">Simpson Strong-Tie Titen HD</option>
                     </select>
@@ -443,6 +419,8 @@
                     <p class="popular-note">Choose a brand to view their full catalog, or select "Request Quote / Other Brands" for custom pricing.</p>
                     <select class="tool-select" data-category="Concrete Screws" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
+                        <option class="priced-brand" value="/shop.html?brand=fastenmaster" style="font-weight:700">FastenMaster</option>
+                        <option class="priced-brand" value="/shop.html?brand=aerosmith" style="font-weight:700">Aerosmith</option>
                         <option value="custom">Request Quote / Other Brands</option>
                         <option value="https://www.itwredhead.com/tapcon">Tapcon Concrete Screws</option>
                     </select>
@@ -465,6 +443,8 @@
                     <p class="popular-note">Choose a brand to view their full catalog, or select "Request Quote / Other Brands" for custom pricing.</p>
                     <select class="tool-select" data-category="Wedge & Drop-In Anchors" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
+                        <option class="priced-brand" value="/shop.html?brand=fastenmaster" style="font-weight:700">FastenMaster</option>
+                        <option class="priced-brand" value="/shop.html?brand=aerosmith" style="font-weight:700">Aerosmith</option>
                         <option value="custom">Request Quote / Other Brands</option>
                         <option value="https://www.redheadanchoring.com/Products/Wedge-Anchor/">Red Head Wedge Anchors</option>
                         <option value="https://www.redheadanchoring.com/Products/Drop-In-Anchor/">Red Head Drop-In Anchors</option>
@@ -488,8 +468,9 @@
                     <p class="popular-note">Choose a brand to view their full catalog, or select "Request Quote / Other Brands" for custom pricing.</p>
                     <select class="tool-select" data-category="Powder-Actuated Fasteners" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
+                        <option class="priced-brand" value="/shop.html?brand=fastenmaster" style="font-weight:700">FastenMaster</option>
+                        <option class="priced-brand" value="/shop.html?brand=aerosmith" style="font-weight:700">Aerosmith</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="/shop.html?brand=aerosmith&amp;hub=gas-tools">Aerosmith Drive Pins</option>
                         <option value="https://www.ramset.com/products/fasteners/powder">Ramset Powder-Actuated Pins</option>
                         <option value="https://www.ramset.com/products/accessories/powder-loads">Ramset Powder Loads</option>
                     </select>
@@ -512,6 +493,8 @@
                     <p class="popular-note">Choose a brand to view their full catalog, or select "Request Quote / Other Brands" for custom pricing.</p>
                     <select class="tool-select" data-category="Drywall Screws" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
+                        <option class="priced-brand" value="/shop.html?brand=fastenmaster" style="font-weight:700">FastenMaster</option>
+                        <option class="priced-brand" value="/shop.html?brand=aerosmith" style="font-weight:700">Aerosmith</option>
                         <option value="custom">Request Quote / Other Brands</option>
                         <option value="https://grip-rite.com/product/fasteners/hand-drive/screws/drywall-screws/">Grip-Rite Drywall Screws</option>
                     </select>
@@ -614,6 +597,7 @@
             });
         });
     </script>
+    <script src="/priced-select.js"></script>
     <script type="module" src="/george/george.js"></script>
 </body>
 </html>
