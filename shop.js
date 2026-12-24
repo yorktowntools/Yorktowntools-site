@@ -306,8 +306,8 @@ function tileImage(items, fallback, prefer) {
 
 function productRank(item) {
     const name = item.name || "";
-    if (/adapter|replacement|bracket|accessor/i.test(name)) return 3;
-    if (/hard hat|helmet|ridgeline|full brim|cap style|safety glass|goggle/i.test(name)) return 0;
+    if (/adapt[oe]r|replacement|bracket|accessor|headgear/i.test(name) && !/hard hat -/i.test(name)) return 3;
+    if ((/hard hat|helmet/i.test(name)) && !/bump|adapt/i.test(name)) return 0;
     if (/bump cap/i.test(name)) return 1;
     return 2;
 }
