@@ -21,3 +21,4 @@ exclude:
   - worker/.dev.vars.example
   - george/TEST-PLAN.md
   - README.md
+  - worker/config/jackery-catalog.json

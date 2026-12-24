@@ -1,5 +1,6 @@
 /**
- * Public Jackery catalog. shelfPrice is the current promo MAP.
+ * Public Jackery model list. Expired promotional shelf prices are not stored here.
+ * George can still match a model, then confirms the current price with the team.
  * No dealer cost and no supplier name live in this file.
  */
 
@@ -34,9 +35,9 @@ export const jackeryItems = rawCatalog.map((entry) => ({
   manufacturer: "Jackery",
   manufacturerUrl: JACKERY_HOME,
   categoryPage: SITE_PAGE,
-  shelfPrice: entry.shelfPrice,
+  shelfPrice: Number.isFinite(Number(entry.shelfPrice)) ? Number(entry.shelfPrice) : null,
   mapPrice: true,
-  stockNote: entry.stockNote || "",
+  stockNote: "",
   source: "A",
   date: "2026-11-16",
 }));

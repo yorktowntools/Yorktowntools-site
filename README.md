@@ -48,7 +48,7 @@ Homeowners and one-off orders should be able to finish on their own. Contractors
 - Card and a government purchase card, ACH, and check are shown on the quote with their fees. Net terms stay approval-only.
 - He never tells a customer your cost, your margin, a supplier, or where an item was picked up. He never names other retailers. Change the numbers only in `worker/config/rules.js`.
 - Private product costs are not in the website or in git. Key them by catalog sku: `{"SKU":{"privateCost":1.23,"costSource":"example"}}`. `1.23` is a fake example. `costSource` is optional and defaults to `dealer`. A quote uses cost × 1.20 only when that result is at or below the shelf and the margin is at least 10%. Otherwise it uses the shelf, or says we'll confirm the price. If no cost is on file, George uses the shelf. The customer never sees the cost or who it came from.
-- Jackery is the exception. The public list in `worker/config/jackery-catalog.json` is the promo MAP, with no costs in it. George quotes that number exactly. He does not go under it, and he does not add fuel. Free shipping is already in the dealer price. If `(shelf - cost) / shelf` is under 10%, he says we'll confirm the price and does not show a number.
+- Jackery is the exception. `worker/config/jackery-catalog.json` keeps model names so George can match a power station, and it does not publish expired promotional prices. Until a current standard list is cleared, George confirms the price instead of quoting a number. If a current shelf is later added and `(shelf - cost) / shelf` is under 10%, he says we'll confirm the price and does not show a number.
 - A Worker secret holds about 5 kB. The full cost file is larger, so the live costs go in KV. From the `worker` folder:
 
 ```bash
@@ -235,6 +235,9 @@ Until `https://yorktown-george.yorktowntools.workers.dev/api/health` returns `"m
 | `george/george.css` | The panel’s look |
 | `privacy.html` | Privacy page, linked from the chat and the footer |
 | `data/prices.json` | The short price list |
+| `data/catalog-public.json` | Public Bronze sell prices for the shop page |
+| `shop.html` | Priced catalog, local delivery cart, and quote request |
+| `accounts.html` | Bronze, Silver, and Gold account tiers |
 | `worker/` | The Cloudflare program |
 | `george/TEST-PLAN.md` | What to click |
 

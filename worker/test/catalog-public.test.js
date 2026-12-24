@@ -1,0 +1,291 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+
+const catalog = JSON.parse(readFileSync(new URL("../../data/catalog-public.json", import.meta.url), "utf8"));
+const tekton = JSON.parse(readFileSync(new URL("../../data/tekton-public.json", import.meta.url), "utf8"));
+const pyramex = JSON.parse(readFileSync(new URL("../../data/pyramex-public.json", import.meta.url), "utf8"));
+const voltec = JSON.parse(readFileSync(new URL("../../data/voltec-public.json", import.meta.url), "utf8"));
+const jackeryPublic = JSON.parse(readFileSync(new URL("../../data/jackery-public.json", import.meta.url), "utf8"));
+const fastenmaster = JSON.parse(readFileSync(new URL("../../data/fastenmaster-public.json", import.meta.url), "utf8"));
+const aerosmith = JSON.parse(readFileSync(new URL("../../data/aerosmith-public.json", import.meta.url), "utf8"));
+const jackery = JSON.parse(readFileSync(new URL("../config/jackery-catalog.json", import.meta.url), "utf8"));
+const shopJs = readFileSync(new URL("../../shop.js", import.meta.url), "utf8");
+const shopHtml = readFileSync(new URL("../../shop.html", import.meta.url), "utf8");
+const publicBlob = JSON.stringify(catalog);
+const tektonBlob = JSON.stringify(tekton);
+const pyramexBlob = JSON.stringify(pyramex);
+const voltecBlob = JSON.stringify(voltec);
+const jackeryPublicBlob = JSON.stringify(jackeryPublic);
+const fastenmasterBlob = JSON.stringify(fastenmaster);
+const aerosmithBlob = JSON.stringify(aerosmith);
+
+test("public catalog is sell-price-only for Victory Series and points at Tekton MSRP data", () => {
+  assert.equal(catalog.priceTier, "bronze");
+  assert.ok(catalog.items.length >= 1);
+  for (const item of catalog.items) {
+    assert.equal(item.brand, "Victory Series");
+    assert.equal(item.bronzePrice, 24.99);
+    assert.equal(item.mapCompliant, true);
+    assert.equal(item.cost, undefined);
+    assert.equal(item.margin, undefined);
+  }
+  assert.ok(catalog.brands.some((brand) => brand.id === "tekton" && brand.priced === true));
+  assert.ok(catalog.brands.some((brand) => brand.id === "pyramex" && brand.priced === true));
+  assert.ok(catalog.brands.some((brand) => brand.id === "voltec" && brand.priced === true));
+  assert.ok(catalog.brands.some((brand) => brand.id === "jackery" && brand.priced === true));
+  assert.ok(catalog.brands.some((brand) => brand.id === "fastenmaster" && brand.priced === true));
+  assert.ok(catalog.brands.some((brand) => brand.id === "aerosmith" && brand.priced === true));
+  assert.equal(catalog.quoteBrands.some((brand) => brand.name === "Tekton"), false);
+  assert.equal(catalog.quoteBrands.some((brand) => brand.name === "Pyramex"), false);
+  assert.equal(catalog.quoteBrands.some((brand) => brand.name === "Voltec"), false);
+  assert.equal(catalog.quoteBrands.some((brand) => brand.name === "Jackery"), false);
+  assert.equal(catalog.quoteBrands.some((brand) => brand.name === "FastenMaster"), false);
+  assert.equal(catalog.quoteBrands.some((brand) => brand.name === "Aerosmith"), false);
+  assert.equal(catalog.quoteBrands.some((brand) => brand.name === "Keson"), true);
+  assert.equal(catalog.quoteBrands.some((brand) => brand.name === "SOLA"), true);
+  assert.equal(catalog.brands.some((brand) => /keson|sola|seymour|metaltech/i.test(brand.name)), false);
+  assert.equal(catalog.notices.voltecCopper, "Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change.");
+  assert.doesNotMatch(publicBlob, /privateCost|costSource|gross margin|Home Depot|Lowe'?s|Yorktown Tools LLC/i);
+  assert.doesNotMatch(publicBlob, /—/);
+  assert.match(catalog.notices.priceChange, /Prices and availability are subject to change/);
+  assert.match(catalog.notices.localDelivery, /Local Delivery Only/);
+  assert.ok(catalog.brandNoteTemplates.copperVolatility);
+  assert.ok(catalog.quoteBrands.some((brand) => brand.name === "Keson"));
+});
+
+test("Tekton public catalog is exact MSRP with official image filenames and no internal pricing", () => {
+  assert.equal(tekton.brand, "Tekton");
+  assert.equal(tekton.pricingRule, "MAP_EXACT_MSRP");
+  assert.equal(tekton.imagePrefix, "https://images.tekton.com/assets/");
+  assert.equal(tekton.count, 10320);
+  assert.equal(tekton.items.length, 10320);
+  assert.ok(Array.isArray(tekton.featuredSkus) && tekton.featuredSkus.length >= 8);
+  const skus = new Set();
+  for (const row of tekton.items) {
+    assert.equal(row.length, 7);
+    const [sku, name, categoryLabel, group, packaging, msrp, image] = row;
+    assert.ok(sku);
+    assert.ok(name);
+    assert.ok(categoryLabel);
+    assert.ok(group);
+    assert.ok(packaging);
+    assert.equal(typeof msrp, "number");
+    assert.ok(msrp > 0);
+    assert.ok(image);
+    assert.doesNotMatch(image, /^https?:/i);
+    assert.equal(skus.has(sku), false);
+    skus.add(sku);
+  }
+  for (const sku of tekton.featuredSkus) assert.equal(skus.has(sku), true);
+  assert.equal(tekton.items.find((row) => row[0] === "SKT96300-T")[5], 1615);
+  assert.match(tekton.items.find((row) => row[0] === "SKT96300-T")[6], /skt96300/i);
+  assert.doesNotMatch(tektonBlob, /privateCost|costSource|gross margin|Home Depot|Lowe'?s|Yorktown Tools LLC/i);
+  assert.equal(tekton.items.some((row) => /in stock|qty on hand/i.test(row[1])), false);
+  assert.doesNotMatch(tektonBlob, /—/);
+  assert.match(shopJs, /Add to Local Delivery Order/);
+  assert.match(shopJs, /MAP_EXACT_MSRP/);
+  assert.match(shopJs, /loading="lazy"/);
+  assert.match(shopJs, /decoding="async"/);
+  assert.match(shopJs, /Featured Tekton Contractor Picks|featuredSkus/);
+});
+
+test("Pyramex public catalog is sell-price-only with official image paths and no cost or margin fields", () => {
+  assert.equal(pyramex.brand, "Pyramex");
+  assert.equal(pyramex.pricingRule, "BRONZE");
+  assert.equal(pyramex.imagePrefix, "https://cdn.shopify.com/s/files/1/0569/0202/5305/");
+  assert.equal(pyramex.count, 2322);
+  assert.equal(pyramex.items.length, 2322);
+  assert.ok(Array.isArray(pyramex.featuredSkus) && pyramex.featuredSkus.length >= 6);
+  const skus = new Set();
+  let pictured = 0;
+  let unpictured = 0;
+  for (const row of pyramex.items) {
+    assert.equal(row.length, 7);
+    const [sku, name, category, series, unit, price, image] = row;
+    assert.ok(sku);
+    assert.ok(name);
+    assert.ok(category);
+    assert.ok(series);
+    assert.ok(unit);
+    assert.equal(typeof price, "number");
+    assert.ok(price > 0);
+    assert.equal(typeof image, "string");
+    if (image) {
+      pictured += 1;
+      assert.doesNotMatch(image, /^https?:/i);
+      assert.match(image, /^(products|files)\//);
+    } else {
+      unpictured += 1;
+    }
+    assert.equal(skus.has(sku), false);
+    skus.add(sku);
+  }
+  assert.equal(pictured, 2196);
+  assert.equal(unpictured, 126);
+  for (const sku of pyramex.featuredSkus) {
+    assert.equal(skus.has(sku), true);
+    assert.ok(pyramex.items.find((row) => row[0] === sku)[6]);
+  }
+  assert.equal(pyramex.items.find((row) => row[0] === "SB5710D")[5], 3.43);
+  assert.match(pyramex.items.find((row) => row[0] === "SB5710D")[6], /SB5710D/i);
+  assert.equal(pyramex.items.find((row) => row[0] === "GL621CVPL")[6], "");
+  assert.doesNotMatch(pyramexBlob, /privateCost|costSource|gross margin|MARGIN|IMAP|20%|Home Depot|Lowe'?s|Yorktown Tools LLC/i);
+  assert.doesNotMatch(pyramexBlob.replaceAll(pyramex.imagePrefix, ""), /https?:\/\//i);
+  assert.doesNotMatch(pyramexBlob, /—/);
+  assert.match(shopJs, /pyramex-public\.json/);
+  assert.match(shopJs, /Featured Pyramex PPE Picks|pyramexFeaturedSkus/);
+  assert.match(shopJs, /All Brands/);
+  assert.match(shopJs, /data-fallback-group/);
+  assert.match(shopJs, /payload\.imagePrefix/);
+});
+
+test("Voltec public catalog is sell-price-only with official image paths and the copper notice", () => {
+  assert.equal(voltec.brand, "Voltec");
+  assert.equal(voltec.pricingRule, "BRONZE");
+  assert.equal(voltec.imagePrefix, "https://cdn.shopify.com/s/files/1/0651/3554/2517/");
+  assert.equal(voltec.copperNotice, "Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change.");
+  assert.equal(voltec.count, 243);
+  assert.equal(voltec.items.length, 243);
+  assert.ok(Array.isArray(voltec.featuredSkus) && voltec.featuredSkus.length >= 6);
+  const skus = new Set();
+  let pictured = 0;
+  let unpictured = 0;
+  for (const row of voltec.items) {
+    assert.equal(row.length, 7);
+    const [sku, name, category, subcategory, unit, price, image] = row;
+    assert.ok(sku);
+    assert.ok(name);
+    assert.ok(category);
+    assert.ok(subcategory);
+    assert.ok(unit);
+    assert.equal(typeof price, "number");
+    assert.ok(price > 0);
+    assert.equal(typeof image, "string");
+    if (image) {
+      pictured += 1;
+      assert.doesNotMatch(image, /^https?:/i);
+      assert.match(image, /^(products|files)\//);
+    } else {
+      unpictured += 1;
+    }
+    assert.equal(skus.has(sku), false);
+    skus.add(sku);
+  }
+  assert.equal(pictured, 215);
+  assert.equal(unpictured, 28);
+  for (const sku of voltec.featuredSkus) {
+    assert.equal(skus.has(sku), true);
+    assert.ok(voltec.items.find((row) => row[0] === sku)[6]);
+  }
+  assert.equal(voltec.items.find((row) => row[0] === "01-00039")[5], 4.17);
+  assert.match(voltec.items.find((row) => row[0] === "01-00039")[6], /01-00039/);
+  assert.equal(voltec.items.find((row) => row[0] === "PH5825")[6], "");
+  assert.doesNotMatch(voltecBlob, /privateCost|costSource|gross margin|MARGIN|IMAP|20%|Home Depot|Lowe'?s|Yorktown Tools LLC/i);
+  assert.doesNotMatch(voltecBlob.replaceAll(voltec.imagePrefix, ""), /https?:\/\//i);
+  assert.doesNotMatch(voltecBlob, /—/);
+  assert.match(shopJs, /voltec-public\.json/);
+  assert.match(shopJs, /Featured Voltec Power|voltecFeaturedSkus/);
+  assert.match(shopHtml, /Featured Voltec Power & Lighting Picks/);
+  assert.match(shopHtml, /Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change\./);
+  assert.match(shopJs, /Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change\./);
+});
+
+function assertCompactCatalog(payload, blob, { brand, pricingRule, count, pictured, unpictured, imagePrefix, featuredNeedPhoto }) {
+  assert.equal(payload.brand, brand);
+  assert.equal(payload.pricingRule, pricingRule);
+  assert.equal(payload.imagePrefix, imagePrefix);
+  assert.equal(payload.count, count);
+  assert.equal(payload.items.length, count);
+  assert.ok(Array.isArray(payload.featuredSkus) && payload.featuredSkus.length >= 6);
+  const skus = new Set();
+  let picturedCount = 0;
+  let unpicturedCount = 0;
+  for (const row of payload.items) {
+    assert.equal(row.length, 6);
+    const [sku, name, category, unit, price, image] = row;
+    assert.ok(sku);
+    assert.ok(name);
+    assert.ok(category);
+    assert.ok(unit);
+    assert.equal(typeof price, "number");
+    assert.ok(price > 0);
+    assert.equal(typeof image, "string");
+    if (image) {
+      picturedCount += 1;
+      assert.doesNotMatch(image, /^https?:/i);
+    } else {
+      unpicturedCount += 1;
+    }
+    assert.equal(skus.has(sku), false);
+    skus.add(sku);
+  }
+  assert.equal(picturedCount, pictured);
+  assert.equal(unpicturedCount, unpictured);
+  for (const sku of payload.featuredSkus) {
+    assert.equal(skus.has(sku), true);
+    if (featuredNeedPhoto) assert.ok(payload.items.find((row) => row[0] === sku)[5]);
+  }
+  assert.doesNotMatch(blob, /privateCost|costSource|gross margin|MARGIN|IMAP|20%|Home Depot|Lowe'?s|Yorktown Tools LLC|distributor/i);
+  assert.doesNotMatch(blob.replaceAll(payload.imagePrefix, ""), /https?:\/\//i);
+  assert.doesNotMatch(blob, /—/);
+}
+
+test("Jackery public catalog is exact MSRP with official image paths and no cost fields", () => {
+  assertCompactCatalog(jackeryPublic, jackeryPublicBlob, {
+    brand: "Jackery",
+    pricingRule: "MAP_EXACT_MSRP",
+    count: 81,
+    pictured: 72,
+    unpictured: 9,
+    imagePrefix: "https://cdn.shopify.com/s/files/1/0970/9262/",
+    featuredNeedPhoto: true,
+  });
+  assert.equal(jackeryPublic.items.find((row) => row[0] === "21-0001-000360")[4], 249);
+  assert.equal(jackeryPublic.items.find((row) => row[0] === "21-0001-000274")[5], "");
+  assert.match(shopJs, /jackery-public\.json/);
+  assert.match(shopHtml, /Featured Jackery Portable Power/);
+});
+
+test("FastenMaster public catalog is sell-price-only with official image paths", () => {
+  assertCompactCatalog(fastenmaster, fastenmasterBlob, {
+    brand: "FastenMaster",
+    pricingRule: "BRONZE",
+    count: 371,
+    pictured: 289,
+    unpictured: 82,
+    imagePrefix: "https://d3g5z6m6vcoqo2.cloudfront.net/images/",
+    featuredNeedPhoto: true,
+  });
+  assert.equal(fastenmaster.items.find((row) => row[0] === "72000")[4], 17.14);
+  assert.match(shopJs, /fastenmaster-public\.json/);
+  assert.match(shopHtml, /Featured FastenMaster Structural & Deck Fasteners/);
+});
+
+test("Aerosmith public catalog is sell-price-only and keeps photos only when a URL is present", () => {
+  assertCompactCatalog(aerosmith, aerosmithBlob, {
+    brand: "Aerosmith",
+    pricingRule: "BRONZE",
+    count: 534,
+    pictured: 5,
+    unpictured: 529,
+    imagePrefix: "https://images.marketpath.com/2301f574-c9a8-4fb0-9a8e-be977f8106b6/image/ef15e1bf-d864-4f8a-9073-2d2ebcd739eb/",
+    featuredNeedPhoto: false,
+  });
+  assert.equal(aerosmith.items.find((row) => row[0] === "WAG38214")[4], 15.68);
+  assert.equal(aerosmith.items.find((row) => row[0] === "WAG38214")[5], "");
+  assert.equal(aerosmith.items.find((row) => row[0] === "GT38LI")[2], "Gas Tools and Pins");
+  assert.match(shopJs, /aerosmith-public\.json/);
+  assert.match(shopHtml, /Featured Aerosmith Anchoring/);
+  assert.match(shopJs, /Victory Series", "Tekton", "Pyramex", "Voltec", "Jackery", "FastenMaster", "Aerosmith"/);
+});
+
+test("public Jackery catalog keeps models and drops expired promo prices", () => {
+  assert.equal(jackery.length, 91);
+  for (const item of jackery) {
+    assert.ok(item.id);
+    assert.ok(item.model);
+    assert.equal(item.shelfPrice, undefined);
+    assert.equal(item.stockNote, undefined);
+  }
+});
