@@ -35,7 +35,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="/storefront.css">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JWR4T7LNEH"></script>
     <script>
@@ -257,6 +256,112 @@
         }
         .btn:hover { background:#a00d22; transform:translateY(-5px); }
 
+        /* ===== WINTER PYRAMEX FLYER ===== */
+        .winter-flyer {
+            margin: 0 0 3rem;
+            background: #fff;
+            border: 1px solid #d9e0ea;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .winter-flyer-header {
+            background: var(--navy);
+            color: #fff;
+            padding: 1.15rem 1.1rem 1.25rem;
+            text-align: center;
+        }
+        .winter-flyer-badge {
+            display: inline-block;
+            background: var(--red);
+            color: #fff;
+            font-weight: 800;
+            font-size: clamp(0.78rem, 2.6vw, 0.92rem);
+            letter-spacing: 0.01em;
+            border-radius: 999px;
+            padding: 0.38rem 0.85rem;
+            margin-bottom: 0.7rem;
+        }
+        .winter-flyer-header h2 {
+            margin: 0;
+            font-size: clamp(1.28rem, 4.6vw, 2rem);
+            font-weight: 800;
+            color: #fff;
+        }
+        .winter-flyer-header p {
+            margin: 0.4rem 0 0;
+            color: #d7deea;
+            font-size: 0.95rem;
+        }
+        .winter-flyer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            padding: 0.9rem;
+        }
+        .winter-flyer-card {
+            display: flex;
+            flex-direction: column;
+            background: #f7f9fc;
+            border: 1px solid #e4eaf2;
+            border-radius: 14px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            min-height: 100%;
+        }
+        .winter-flyer-photo {
+            background: #eef2f6;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.55rem;
+        }
+        .winter-flyer-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .winter-flyer-photo-fallback {
+            color: var(--navy);
+            font-weight: 700;
+        }
+        .winter-flyer-card h3 {
+            margin: 0.7rem 0.7rem 0.2rem;
+            color: var(--navy);
+            font-size: 0.92rem;
+            line-height: 1.3;
+            font-weight: 700;
+        }
+        .winter-flyer-sku {
+            margin: 0 0.7rem;
+            color: #5c6773;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .winter-flyer-price {
+            margin: 0.35rem 0.7rem 0.85rem;
+            color: var(--red);
+            font-size: 1.12rem;
+            font-weight: 800;
+        }
+        .winter-flyer-cta {
+            text-align: center;
+            padding: 0.2rem 1rem 1.25rem;
+        }
+        .winter-flyer-cta .btn {
+            padding: 0.95rem 1.6rem;
+            font-size: 1.02rem;
+        }
+        @media (min-width: 900px) {
+            .winter-flyer-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1rem;
+                padding: 1.15rem;
+            }
+            .winter-flyer-card h3 { font-size: 1rem; }
+        }
 
         /* ===== HOW IT WORKS ===== */
         .how-it-works {
@@ -566,7 +671,6 @@
     <nav id="main-nav">
         <div class="mobile-nav">
             <a href="/" class="active">Home</a>
-            <a href="/accounts.html">Account Tiers</a>
             <a href="/precision-hand-tools.html">Hand Tools</a>
             <a href="/Power-tools.html">Power Tools</a>
             <a href="/portable-power.html">Portable Power</a>
@@ -581,13 +685,6 @@
             <a href="/contact.html">Service Area</a>
         </div>
     </nav>
-    <div class="storefront-strip">
-        Local Delivery Only (No Shipping) across Hampton Roads.
-        <a href="/shop.html">Priced brands</a>
-        <a href="/accounts.html">Account tiers</a>
-        <a href="/shop.html#quote">Request a Quote</a>
-    </div>
-
 
     <main>
         <section id="home" class="hero has-photo">
@@ -598,11 +695,69 @@
             </picture>
             <h1>Tools Worth Fighting For</h1>
             <p>Free job-site delivery across Hampton Roads.</p>
-            <a href="/Safety-PPE.html" class="btn">Safety & PPE</a>
-            <a href="/precision-hand-tools.html" class="btn" style="margin-left:0.6rem;">Hand Tools</a>
-            <a href="#contact" class="btn" style="margin-left:0.6rem;">Get Your Quote Now</a>
+            <a href="#contact" class="btn">Get Your Quote Now</a>
         </section>
 
+        <section class="winter-flyer" id="winter-pyramex-sale" aria-labelledby="winter-flyer-title">
+            <div class="winter-flyer-header">
+                <div class="winter-flyer-badge">Winter Contractor Pricing through March 31, 2027</div>
+                <h2 id="winter-flyer-title">Pyramex PPE Winter Sale Ad</h2>
+                <p>Yorktown Tools</p>
+            </div>
+            <div class="winter-flyer-grid" id="winter-flyer-grid">
+                <a class="winter-flyer-card" href="/shop.html?brand=pyramex&amp;q=S2510ST">
+                    <div class="winter-flyer-photo"><img src="https://cdn.shopify.com/s/files/1/0569/0202/5305/products/S2510ST_34F.jpg?v=1666818035" alt="Ztek Clear Anti-Fog Safety Glasses" decoding="async"></div>
+                    <h3>Ztek Clear Anti-Fog Safety Glasses</h3>
+                    <p class="winter-flyer-sku">S2510ST</p>
+                    <p class="winter-flyer-price">$2.47</p>
+                </a>
+                <a class="winter-flyer-card" href="/shop.html?brand=pyramex&amp;q=S4110STM">
+                    <div class="winter-flyer-photo"><img src="https://cdn.shopify.com/s/files/1/0569/0202/5305/products/S4110ST_34F.jpg?v=1719343217" alt="Intruder Clear H2MAX Anti-Fog Glasses" decoding="async"></div>
+                    <h3>Intruder Clear H2MAX Anti-Fog Glasses</h3>
+                    <p class="winter-flyer-sku">S4110STM</p>
+                    <p class="winter-flyer-price">$2.58</p>
+                </a>
+                <a class="winter-flyer-card" href="/shop.html?brand=pyramex&amp;q=GL601L">
+                    <div class="winter-flyer-photo"><img src="https://cdn.shopify.com/s/files/1/0569/0202/5305/files/GL601.jpg?v=1691097880" alt="Micro-Foam Nitrile 15G Work Glove" decoding="async"></div>
+                    <h3>Micro-Foam Nitrile 15G Work Glove</h3>
+                    <p class="winter-flyer-sku">GL601L</p>
+                    <p class="winter-flyer-price">$3.50</p>
+                </a>
+                <a class="winter-flyer-card" href="/shop.html?brand=pyramex&amp;q=GL507CL">
+                    <div class="winter-flyer-photo"><img src="https://cdn.shopify.com/s/files/1/0569/0202/5305/files/GL507C_BackofHand.jpg?v=1721840700" alt="Insulated Cold-Weather Cut A4 Latex Glove" decoding="async"></div>
+                    <h3>Insulated Cold-Weather Cut A4 Latex Glove</h3>
+                    <p class="winter-flyer-sku">GL507CL</p>
+                    <p class="winter-flyer-price">$9.39</p>
+                </a>
+                <a class="winter-flyer-card" href="/shop.html?brand=pyramex&amp;q=GL3006CKFL">
+                    <div class="winter-flyer-photo"><img src="https://cdn.shopify.com/s/files/1/0569/0202/5305/files/GL3006CKF_Combo_WB.jpg?v=1721837158" alt="Fleece-Lined Goatskin Driver, Cut A5" decoding="async"></div>
+                    <h3>Fleece-Lined Goatskin Driver, Cut A5</h3>
+                    <p class="winter-flyer-sku">GL3006CKFL</p>
+                    <p class="winter-flyer-price">$11.20</p>
+                </a>
+                <a class="winter-flyer-card" href="/shop.html?brand=pyramex&amp;q=HP44110">
+                    <div class="winter-flyer-photo"><img src="https://cdn.shopify.com/s/files/1/0569/0202/5305/products/HP44110_34F.jpg?v=1690554566" alt="Ridgeline Cap-Style Hard Hat" decoding="async"></div>
+                    <h3>Ridgeline Cap-Style Hard Hat</h3>
+                    <p class="winter-flyer-sku">HP44110</p>
+                    <p class="winter-flyer-price">$11.08</p>
+                </a>
+                <a class="winter-flyer-card" href="/shop.html?brand=pyramex&amp;q=HP54110">
+                    <div class="winter-flyer-photo"><img src="https://cdn.shopify.com/s/files/1/0569/0202/5305/products/HP54110_34F.jpg?v=1758057877" alt="Ridgeline Full-Brim Hard Hat" decoding="async"></div>
+                    <h3>Ridgeline Full-Brim Hard Hat</h3>
+                    <p class="winter-flyer-sku">HP54110</p>
+                    <p class="winter-flyer-price">$26.00</p>
+                </a>
+                <a class="winter-flyer-card" href="/shop.html?brand=pyramex&amp;q=RSZH3310L">
+                    <div class="winter-flyer-photo"><img src="https://cdn.shopify.com/s/files/1/0569/0202/5305/products/RSZH3310_F.jpg?v=1666195457" alt="Class 3 Premium Hi-Vis Full-Zip Sweatshirt" decoding="async"></div>
+                    <h3>Class 3 Premium Hi-Vis Full-Zip Sweatshirt</h3>
+                    <p class="winter-flyer-sku">RSZH3310L</p>
+                    <p class="winter-flyer-price">$65.90</p>
+                </a>
+            </div>
+            <div class="winter-flyer-cta">
+                <a class="btn" href="/shop.html?brand=pyramex">Browse Full Pyramex Catalog</a>
+            </div>
+        </section>
 
         <section class="how-it-works" id="how-it-works">
             <h2>How It Works</h2>
@@ -625,69 +780,6 @@
                 </article>
             </div>
             <a href="#contact" class="btn">Get Your Quote Now</a>
-        </section>
-
-        <section class="home-shop-cta" id="shop-cta">
-            <h2>Start with the category, then open the brand</h2>
-            <p>Victory Series, Pyramex, Voltec, FastenMaster, and Aerosmith items show the Bronze commercial rate. Tekton and Jackery items show exact MSRP. Open Safety & PPE, Hand Tools, Fasteners, or Portable Power, then browse the priced brand on Yorktown Tools. Request a quote for any of the 600+ brands we supply. Local delivery only across Hampton Roads. Prices and availability are subject to change.</p>
-            <a href="/Safety-PPE.html" class="btn">Safety & PPE</a>
-            <a href="/precision-hand-tools.html" class="btn" style="margin-left:0.5rem;">Hand Tools</a>
-            <a href="/Fasteners.html" class="btn" style="margin-left:0.5rem;">Fasteners</a>
-            <a href="/portable-power.html" class="btn" style="margin-left:0.5rem;">Portable Power</a>
-            <a href="/accounts.html" class="btn-secondary" style="margin-left:0.5rem;">See Account Tiers</a>
-        </section>
-
-        <section class="tier-wrap" id="account-tiers">
-            <h2>Account Pricing That Rewards Loyal Crews</h2>
-            <p class="tier-note">Every commercial buyer starts at Bronze on day one. No order minimums, no hoops to jump through, and free local delivery straight to your shop or jobsite. As you order more or put a monthly restock bin on site, your pricing drops automatically.</p>
-            <p class="tier-note">Simple deal: the more you work with Yorktown Tools, the less your crew pays.</p>
-            <div class="tier-grid">
-                <article class="tier-card bronze">
-                    <h3>Bronze: Standard Commercial Account</h3>
-                    <p class="tier-kicker">For first-time commercial buyers and one-off jobsite orders.</p>
-                    <p><strong>Pricing:</strong> Standard posted commercial pricing across our priced catalog.</p>
-                    <p><strong>How you qualify:</strong> Open to every commercial contractor, trade shop, facility, and government buyer on your first order. No minimums and no long-term commitment.</p>
-                    <ul>
-                        <li>Free local delivery to your jobsite, trailer, or shop across Hampton Roads and the Virginia Peninsula.</li>
-                        <li>Same-day quoting on most tool, fastener, and safety lists.</li>
-                        <li>Direct access to 600+ commercial brands.</li>
-                    </ul>
-                </article>
-                <article class="tier-card silver">
-                    <h3>Silver: Preferred Account</h3>
-                    <p class="tier-kicker">For repeat buyers and active crews ordering regularly.</p>
-                    <p><strong>Pricing:</strong> Preferred account pricing below standard posted rates.</p>
-                    <p><strong>How you qualify:</strong> Earned through consistent repeat orders, rolling 90-day purchase volume, or an active monthly restock bin paid on time.</p>
-                    <ul>
-                        <li>Preferred commercial pricing across your regular lines and quotes.</li>
-                        <li>Faster repeat-order turnaround on your crew's saved lists.</li>
-                        <li>Priority scheduling for local jobsite and shop delivery.</li>
-                        <li>Eligible for NET15 or NET30 credit terms upon approval.</li>
-                    </ul>
-                </article>
-                <article class="tier-card gold">
-                    <h3>Gold: Top-Tier Volume Account</h3>
-                    <p class="tier-kicker">For high-volume contractors, GCs, shops, and multi-crew facilities.</p>
-                    <p><strong>Pricing:</strong> Top-tier volume pricing across tools, safety gear, fasteners, and consumables.</p>
-                    <p><strong>How you qualify:</strong> Earned through high rolling 90-day volume or an ongoing monthly consignment and restock bin program paid on time.</p>
-                    <ul>
-                        <li>Our best commercial volume pricing on recurring and project orders.</li>
-                        <li>Priority restock bin management and local jobsite delivery across Hampton Roads.</li>
-                        <li>Dedicated point of contact for project takeoffs, bulk PPE, and hard-to-source gear.</li>
-                        <li>Streamlined NET15 or NET30 billing upon approval.</li>
-                    </ul>
-                </article>
-            </div>
-            <p class="tier-note">We review accounts on a rolling 90-day basis. Keep your orders steady or run a monthly restock bin and pay invoices on time, and you move up. You do not have to chase down a rep or renegotiate every single tool.</p>
-            <div class="tier-cta">
-                <h2>Ready to Open an Account or Price a List?</h2>
-                <p>Send us what your crew needs, and we will turn around a commercial quote fast.</p>
-                <p>
-                    <a class="btn" href="/shop.html#cart">Request a Quote / Open an Account</a>
-                    <a class="btn-secondary" href="/contact.html">Ask About a Monthly Restock Bin</a>
-                </p>
-                <p>Call or text <a href="tel:757-940-5171">(757) 940-5171</a> or email <a href="mailto:sales@yorktowntools.com">sales@yorktowntools.com</a> (Monday to Friday, 8:00 AM to 5:00 PM).</p>
-            </div>
         </section>
 
         <!-- ========== STORY SECTION ========== -->
@@ -904,7 +996,7 @@
            <strong>Email:</strong> <a href="mailto:sales@yorktowntools.com">sales@yorktowntools.com</a></p>
         <p>Yorktown, Virginia. Veteran-Owned Small Business</p>
         <p><strong>UEI:</strong> SMYXDLJDJMZ4  |  <strong>CAGE:</strong> 16LD9</p>
-        <p><a href="/privacy.html">Privacy</a></p>
+        <p><a href="/accounts.html">Account Tiers</a> | <a href="/privacy.html">Privacy</a></p>
         <p>© Yorktown Tools. All rights reserved.</p>
     </footer>
 
@@ -944,6 +1036,7 @@ function addItem() {
             list.appendChild(row);
         }
     </script>
+    <script src="/winter-flyer.js"></script>
     <script type="module" src="/george/george.js"></script>
 </body>
 </html>

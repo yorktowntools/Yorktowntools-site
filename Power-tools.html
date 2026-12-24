@@ -347,8 +347,6 @@
     <nav id="main-nav">
         <div class="mobile-nav">
             <a href="index.html">Home</a>
-            <a href="/accounts.html">Account Tiers</a>
-            <a href="/shop.html#quote">Request a Quote</a>
             <a href="#drills">Drills & Hammers</a>
             <a href="#saws">Saws</a>
             <a href="#impacts">Impacts</a>
@@ -356,30 +354,11 @@
             <a href="#batteries">Batteries & Accessories</a>
         </div>
     </nav>
-    <div class="storefront-strip">
-        Local Delivery Only (No Shipping) across Hampton Roads.
-        <a href="/shop.html">Priced brands</a>
-        <a href="/accounts.html">Account tiers</a>
-        <a href="/shop.html#quote">Request a Quote</a>
-    </div>
-
 
     <main>
         <section class="hero">
             <h1>Power Tools for Contractors</h1>
             <p>Milwaukee M18/FLEXVOLT, DeWalt 20V/60V, Makita XGT, Bosch drills, saws, impacts & combo kits.<br><strong>Veteran-owned • Free delivery • No minimums</strong></p>
-        </section>
-
-        <section class="priced-brand-strip">
-            <h2>Priced brands for jobsite power</h2>
-            <p>Voltec has posted Bronze prices. Open Voltec to browse extension cords, jobsite power, and work lights on Yorktown Tools.</p>
-            <div class="category-brand-grid">
-                <a class="category-brand-card" href="/shop.html?brand=voltec">
-                    <img src="/img/opt/battery-packs.webp" alt="Voltec extension cords and jobsite power" loading="lazy" decoding="async">
-                    <strong>Voltec</strong>
-                    <span>Browse extension cords, jobsite power, and work lights</span>
-                </a>
-            </div>
         </section>
 
         <section class="grid">
@@ -502,13 +481,13 @@
                     <p class="popular-note">Choose a brand to view their full catalog, or select "Request Quote / Other Brands" for custom pricing.</p>
                     <select class="tool-select" data-category="Batteries" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
+                        <option class="priced-brand" value="/shop.html?brand=voltec" style="font-weight:700">Voltec</option>
                         <option value="custom">Request Quote / Other Brands</option>
                         <option value="https://www.boschtools.com/us/en/batteries-chargers-starter-kits-23419-ocs-c/">Bosch Batteries & Chargers</option>
                         <option value="https://www.dewalt.com/products/accessories/batteries-chargers">DeWalt Batteries & Chargers</option>
                         <option value="https://www.makitatools.com/products/search?searchtext=Charger">Makita Batteries & Chargers</option>
                         <option value="https://www.metabo.com/us/enus/tools/battery-pack-systems/">Metabo Batteries & Chargers</option>
                         <option value="https://www.milwaukeetool.com/products/batteries-and-chargers">Milwaukee Batteries & Chargers</option>
-                        <option value="/shop.html?brand=voltec&amp;hub=extension-cords">Voltec Extension Cords</option>
                     </select>
 
                     <div class="custom-section" id="custom-batteries">
@@ -609,6 +588,7 @@
             });
         });
     </script>
+    <script src="/priced-select.js"></script>
     <script type="module" src="/george/george.js"></script>
 </body>
 </html>

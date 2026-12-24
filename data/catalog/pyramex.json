@@ -1,0 +1,91 @@
+{
+  "brand": "Pyramex",
+  "updated": "2026-12-23",
+  "currency": "USD",
+  "pricingRule": "BRONZE",
+  "imagePrefix": "https://cdn.shopify.com/s/files/1/0569/0202/5305/",
+  "readme": "Flyer SKUs copied from data/pyramex-public.json. Posted numbers are the Bronze commercial rate. Photos are official Pyramex paths.",
+  "fields": [
+    "sku",
+    "name",
+    "category",
+    "series",
+    "unit",
+    "price",
+    "image"
+  ],
+  "items": [
+    [
+      "S2510ST",
+      "ZTEK - CLEAR FRAME/CLEAR ANTI -FOG LENS",
+      "Eyewear",
+      "Ztek",
+      "each",
+      2.47,
+      "products/S2510ST_34F.jpg?v=1666818035"
+    ],
+    [
+      "S4110STM",
+      "INTRUDER-FRAME:CLEAR/LENS:CLEAR H2MAX ANTI-FOG",
+      "Eyewear",
+      "Intruder",
+      "each",
+      2.58,
+      "products/S4110ST_34F.jpg?v=1719343217"
+    ],
+    [
+      "GL601L",
+      "MICRO FOAM NITRILE - 15G NYLON LINER - LARGE, Gray",
+      "Gloves",
+      "GL601",
+      "pair",
+      3.5,
+      "files/GL601.jpg?v=1691097880"
+    ],
+    [
+      "GL507CL",
+      "13G A4 HPPE 10G ACRYLIC LATEX L, Hi-Vis Orange, Size Large",
+      "Gloves",
+      "GL507C",
+      "pair",
+      9.39,
+      "files/GL507C_BackofHand.jpg?v=1721840700"
+    ],
+    [
+      "GL3006CKFL",
+      "GOAT A5 HPPE FLEECE L, White, Size Large",
+      "Gloves",
+      "GL3006CKF",
+      "pair",
+      11.2,
+      "files/GL3006CKF_Combo_WB.jpg?v=1721837158"
+    ],
+    [
+      "HP44110",
+      "RIDGELINE HARD HAT - WHITE-RIDGELINE CAP STYLE 4 PT RATCHET SUSPENSION",
+      "Head Protection",
+      "Ridgeline Cap Style",
+      "each",
+      11.08,
+      "products/HP44110_34F.jpg?v=1690554566"
+    ],
+    [
+      "HP54110",
+      "RIDGELINE HARD HAT - WHITE-RIDGELINE FULL BRIM 4 PT RATCHET SUSPENSION",
+      "Head Protection",
+      "Ridgeline Full Brim",
+      "each",
+      26.0,
+      "products/HP54110_34F.jpg?v=1758057877"
+    ],
+    [
+      "RSZH3310L",
+      "CLASS 3 PREMIUM ZIPPER SWEATSHIRT IN LIME - LARGE, Hi-Vis Lime",
+      "Workwear",
+      "RSZH33 Series",
+      "each",
+      65.9,
+      "products/RSZH3310_F.jpg?v=1666195457"
+    ]
+  ]
+}

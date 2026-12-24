@@ -9,38 +9,89 @@
     --shadow: 0 12px 40px rgba(0,0,0,0.1);
 }
 
-.storefront-strip {
-    background: #fff8e8;
-    border-bottom: 1px solid #ead9a8;
-    padding: 0.75rem 1rem;
-    text-align: center;
-    font-size: 0.95rem;
-    color: var(--navy);
-    font-weight: 600;
-}
-.storefront-strip a {
-    color: var(--red);
-    font-weight: 700;
-    text-decoration: none;
-    margin: 0 0.45rem;
-}
-.storefront-strip a:hover { text-decoration: underline; }
-
-.local-delivery-banner {
-    background: var(--navy);
-    color: var(--white);
-    border-radius: 16px;
-    padding: 1rem 1.2rem;
-    margin: 1.4rem 0 1.6rem;
-    font-size: 1.02rem;
-    line-height: 1.55;
-}
-.local-delivery-banner strong { color: #ffeb3b; }
-
 .price-change-note {
     color: #495057;
     font-size: 0.98rem;
     margin: 0.4rem 0 0;
+}
+footer .price-change-note {
+    color: rgba(255,255,255,0.78);
+    font-size: 0.85rem;
+    font-weight: 400;
+    margin-top: 0.7rem;
+}
+
+.tool-select option.priced-brand {
+    font-weight: 700;
+}
+.priced-select {
+    position: relative;
+    margin: 1rem 0 0;
+    text-align: left;
+}
+.priced-select-native {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    border: 0 !important;
+}
+.priced-select-button {
+    width: 100%;
+    padding: 1.3rem;
+    border: 2px solid #dee2e6;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    background: #fff;
+    color: #212529;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+}
+.priced-select-button:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 5px rgba(11,30,63,0.12);
+}
+.priced-select-list {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 20;
+    margin: 0;
+    padding: 0.35rem 0;
+    list-style: none;
+    background: #fff;
+    border: 2px solid #dee2e6;
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(11,30,63,0.14);
+    max-height: 280px;
+    overflow: auto;
+}
+.priced-select.open .priced-select-list { display: block; }
+.card:has(.priced-select.open) {
+    overflow: visible;
+    z-index: 8;
+}
+.priced-select-list li {
+    padding: 0.7rem 1rem;
+    cursor: pointer;
+    color: #212529;
+    font-weight: 400;
+}
+.priced-select-list li.priced-brand {
+    font-weight: 700;
+    color: var(--navy);
+}
+.priced-select-list li.is-placeholder { color: #6c757d; }
+.priced-select-list li:hover,
+.priced-select-list li.is-selected {
+    background: #f1f4f8;
 }
 .copper-notice {
     background: #fff8e8;
@@ -218,59 +269,6 @@
     cursor: pointer;
 }
 .series-pill.active, .series-pill:hover { background: var(--navy); color: #fff; }
-.priced-brand-strip {
-    background: #fff;
-    border: 1px solid #e6ebf1;
-    border-radius: 16px;
-    padding: 1rem 1.1rem;
-    margin: 0 0 1.4rem;
-    box-shadow: 0 8px 20px rgba(11,30,63,0.06);
-}
-.priced-brand-strip h2 { color: var(--navy); font-size: 1.15rem; margin-bottom: 0.35rem; }
-.priced-brand-strip p { color: #495057; margin-bottom: 0.7rem; }
-.priced-brand-links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
-.priced-brand-links a {
-    background: var(--navy);
-    color: #fff;
-    text-decoration: none;
-    border-radius: 999px;
-    padding: 0.5rem 0.9rem;
-    font-weight: 700;
-}
-.category-brand-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 0.9rem;
-}
-.category-brand-card {
-    display: flex;
-    flex-direction: column;
-    background: #f8fafc;
-    border: 1px solid #e6ebf1;
-    border-radius: 16px;
-    overflow: hidden;
-    text-decoration: none;
-    color: inherit;
-    min-height: 100%;
-}
-.category-brand-card img {
-    width: 100%;
-    height: 150px;
-    object-fit: contain;
-    background: #fff;
-    padding: 0.7rem;
-}
-.category-brand-card strong {
-    color: var(--navy);
-    padding: 0.85rem 0.95rem 0.2rem;
-    font-size: 1.08rem;
-}
-.category-brand-card span {
-    color: #495057;
-    padding: 0 0.95rem 1rem;
-    font-size: 0.92rem;
-}
-
 .shop-toolbar {
     display: grid;
     grid-template-columns: 1.8fr 1fr;
@@ -540,9 +538,6 @@
 
 .notice-stack h2 { color: var(--navy); font-size: 1.25rem; margin: 1rem 0 0.4rem; }
 .notice-stack p { color: #333; margin-bottom: 0.6rem; }
-
-.home-shop-cta { text-align: center; }
-.home-shop-cta p { max-width: 760px; margin: 0 auto 1.1rem; color: #444; }
 
 .cart-fab {
     position: fixed;
