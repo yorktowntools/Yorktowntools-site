@@ -295,25 +295,49 @@ function hubItems(brandId = shopState.brandId, hubId = shopState.hub) {
 }
 
 function tileImage(items, fallback, prefer) {
-    const pictured = items.filter((item) => item.image);
+    const pictured = items.filter((item) => item.image && !/adapter|replacement|case|bracket|accessor/i.test(item.name));
+    const pool = pictured.length ? pictured : items.filter((item) => item.image);
     if (prefer) {
-        const preferred = pictured.find((item) => prefer.test(`${item.name} ${item.categoryLabel || ""} ${item.group || ""}`));
+        const preferred = pool.find((item) => prefer.test(`${item.name} ${item.categoryLabel || ""} ${item.group || ""}`));
         if (preferred) return preferred.image;
     }
-    return pictured[0]?.image || fallback || "";
+    return pool[0]?.image || fallback || "";
+}
+
+function productRank(item) {
+    const name = item.name || "";
+    if (/adapter|replacement|bracket|accessor/i.test(name)) return 3;
+    if (/hard hat|helmet|ridgeline|full brim|cap style|safety glass|goggle/i.test(name)) return 0;
+    if (/bump cap/i.test(name)) return 1;
+    return 2;
 }
 
 function sortHubProducts(items) {
     return [...items].sort((a, b) => {
-        const aAccessory = /adapter|replacement|accessor/i.test(a.name) ? 1 : 0;
-        const bAccessory = /adapter|replacement|accessor/i.test(b.name) ? 1 : 0;
-        if (aAccessory !== bAccessory) return aAccessory - bAccessory;
+        const rank = productRank(a) - productRank(b);
+        if (rank) return rank;
         return a.name.localeCompare(b.name);
     });
 }
 
 function formatCount(value) {
     return Number(value || 0).toLocaleString("en-US");
+}
+
+function brandHeaderImage(brand, items) {
+    const featuredKey = {
+        pyramex: "pyramexFeaturedSkus",
+        tekton: "featuredSkus",
+        voltec: "voltecFeaturedSkus",
+        jackery: "jackeryFeaturedSkus",
+        fastenmaster: "fastenmasterFeaturedSkus",
+        aerosmith: "aerosmithFeaturedSkus",
+    }[brand.id];
+    const featured = (featuredKey ? shopState[featuredKey] : [])
+        .map((sku) => shopState.bySku.get(sku))
+        .find((item) => item?.image);
+    if (featured) return featured.image;
+    return tileImage(items, brand.hubs[0]?.fallback || "", /safety glass|goggle|hard hat|work glove|socket|wrench|power station|extension cord|timberlok|wedge/i);
 }
 
 function shopUrl(next = {}) {
@@ -512,7 +536,7 @@ function renderLanding() {
         brandMount.innerHTML = BRAND_ORDER.map((name) => {
             const brand = Object.values(BRANDS).find((row) => row.name === name);
             const items = brandItems(brand.id);
-            const image = tileImage(items, brand.hubs[0]?.fallback || "", /glass|hard hat|glove|socket|wrench|power station|extension cord|timberlok|wedge/i);
+            const image = brandHeaderImage(brand, items);
             return `
                 <a class="brand-directory-card" href="${escapeHtml(shopUrl({ brandId: brand.id, hub: "", query: "", series: "" }))}">
                     <div class="brand-directory-photo">
@@ -537,7 +561,7 @@ function renderBrandHub() {
     const search = document.getElementById("hub-search");
     if (!brand || !header || !tiles) return;
     const items = brandItems(brand.id);
-    const image = tileImage(items, brand.hubs[0]?.fallback || "", /glass|hard hat|glove|socket|wrench|power station|extension cord|timberlok|wedge/i);
+    const image = brandHeaderImage(brand, items);
     header.innerHTML = `
         <div class="brand-hub-mark">
             ${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(brand.name)}" loading="eager" decoding="async">` : ""}
@@ -560,7 +584,8 @@ function renderBrandHub() {
     tiles.innerHTML = brand.hubs.map((hub) => {
         const hubRows = items.filter((item) => itemInHub(item, hub));
         if (!hubRows.length) return "";
-        const photo = tileImage(hubRows, hub.fallback || "", hub.id === "head-protection" ? /hard hat|ridgeline|helmet|cap style|full brim/i : hub.id === "safety-eyewear" ? /glass|goggle/i : null);
+        const featuredHat = hub.id === "head-protection" ? hubRows.find((item) => item.sku === "HP54110" && item.image) : null;
+        const photo = featuredHat?.image || tileImage(hubRows, hub.fallback || "", hub.id === "head-protection" ? /ridgeline hard hat|hard hat -/i : hub.id === "safety-eyewear" ? /venture|intruder|safety glass/i : null);
         return `
             <a class="hub-tile" href="${escapeHtml(shopUrl({ hub: hub.id, query: "", series: "" }))}" data-hub="${escapeHtml(hub.id)}">
                 <div class="hub-tile-photo">
