@@ -347,7 +347,6 @@
     <nav id="main-nav">
         <div class="mobile-nav">
             <a href="index.html">Home</a>
-            <a href="/shop.html">Shop</a>
             <a href="/accounts.html">Account Tiers</a>
             <a href="#wrenches">Wrenches</a>
             <a href="#pliers">Pliers</a>
@@ -359,7 +358,7 @@
     </nav>
     <div class="storefront-strip">
         Local Delivery Only (No Shipping) across Hampton Roads.
-        <a href="/shop.html">Shop priced items</a>
+        <a href="/shop.html">Priced brands</a>
         <a href="/accounts.html">Account tiers</a>
         <a href="/shop.html#quote">Request a Quote</a>
     </div>
@@ -369,6 +368,18 @@
         <section class="hero">
             <h1>Precision Hand Tools for Contractors</h1>
             <p>Professional-grade wrenches, pliers, screwdrivers, and layout tools trusted on jobsites across Hampton Roads.<br><strong>Veteran-owned • Free delivery • No minimums</strong></p>
+        </section>
+
+        <section class="priced-brand-strip">
+            <h2>Priced brands in Hand Tools</h2>
+            <p>Tekton has posted exact MSRP. Open Tekton to browse sockets, wrenches, drivers, and the rest of the line on Yorktown Tools.</p>
+            <div class="category-brand-grid">
+                <a class="category-brand-card" href="/shop.html?brand=tekton">
+                    <img src="/img/opt/texton-pics.webp" alt="Tekton hand tools" loading="lazy" decoding="async">
+                    <strong>Tekton</strong>
+                    <span>Browse sockets, wrenches, drivers, pliers, and sets</span>
+                </a>
+            </div>
         </section>
 
         <section class="grid">
@@ -383,7 +394,7 @@
                     <select class="tool-select" data-category="Wrenches" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="https://www.tekton.com/wrenches">Tekton Wrenches</option>
+                        <option value="/shop.html?brand=tekton&amp;hub=wrenches">Tekton Wrenches</option>
                         <option value="https://www.craftsman.com/en-us/products/hand-tools/wrenches">Craftsman Wrenches</option>
                         <option value="https://www.crescenttool.com/all-tools">Crescent Tools</option>
                         <option value="https://www.dewalt.com/products/hand-tools/wrenches">DeWalt Wrenches</option>
@@ -414,7 +425,7 @@
                     <select class="tool-select" data-category="Pliers" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="https://www.tekton.com/pliers">Tekton Pliers</option>
+                        <option value="/shop.html?brand=tekton&amp;hub=pliers-cutters">Tekton Pliers</option>
                         <option value="https://www.dewalt.com/products/hand-tools/pliers-snips">DeWalt Pliers</option>
                         <option value="https://www.gearwrench.com/all-tools/hand-tools/pliers">GearWrench Pliers</option>
                         <option value="https://www.irwintools.com/products/hand-tools/pliers-snips/pliers">Irwin Pliers</option>
@@ -473,7 +484,7 @@
                     <select class="tool-select" data-category="Screwdrivers" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="https://www.tekton.com/screwdrivers">Tekton Screwdrivers</option>
+                        <option value="/shop.html?brand=tekton&amp;hub=screwdrivers-hex">Tekton Screwdrivers</option>
                         <option value="https://www.craftsman.com/en-us/products/hand-tools/screwdrivers-nut-drivers-keys/">Craftsman Screwdrivers</option>
                         <option value="https://www.dewalt.com/products/hand-tools/screwdrivers-hex-keys/screwdrivers">DeWalt Screwdrivers</option>
                         <option value="https://www.gearwrench.com/all-tools/hand-tools/screwdrivers-and-nut-drivers">GearWrench Screwdrivers</option>
@@ -502,7 +513,7 @@
                     <select class="tool-select" data-category="Hex & Torx" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="https://www.tekton.com/keys">Tekton Hex Keys</option>
+                        <option value="/shop.html?brand=tekton&amp;hub=screwdrivers-hex">Tekton Hex Keys</option>
                         <option value="https://bondhus.com/pages/new-products">Bondhus Hex Keys</option>
                         <option value="https://www.craftsman.com/en-us/products/hand-tools/screwdrivers-nut-drivers-keys/hex-keys">Craftsman Hex Keys</option>
                         <option value="https://www.dewalt.com/products/hand-tools/screwdrivers-hex-keys/hex-keys">DeWalt Hex Keys</option>
@@ -530,7 +541,7 @@
                     <select class="tool-select" data-category="Specialty" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="https://www.tekton.com/picks-and-prying">Tekton Specialty</option>
+                        <option value="/shop.html?brand=tekton&amp;hub=hammers-pry">Tekton Specialty</option>
                         <option value="https://www.craftsman.com/en-us/products/hand-tools/screw-bolt-extractors">Craftsman Specialty</option>
                         <option value="https://www.dewalt.com/products/hand-tools/chisels-punches-files">DeWalt Specialty</option>
                         <option value="https://www.irwintools.com/products/hand-tools/chisels-punches-files">Irwin Specialty</option>
@@ -572,7 +583,7 @@
             const normalized = category.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
             const customSection = document.getElementById(`custom-${normalized}`);
 
-            if (select.value.startsWith('http')) {
+            if (select.value.startsWith('http') || select.value.includes('.html')) {
                 window.location.href = select.value;
             } else if (select.value === 'custom') {
                 customSection.style.display = 'block';

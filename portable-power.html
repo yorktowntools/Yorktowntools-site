@@ -325,7 +325,6 @@
     <nav id="main-nav">
         <div class="mobile-nav">
             <a href="index.html">Home</a>
-            <a href="/shop.html">Shop</a>
             <a href="/accounts.html">Account Tiers</a>
             <a href="/shop.html#quote">Request a Quote</a>
             <a href="#powerstation">Power Stations</a>
@@ -336,7 +335,7 @@
     </nav>
     <div class="storefront-strip">
         Local Delivery Only (No Shipping) across Hampton Roads.
-        <a href="/shop.html">Shop priced items</a>
+        <a href="/shop.html">Priced brands</a>
         <a href="/accounts.html">Account tiers</a>
         <a href="/shop.html#quote">Request a Quote</a>
     </div>
@@ -346,6 +345,23 @@
         <section class="hero">
             <h1>Portable Power Solutions for Contractors</h1>
             <p>Portable power stations, solar generators, battery packs, and solar panels for job sites.<br><strong>Free delivery • Veteran-owned</strong></p>
+        </section>
+
+        <section class="priced-brand-strip">
+            <h2>Priced brands in Portable Power</h2>
+            <p>Jackery and Voltec have posted prices. Open a brand to browse power stations, solar generators, cords, and jobsite power on Yorktown Tools.</p>
+            <div class="category-brand-grid">
+                <a class="category-brand-card" href="/shop.html?brand=jackery">
+                    <img src="/img/opt/jackerypowerstation.webp" alt="Jackery portable power station" loading="lazy" decoding="async">
+                    <strong>Jackery</strong>
+                    <span>Browse power stations, solar generators, and accessories</span>
+                </a>
+                <a class="category-brand-card" href="/shop.html?brand=voltec">
+                    <img src="/img/opt/battery-packs.webp" alt="Voltec jobsite power and cords" loading="lazy" decoding="async">
+                    <strong>Voltec</strong>
+                    <span>Browse extension cords, jobsite power, and work lights</span>
+                </a>
+            </div>
         </section>
 
         <section class="grid">
@@ -358,7 +374,7 @@
                     <select class="tool-select" data-category="Portable Power Stations" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="https://www.jackery.com/collections/portable-power-stations">Browse Jackery Power Stations</option>
+                        <option value="/shop.html?brand=jackery&amp;hub=power-stations">Browse Jackery Power Stations</option>
                     </select>
 
                     <div class="custom-section" id="custom-portable-power-stations">
@@ -379,7 +395,7 @@
                     <select class="tool-select" data-category="Solar Generators" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="https://www.jackery.com/collections/solar-generator">Browse Jackery Solar Generators</option>
+                        <option value="/shop.html?brand=jackery&amp;hub=solar">Browse Jackery Solar Generators</option>
                     </select>
 
                     <div class="custom-section" id="custom-solar-generators">
@@ -400,7 +416,7 @@
                     <select class="tool-select" data-category="Solar Panels" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="https://www.jackery.com/collections/solar-panels">Browse Jackery Solar Panels</option>
+                        <option value="/shop.html?brand=jackery&amp;hub=solar">Browse Jackery Solar Panels</option>
                     </select>
 
                     <div class="custom-section" id="custom-solar-panels">
@@ -421,7 +437,7 @@
                     <select class="tool-select" data-category="Battery Packs" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="https://www.jackery.com/collections/battery-pack">Browse Jackery Battery Packs</option>
+                        <option value="/shop.html?brand=jackery&amp;hub=accessories">Browse Jackery Battery Packs</option>
                     </select>
 
                     <div class="custom-section" id="custom-battery-packs">
@@ -458,7 +474,7 @@
             const normalized = category.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-').replace(/[/]/g, '-');
             const customSection = document.getElementById(`custom-${normalized}`);
 
-            if (select.value.startsWith('http')) {
+            if (select.value.startsWith('http') || select.value.includes('.html')) {
                 window.location.href = select.value;
             } else if (select.value === 'custom') {
                 customSection.style.display = 'block';

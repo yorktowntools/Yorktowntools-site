@@ -347,7 +347,6 @@
     <nav id="main-nav">
         <div class="mobile-nav">
             <a href="index.html">Home</a>
-            <a href="/shop.html">Shop</a>
             <a href="/accounts.html">Account Tiers</a>
             <a href="/shop.html#quote">Request a Quote</a>
             <a href="#structural-screws">Structural Screws</a>
@@ -360,7 +359,7 @@
     </nav>
     <div class="storefront-strip">
         Local Delivery Only (No Shipping) across Hampton Roads.
-        <a href="/shop.html">Shop priced items</a>
+        <a href="/shop.html">Priced brands</a>
         <a href="/accounts.html">Account tiers</a>
         <a href="/shop.html#quote">Request a Quote</a>
     </div>
@@ -370,6 +369,23 @@
         <section class="hero">
             <h1>Fasteners for Contractors</h1>
             <p>Structural screws, deck fasteners, concrete anchors, powder-actuated and drywall fasteners, delivered free to the jobsite.</p>
+        </section>
+
+        <section class="priced-brand-strip">
+            <h2>Priced brands in Fasteners</h2>
+            <p>FastenMaster and Aerosmith have posted Bronze prices. Open a brand to browse structural screws, hidden deck fasteners, anchors, and pins on Yorktown Tools.</p>
+            <div class="category-brand-grid">
+                <a class="category-brand-card" href="/shop.html?brand=fastenmaster">
+                    <img src="/img/opt/fasteners.webp" alt="FastenMaster structural and deck fasteners" loading="lazy" decoding="async">
+                    <strong>FastenMaster</strong>
+                    <span>Browse structural screws, hidden deck fasteners, and framing</span>
+                </a>
+                <a class="category-brand-card" href="/shop.html?brand=aerosmith">
+                    <img src="/img/opt/wedge-anchor.webp" alt="Aerosmith anchors" loading="lazy" decoding="async">
+                    <strong>Aerosmith</strong>
+                    <span>Browse wedge anchors, concrete screws, epoxy, and pins</span>
+                </a>
+            </div>
         </section>
 
         <section class="grid">
@@ -383,8 +399,8 @@
                     <select class="tool-select" data-category="Structural Screws & Deck Fasteners" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="https://www.fastenmaster.com/structural-fastening">FastenMaster Structural Screws</option>
-                        <option value="https://www.fastenmaster.com/deck-trim-fastening">FastenMaster Deck Fasteners</option>
+                        <option value="/shop.html?brand=fastenmaster&amp;hub=structural">FastenMaster Structural Screws</option>
+                        <option value="/shop.html?brand=fastenmaster&amp;hub=hidden-deck">FastenMaster Deck Fasteners</option>
                     </select>
 
                     <div class="custom-section" id="custom-structural-screws-deck-fasteners">
@@ -473,7 +489,7 @@
                     <select class="tool-select" data-category="Powder-Actuated Fasteners" onchange="handleSelect(this)">
                         <option value="">Select an option</option>
                         <option value="custom">Request Quote / Other Brands</option>
-                        <option value="https://www.aerosmithfastening.com/fasteners">Aerosmith Drive Pins</option>
+                        <option value="/shop.html?brand=aerosmith&amp;hub=gas-tools">Aerosmith Drive Pins</option>
                         <option value="https://www.ramset.com/products/fasteners/powder">Ramset Powder-Actuated Pins</option>
                         <option value="https://www.ramset.com/products/accessories/powder-loads">Ramset Powder Loads</option>
                     </select>
@@ -534,7 +550,7 @@
             const normalized = category.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
             const customSection = document.getElementById(`custom-${normalized}`);
 
-            if (select.value.startsWith('http')) {
+            if (select.value.startsWith('http') || select.value.includes('.html')) {
                 window.location.href = select.value;
             } else if (select.value === 'custom') {
                 customSection.style.display = 'block';

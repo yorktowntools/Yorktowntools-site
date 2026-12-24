@@ -32,7 +32,7 @@
       "name": "Tekton",
       "priced": true,
       "category": "Hand Tools",
-      "page": "/shop.html?brand=Tekton",
+      "page": "/shop.html?brand=tekton",
       "pricingRule": "MAP_EXACT_MSRP",
       "catalogFile": "/data/tekton-public.json",
       "notes": []
@@ -42,7 +42,7 @@
       "name": "Pyramex",
       "priced": true,
       "category": "Safety & PPE",
-      "page": "/shop.html?brand=Pyramex",
+      "page": "/shop.html?brand=pyramex",
       "pricingRule": "BRONZE",
       "catalogFile": "/data/pyramex-public.json",
       "notes": []
@@ -52,7 +52,7 @@
       "name": "Voltec",
       "priced": true,
       "category": "Jobsite Power",
-      "page": "/shop.html?brand=Voltec",
+      "page": "/shop.html?brand=voltec",
       "pricingRule": "BRONZE",
       "catalogFile": "/data/voltec-public.json",
       "notes": ["copperVolatility"]
@@ -62,7 +62,7 @@
       "name": "Jackery",
       "priced": true,
       "category": "Portable Power",
-      "page": "/shop.html?brand=Jackery",
+      "page": "/shop.html?brand=jackery",
       "pricingRule": "MAP_EXACT_MSRP",
       "catalogFile": "/data/jackery-public.json",
       "notes": []
@@ -72,7 +72,7 @@
       "name": "FastenMaster",
       "priced": true,
       "category": "Fasteners",
-      "page": "/shop.html?brand=FastenMaster",
+      "page": "/shop.html?brand=fastenmaster",
       "pricingRule": "BRONZE",
       "catalogFile": "/data/fastenmaster-public.json",
       "notes": []
@@ -82,7 +82,7 @@
       "name": "Aerosmith",
       "priced": true,
       "category": "Fasteners",
-      "page": "/shop.html?brand=Aerosmith",
+      "page": "/shop.html?brand=aerosmith",
       "pricingRule": "BRONZE",
       "catalogFile": "/data/aerosmith-public.json",
       "notes": []
