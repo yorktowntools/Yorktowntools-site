@@ -84,8 +84,8 @@ const BRANDS = {
         id: "voltec",
         name: "Voltec",
         aliases: ["voltec"],
-        category: "Portable Power",
-        categoryPage: "/portable-power.html",
+        category: "Cords, Power & Lighting",
+        categoryPage: "/cords-power-lighting.html",
         blurb: "Extension cords, jobsite power, work lights, and temporary power at the Bronze commercial price.",
         notice: "Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change.",
         hubs: [
@@ -149,8 +149,8 @@ const BRANDS = {
 const CATEGORY_DIRECTORY = [
     { id: "safety", title: "Safety & PPE", page: "/Safety-PPE.html", image: "/img/opt/safety-glasses.webp", brands: ["pyramex", "victory-series"] },
     { id: "hand-tools", title: "Hand Tools", page: "/precision-hand-tools.html", image: "/img/opt/texton-pics.webp", brands: ["tekton"] },
-    { id: "portable-power", title: "Portable Power", page: "/portable-power.html", image: "/img/opt/jackerypowerstation.webp", brands: ["jackery", "voltec"] },
-    { id: "power-lighting", title: "Power Tools", page: "/Power-tools.html", image: "/img/opt/battery-packs.webp", brands: ["voltec"] },
+    { id: "portable-power", title: "Portable Power", page: "/portable-power.html", image: "/img/opt/jackerypowerstation.webp", brands: ["jackery"] },
+    { id: "cords-power-lighting", title: "Cords, Power & Lighting", page: "/cords-power-lighting.html", image: "/img/opt/battery-packs.webp", brands: ["voltec"] },
     { id: "fasteners", title: "Fasteners", page: "/Fasteners.html", image: "/img/opt/fasteners.webp", brands: ["fastenmaster", "aerosmith"] },
 ];
 
@@ -175,6 +175,13 @@ function cartCount(cart = loadCart()) {
 
 function priceLabel(item) {
     return item.pricingRule === "MAP_EXACT_MSRP" ? "MSRP" : "Bronze";
+}
+
+function sellUnitLabel(unit) {
+    const raw = String(unit || "Each").trim();
+    if (/^each$/i.test(raw)) return "Each";
+    if (/^pair$/i.test(raw)) return "Pair";
+    return raw;
 }
 
 function addToCart(item, qty = 1) {
@@ -239,7 +246,7 @@ function renderCart() {
         <div class="cart-line">
             <div>
                 <strong>${escapeHtml(lineLabel(line))}</strong>
-                <div class="sku-meta">${escapeHtml(line.brand)} · ${money(line.bronzePrice)} ${escapeHtml(priceLabel(line))}${line.packaging ? ` · ${escapeHtml(line.packaging)}` : ""} · ${escapeHtml(line.unit)}</div>
+                <div class="sku-meta">${escapeHtml(line.brand)} · ${money(line.bronzePrice)} ${escapeHtml(priceLabel(line))}${line.packaging ? ` · ${escapeHtml(line.packaging)}` : ""} · ${escapeHtml(sellUnitLabel(line.unit))}</div>
             </div>
             <input type="number" min="1" value="${Number(line.qty)}" data-qty-sku="${escapeHtml(line.sku)}" aria-label="Quantity for ${escapeHtml(line.sku)}">
             <div>${money(line.bronzePrice * line.qty)}</div>
@@ -450,7 +457,9 @@ function cardHtml(item) {
                 <div class="sku-meta">${escapeHtml(item.categoryLabel || item.group || item.category || "")}</div>
                 ${packaging}
                 ${copper}
-                <div class="sku-price">${money(item.bronzePrice)} <small>${item.pricingRule === "MAP_EXACT_MSRP" ? "Exact MSRP" : "Bronze commercial price"} per ${escapeHtml(item.unit || "each")}</small></div>
+                <div class="sku-price">${money(item.bronzePrice)}</div>
+                <div class="sku-sell-unit">${escapeHtml(sellUnitLabel(item.unit))}</div>
+                <div class="sku-price-note">${item.pricingRule === "MAP_EXACT_MSRP" ? "Exact MSRP" : "Bronze commercial price"}</div>
                 <div class="sku-actions">
                     <input type="number" min="1" value="1" data-add-qty="${escapeHtml(item.sku)}" aria-label="Quantity for ${escapeHtml(item.sku)}">
                     <button type="button" class="add-cart-btn" data-add-sku="${escapeHtml(item.sku)}">Add to Local Delivery Order</button>

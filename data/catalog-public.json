@@ -51,7 +51,7 @@
       "id": "voltec",
       "name": "Voltec",
       "priced": true,
-      "category": "Jobsite Power",
+      "category": "Cords, Power & Lighting",
       "page": "/shop.html?brand=voltec",
       "pricingRule": "BRONZE",
       "catalogFile": "/data/voltec-public.json",
