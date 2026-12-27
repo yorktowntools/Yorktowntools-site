@@ -212,10 +212,19 @@
         .card img {
             width: 100%;
             height: clamp(200px, 38vw, 260px);
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
             overflow: hidden;
             display: block;
+            background: #ffffff;
+            padding: 6px;
+        }
+        .card img.card-img-full {
+            object-fit: cover;
+            padding: 0;
+        }
+        .card > div:has(> img) {
+            background: #ffffff;
         }
         .card-content {
             padding: 1.6rem 1.4rem 2rem;
@@ -369,7 +378,7 @@
         <section class="grid">
 
             <div class="card" id="structural-screws">
-                <div style="position:relative;"><img width="1200" height="630" src="/img/brands/fastenmaster-timberlok.jpg" alt="FastenMaster TimberLOK structural screws" loading="lazy"></div>
+                <div style="position:relative;"><img width="1200" height="630" src="/img/brands/fastenmaster-timberlok.jpg" alt="FastenMaster TimberLOK structural screws" loading="lazy" class="card-img-full"></div>
                 <div class="card-content">
                     <h3>Structural Screws & Deck Fasteners</h3>
                     <p>HeadLOK, ThruLOK, TimberLOK, LedgerLOK, FlatLOK, GuardDog, TrapEase, and Cortex hidden fastening.</p>
@@ -392,7 +401,7 @@
             </div>
 
             <div class="card" id="screw-anchors">
-                <div style="position:relative;"><img width="951" height="176" src="/img/brands/aerosmith-surebolt.png" alt="Aerosmith Sure-Bolt screw anchor" loading="lazy"></div>
+                <div style="position:relative;"><img width="1082" height="308" src="/img/brands/aerosmith-surebolt.png" alt="Aerosmith Sure-Bolt screw anchor" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Screw Anchors</h3>
                     <p>Titen HD screw anchors.</p>
@@ -416,7 +425,7 @@
             </div>
 
             <div class="card" id="concrete-screws">
-                <div style="position:relative;"><img width="1199" height="147" src="/img/brands/aerosmith-concrete-screw.png" alt="Aerosmith Sure-Con concrete screw" loading="lazy"></div>
+                <div style="position:relative;"><img width="1366" height="315" src="/img/brands/aerosmith-concrete-screw.png" alt="Aerosmith Sure-Con concrete screw" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Concrete Screws</h3>
                     <p>Concrete screws.</p>
@@ -440,7 +449,7 @@
             </div>
 
             <div class="card" id="wedge-anchors">
-                <div style="position:relative;"><img width="1200" height="299" src="/img/brands/aerosmith-wedge.png" alt="Aerosmith wedge anchor" loading="lazy"></div>
+                <div style="position:relative;"><img width="1368" height="467" src="/img/brands/aerosmith-wedge.png" alt="Aerosmith wedge anchor" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Wedge & Drop-In Anchors</h3>
                     <p>Wedge anchors and drop-in anchors.</p>
@@ -465,7 +474,7 @@
             </div>
 
             <div class="card" id="powder-actuated">
-                <div style="position:relative;"><img width="1200" height="1200" src="/img/brands/aerosmith-versapin.jpg" alt="Aerosmith VersaPin collated pins" loading="lazy"></div>
+                <div style="position:relative;"><img width="1068" height="661" src="/img/brands/aerosmith-versapin.jpg" alt="Aerosmith VersaPin collated pins" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Powder-Actuated Fasteners</h3>
                     <p>Powder-actuated pins and loads.</p>
@@ -490,7 +499,7 @@
             </div>
 
             <div class="card" id="drywall-screws">
-                <div style="position:relative;"><img width="1200" height="630" src="/img/brands/fastenmaster-pamfast.png" alt="FastenMaster PamFast drywall fastening system" loading="lazy"></div>
+                <div style="position:relative;"><img width="1200" height="630" src="/img/brands/fastenmaster-pamfast.png" alt="FastenMaster PamFast drywall fastening system" loading="lazy" class="card-img-full"></div>
                 <div class="card-content">
                     <h3>Drywall Screws</h3>
                     <p>Drywall screws and fasteners.</p>

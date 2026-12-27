@@ -212,10 +212,19 @@
         .card img {
             width: 100%;
             height: clamp(200px, 38vw, 260px);
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
             overflow: hidden;
             display: block;
+            background: #ffffff;
+            padding: 6px;
+        }
+        .card img.card-img-full {
+            object-fit: cover;
+            padding: 0;
+        }
+        .card > div:has(> img) {
+            background: #ffffff;
         }
         .card-content {
             padding: 1.6rem 1.4rem 2rem;
@@ -370,7 +379,7 @@
 
             <!-- Wrenches Card -->
             <div class="card" id="wrenches">
-                <div style="position:relative;"><img width="1200" height="800" src="/img/brands/tekton-wrenches.jpg" alt="Tekton combination wrench set" loading="lazy"></div>
+                <div style="position:relative;"><img width="2009" height="1382" src="/img/brands/tekton-wrenches.jpg" alt="Tekton combination wrench set" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Wrenches & Torque</h3>
                     <p>Ratcheting combination, adjustable, torque wrenches, flare nut, and specialty. SAE & metric.</p>
@@ -401,7 +410,7 @@
 
             <!-- Pliers Card -->
             <div class="card" id="pliers">
-                <div style="position:relative;"><img width="1200" height="800" src="/img/brands/tekton-pliers.jpg" alt="Tekton pliers set" loading="lazy"></div>
+                <div style="position:relative;"><img width="1923" height="1563" src="/img/brands/tekton-pliers.jpg" alt="Tekton pliers set" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Pliers & Cutters</h3>
                     <p>Needle nose, slip joint, locking, cutters, and more. High-leverage designs.</p>
@@ -432,7 +441,7 @@
 
             <!-- Measuring Card -->
             <div class="card" id="measuring">
-                <div style="position:relative;"><img width="1125" height="757" src="/img/opt/bosch-laser.webp" alt="Measuring Tools" loading="lazy"></div>
+                <div style="position:relative;"><img width="1125" height="757" src="/img/opt/bosch-laser.webp" alt="Measuring Tools" loading="lazy" class="card-img-full"></div>
                 <div class="card-content">
                     <h3>Measuring & Layout</h3>
                     <p>Tape measures, levels, squares, calipers, and laser tools.</p>
@@ -461,7 +470,7 @@
 
             <!-- Screwdrivers Card -->
             <div class="card" id="screwdrivers">
-                <div style="position:relative;"><img width="1200" height="800" src="/img/brands/tekton-screwdrivers.jpg" alt="Tekton screwdriver set" loading="lazy"></div>
+                <div style="position:relative;"><img width="1957" height="1235" src="/img/brands/tekton-screwdrivers.jpg" alt="Tekton screwdriver set" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Screwdrivers & Sets</h3>
                     <p>Phillips, flathead, Torx, nut drivers, and multi-bit. Insulated and precision options.</p>
@@ -490,7 +499,7 @@
 
             <!-- Hex & Torx Card -->
             <div class="card" id="hex-torx">
-                <div style="position:relative;"><img width="1200" height="800" src="/img/brands/tekton-hex.jpg" alt="Tekton hex and Torx key set" loading="lazy"></div>
+                <div style="position:relative;"><img width="2003" height="1491" src="/img/brands/tekton-hex.jpg" alt="Tekton hex and Torx key set" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Hex Keys & Torx</h3>
                     <p>Allen wrenches, Torx bits, ball-end hex sets. SAE, metric, and tamper-proof.</p>
@@ -518,7 +527,7 @@
 
             <!-- Specialty Card -->
             <div class="card" id="specialty">
-                <div style="position:relative;"><img width="1200" height="800" src="/img/brands/tekton-pry.jpg" alt="Tekton pick and pry bar set" loading="lazy"></div>
+                <div style="position:relative;"><img width="2038" height="1366" src="/img/brands/tekton-pry.jpg" alt="Tekton pick and pry bar set" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Specialty Tools</h3>
                     <p>Pipe wrenches, chisels, punches, bolt extractors, picks, prying tools, and other task-specific items.</p>

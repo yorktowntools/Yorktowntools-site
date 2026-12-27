@@ -212,10 +212,19 @@
         .card img {
             width: 100%;
             height: clamp(200px, 38vw, 260px);
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
             overflow: hidden;
             display: block;
+            background: #ffffff;
+            padding: 6px;
+        }
+        .card img.card-img-full {
+            object-fit: cover;
+            padding: 0;
+        }
+        .card > div:has(> img) {
+            background: #ffffff;
         }
         .card-content {
             padding: 1.6rem 1.4rem 2rem;
@@ -369,7 +378,7 @@
 
             <!-- Drill Bits -->
             <div class="card" id="drill-bits">
-                <div style="position:relative;"><img width="1125" height="813" src="/img/opt/torquebits.webp" alt="Drill Bits & Driver Bits" loading="lazy"></div>
+                <div style="position:relative;"><img width="1265" height="969" src="/img/opt/torquebits.webp" alt="Drill Bits & Driver Bits" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Drill Bits & Driver Bits</h3>
                     <p>Shockwave impact bits, titanium & cobalt drill bits, step bits, spade bits, masonry.</p>
@@ -399,7 +408,7 @@
 
             <!-- Recip Blades -->
             <div class="card" id="recip-blades">
-                <div style="position:relative;"><img width="1125" height="650" src="/img/opt/sawzallblade.webp" alt="Reciprocating Saw Blades" loading="lazy"></div>
+                <div style="position:relative;"><img width="1125" height="650" src="/img/opt/sawzallblade.webp" alt="Reciprocating Saw Blades" loading="lazy" class="card-img-full"></div>
                 <div class="card-content">
                     <h3>Reciprocating Saw Blades</h3>
                     <p>Demo Demon, Steel Demon, wood/metal/nail-embedded, carbide-tipped blades.</p>
@@ -426,7 +435,7 @@
 
             <!-- Circular Blades -->
             <div class="card" id="circular-blades">
-                <div style="position:relative;"><img width="1125" height="1119" src="/img/opt/circularsawblade.webp" alt="Circular Saw Blades" loading="lazy"></div>
+                <div style="position:relative;"><img width="1125" height="1119" src="/img/opt/circularsawblade.webp" alt="Circular Saw Blades" loading="lazy" class="card-img-full"></div>
                 <div class="card-content">
                     <h3>Circular Saw Blades</h3>
                     <p>7-1/4" framing, finish, ultra-fine, metal-cutting, and fiber cement blades.</p>
@@ -455,7 +464,7 @@
 
             <!-- Hole Saws -->
             <div class="card" id="hole-saws">
-                <div style="position:relative;"><img width="1125" height="861" src="/img/opt/holesawblade.webp" alt="Hole Saws" loading="lazy"></div>
+                <div style="position:relative;"><img width="1125" height="861" src="/img/opt/holesawblade.webp" alt="Hole Saws" loading="lazy" class="card-img-full"></div>
                 <div class="card-content">
                     <h3>Hole Saws & Accessories</h3>
                     <p>Bi-metal, carbide-grit, diamond, arbors, and complete kits.</p>
@@ -484,7 +493,7 @@
 
             <!-- Abrasives -->
             <div class="card" id="abrasives">
-                <div style="position:relative;"><img width="1125" height="1099" src="/img/opt/sandwich.webp" alt="Abrasives & Sanding" loading="lazy"></div>
+                <div style="position:relative;"><img width="1185" height="1219" src="/img/opt/sandwich.webp" alt="Abrasives & Sanding" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Abrasives & Sanding Discs</h3>
                     <p>Flap discs, grinding wheels, sanding sheets, quick-lock discs, wire wheels.</p>
@@ -511,7 +520,7 @@
 
             <!-- Bit & Blade Sets -->
             <div class="card" id="sets">
-                <div style="position:relative;"><img width="1125" height="1126" src="/img/opt/assortedpacksawblades.webp" alt="Bit & Blade Sets" loading="lazy"></div>
+                <div style="position:relative;"><img width="1125" height="1126" src="/img/opt/assortedpacksawblades.webp" alt="Bit & Blade Sets" loading="lazy" class="card-img-full"></div>
                 <div class="card-content">
                     <h3>Bit & Blade Sets</h3>
                     <p>Bulk packs and contractor kits for crews.</p>

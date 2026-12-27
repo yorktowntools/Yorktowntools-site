@@ -199,10 +199,19 @@
         .card img {
             width: 100%;
             height: clamp(200px, 38vw, 260px);
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
             overflow: hidden;
             display: block;
+            background: #ffffff;
+            padding: 6px;
+        }
+        .card img.card-img-full {
+            object-fit: cover;
+            padding: 0;
+        }
+        .card > div:has(> img) {
+            background: #ffffff;
         }
         .card-content {
             padding: 1.6rem 1.4rem 2rem;
@@ -356,7 +365,7 @@
         <section class="grid">
 
             <div class="card" id="extension-cords">
-                <div style="position:relative;"><img width="1200" height="1200" src="/img/brands/voltec-extension-cord.jpg" alt="Voltec heavy-duty extension cord" loading="lazy"></div>
+                <div style="position:relative;"><img width="863" height="1284" src="/img/brands/voltec-extension-cord.jpg" alt="Voltec heavy-duty extension cord" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Extension Cords</h3>
                     <p>Jobsite extension cords, workbench cords, and cord reels for daily commercial use.</p>
@@ -378,7 +387,7 @@
             </div>
 
             <div class="card" id="jobsite-lighting">
-                <div style="position:relative;"><img width="1200" height="1200" src="/img/brands/voltec-work-light.jpg" alt="Voltec LED jobsite work light" loading="lazy"></div>
+                <div style="position:relative;"><img width="645" height="1319" src="/img/brands/voltec-work-light.jpg" alt="Voltec LED jobsite work light" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Jobsite Lighting</h3>
                     <p>Work lights, string lights, and temporary area lighting for indoor and outdoor crews.</p>
@@ -400,7 +409,7 @@
             </div>
 
             <div class="card" id="power-distribution">
-                <div style="position:relative;"><img width="1200" height="1200" src="/img/brands/voltec-power-box.jpg" alt="Voltec power distribution box" loading="lazy"></div>
+                <div style="position:relative;"><img width="1313" height="932" src="/img/brands/voltec-power-box.jpg" alt="Voltec power distribution box" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Power Distribution</h3>
                     <p>Spider boxes, temporary power, surge centers, and wiring devices for the jobsite.</p>

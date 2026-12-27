@@ -212,10 +212,19 @@
         .card img {
             width: 100%;
             height: clamp(200px, 38vw, 260px);
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
             overflow: hidden;
             display: block;
+            background: #ffffff;
+            padding: 6px;
+        }
+        .card img.card-img-full {
+            object-fit: cover;
+            padding: 0;
+        }
+        .card > div:has(> img) {
+            background: #ffffff;
         }
         .card-content {
             padding: 1.6rem 1.4rem 2rem;
@@ -371,7 +380,7 @@
 
             <!-- Work Gloves -->
             <div class="card" id="gloves">
-                <div style="position:relative;"><img width="1200" height="800" src="/img/brands/pyramex-gloves.jpg" alt="Pyramex work gloves" loading="lazy"></div>
+                <div style="position:relative;"><img width="1217" height="1223" src="/img/brands/pyramex-gloves.jpg" alt="Pyramex work gloves" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Work Gloves</h3>
                     <p>Cut-resistant, impact, high-dexterity, insulated, nitrile-coated, and more.</p>
@@ -399,7 +408,7 @@
 
             <!-- Safety Glasses -->
             <div class="card" id="eyewear">
-                <div style="position:relative;"><img width="1200" height="800" src="/img/brands/pyramex-glasses.jpg" alt="Pyramex safety glasses" loading="lazy"></div>
+                <div style="position:relative;"><img width="2026" height="1211" src="/img/brands/pyramex-glasses.jpg" alt="Pyramex safety glasses" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Safety Glasses & Goggles</h3>
                     <p>ANSI Z87.1+ rated, anti-fog, tinted, sealed goggles.</p>
@@ -425,7 +434,7 @@
 
             <!-- Hearing Protection -->
             <div class="card" id="hearing">
-                <div style="position:relative;"><img width="1200" height="800" src="/img/brands/pyramex-hearing.jpg" alt="Pyramex hearing protection" loading="lazy"></div>
+                <div style="position:relative;"><img width="2246" height="2393" src="/img/brands/pyramex-hearing.jpg" alt="Pyramex hearing protection" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Hearing Protection</h3>
                     <p>Earmuffs, foam earplugs, banded plugs, high NRR options.</p>
@@ -451,7 +460,7 @@
 
             <!-- Hard Hats -->
             <div class="card" id="hardhats">
-                <div style="position:relative;"><img width="1200" height="800" src="/img/brands/pyramex-hardhat.jpg" alt="Pyramex Ridgeline hard hat" loading="lazy"></div>
+                <div style="position:relative;"><img width="1622" height="1246" src="/img/brands/pyramex-hardhat.jpg" alt="Pyramex Ridgeline hard hat" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Hard Hats & Helmets</h3>
                     <p>Type I & II, vented/unvented, cap or full-brim styles.</p>
@@ -477,7 +486,7 @@
 
             <!-- Respirators -->
             <div class="card" id="respiratory">
-                <div style="position:relative;"><img width="1200" height="800" src="/img/brands/pyramex-respirator.jpg" alt="Pyramex respirator masks" loading="lazy"></div>
+                <div style="position:relative;"><img width="1211" height="1221" src="/img/brands/pyramex-respirator.jpg" alt="Pyramex respirator masks" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Respirators & Masks</h3>
                     <p>N95, half-mask, full-face, filters, cartridges.</p>
@@ -502,7 +511,7 @@
 
             <!-- Hi-Vis Apparel -->
             <div class="card" id="hi-vis">
-                <div style="position:relative;"><img width="1200" height="800" src="/img/brands/pyramex-hivis.jpg" alt="Pyramex hi-vis sweatshirt" loading="lazy"></div>
+                <div style="position:relative;"><img width="1124" height="1252" src="/img/brands/pyramex-hivis.jpg" alt="Pyramex hi-vis sweatshirt" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Hi-Vis Apparel</h3>
                     <p>ANSI Class 2/3 vests, jackets, shirts, cooling gear.</p>
@@ -527,7 +536,7 @@
 
             <!-- Fall Protection -->
             <div class="card" id="fall">
-                <div style="position:relative;"><img width="1200" height="1200" src="/img/brands/safewaze-harness.jpg" alt="Safewaze full body harness" loading="lazy"></div>
+                <div style="position:relative;"><img width="581" height="1027" src="/img/brands/safewaze-harness.jpg" alt="Safewaze full body harness" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Fall Protection</h3>
                     <p>Harnesses, lanyards, self-retracting lifelines, anchor points.</p>

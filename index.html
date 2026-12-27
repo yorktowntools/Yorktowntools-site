@@ -570,10 +570,19 @@
         .card img {
             width: 100%;
             height: clamp(200px, 37vw, 255px);
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
             overflow: hidden;
             display: block;
+            background: #ffffff;
+            padding: 6px;
+        }
+        .card img.card-img-full {
+            object-fit: cover;
+            padding: 0;
+        }
+        .card > div:has(> img) {
+            background: #ffffff;
         }
         .card-content { padding: 1.6rem 1.4rem 2rem; text-align: center; }
         .card h3 { color: var(--navy); margin: 0 0 0.8rem; font-size: 1.38rem; font-weight: 700; }
@@ -849,35 +858,35 @@
             <h2>Tools & Equipment</h2>
             <div class="grid">
                 <a href="/precision-hand-tools.html" class="card">
-                    <img width="1200" height="800" src="/img/brands/tekton-wrenches.jpg" alt="Tekton combination wrench set" loading="lazy" decoding="async">
+                    <img width="2009" height="1382" src="/img/brands/tekton-wrenches.jpg" alt="Tekton combination wrench set" loading="lazy" decoding="async">
                     <div class="card-content">
                         <h3>Hand Tools</h3>
                         <p>Wrenches, pliers, levels, and layout tools built for daily abuse.</p>
                     </div>
                 </a>
                 <a href="/Power-tools.html" class="card">
-                    <img width="1024" height="1365" src="/img/opt/eda4f95b-582f-40ac-965c-1d0351b6448a.webp" alt="Power tools" loading="lazy" decoding="async">
+                    <img width="1024" height="1365" src="/img/opt/eda4f95b-582f-40ac-965c-1d0351b6448a.webp" alt="Power tools" loading="lazy" decoding="async" class="card-img-full">
                     <div class="card-content">
                         <h3>Power Tools</h3>
                         <p>Drills, saws, impacts, combo kits, batteries, and chargers for working crews.</p>
                     </div>
                 </a>
                 <a href="/Hydraulics.html" class="card">
-                    <img width="512" height="569" src="/img/opt/durapac-sdl-card.webp" alt="Heavy lifting and hydraulics" loading="lazy" decoding="async">
+                    <img width="573" height="631" src="/img/opt/durapac-sdl-card.webp" alt="Heavy lifting and hydraulics" loading="lazy" decoding="async">
                     <div class="card-content">
                         <h3>Heavy Lifting & Hydraulics</h3>
                         <p>Cylinders, pumps, and jack stands for heavy equipment.</p>
                     </div>
                 </a>
                 <a href="/portable-power.html" class="card">
-                    <img width="1200" height="800" src="/img/brands/jackery-solar-generator.jpg" alt="Jackery solar generator kit" loading="lazy" decoding="async">
+                    <img width="1329" height="847" src="/img/brands/jackery-solar-generator.jpg" alt="Jackery solar generator kit" loading="lazy" decoding="async">
                     <div class="card-content">
                         <h3>Portable Power & Generators</h3>
                         <p>Power stations, solar generators, and battery systems for remote sites.</p>
                     </div>
                 </a>
                 <a href="/Measuring tools.html" class="card">
-                    <img width="1125" height="757" src="/img/opt/bosch-laser.webp" alt="Measuring and layout tools" loading="lazy" decoding="async">
+                    <img width="1125" height="757" src="/img/opt/bosch-laser.webp" alt="Measuring and layout tools" loading="lazy" decoding="async" class="card-img-full">
                     <div class="card-content">
                         <h3>Measuring & Layout</h3>
                         <p>Levels, lasers, tapes, and squares for accurate layout.</p>
@@ -890,28 +899,28 @@
             <h2>Jobsite Consumables</h2>
             <div class="grid">
                 <a href="/Safety-PPE.html" class="card">
-                    <img width="1200" height="800" src="/img/brands/pyramex-gloves.jpg" alt="Pyramex work gloves" loading="lazy" decoding="async">
+                    <img width="1217" height="1223" src="/img/brands/pyramex-gloves.jpg" alt="Pyramex work gloves" loading="lazy" decoding="async">
                     <div class="card-content">
                         <h3>Safety & PPE</h3>
                         <p>Gloves, eyewear, hearing, hi-vis, and fall protection for the crew.</p>
                     </div>
                 </a>
                 <a href="/Bits-blades.html" class="card">
-                    <img width="1536" height="1024" src="/img/opt/blades.webp" alt="Bits and blades" loading="lazy" decoding="async">
+                    <img width="1536" height="1024" src="/img/opt/blades.webp" alt="Bits and blades" loading="lazy" decoding="async" class="card-img-full">
                     <div class="card-content">
                         <h3>Bits & Blades</h3>
                         <p>Blades, bits, and abrasives that keep the work moving.</p>
                     </div>
                 </a>
                 <a href="/Fasteners.html" class="card">
-                    <img width="1200" height="630" src="/img/brands/fastenmaster-timberlok.jpg" alt="FastenMaster TimberLOK structural screws" loading="lazy" decoding="async">
+                    <img width="1200" height="630" src="/img/brands/fastenmaster-timberlok.jpg" alt="FastenMaster TimberLOK structural screws" loading="lazy" decoding="async" class="card-img-full">
                     <div class="card-content">
                         <h3>Fasteners</h3>
                         <p>Structural screws, deck fasteners, concrete anchors, and drywall fasteners.</p>
                     </div>
                 </a>
                 <a href="/cords-power-lighting.html" class="card">
-                    <img width="1200" height="800" src="/img/brands/voltec-extension-cord.jpg" alt="Voltec heavy-duty extension cord" loading="lazy" decoding="async">
+                    <img width="863" height="1284" src="/img/brands/voltec-extension-cord.jpg" alt="Voltec heavy-duty extension cord" loading="lazy" decoding="async">
                     <div class="card-content">
                         <h3>Cords, Power & Lighting</h3>
                         <p>Voltec extension cords, jobsite lighting, and temporary power distribution.</p>
@@ -924,14 +933,14 @@
             <h2>Access & Storage</h2>
             <div class="grid">
                 <a href="/Ladders.html" class="card">
-                    <img width="1125" height="756" src="/img/opt/laddercloseup.webp" alt="Ladders" loading="lazy" decoding="async">
+                    <img width="1125" height="756" src="/img/opt/laddercloseup.webp" alt="Ladders" loading="lazy" decoding="async" class="card-img-full">
                     <div class="card-content">
                         <h3>Ladders</h3>
                         <p>Fiberglass platform, step, extension, and articulating ladders.</p>
                     </div>
                 </a>
                 <a href="/Storage-organization.html" class="card">
-                    <img width="1024" height="1024" src="/img/opt/knaack.webp" alt="Storage" loading="lazy" decoding="async">
+                    <img width="875" height="1153" src="/img/opt/knaack.webp" alt="Storage" loading="lazy" decoding="async">
                     <div class="card-content">
                         <h3>Storage</h3>
                         <p>Lockable boxes, bags, and organizers that keep tools secure on the job.</p>
