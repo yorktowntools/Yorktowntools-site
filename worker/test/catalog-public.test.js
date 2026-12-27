@@ -129,8 +129,22 @@ test("Pyramex public catalog is sell-price-only with official image paths and no
   }
   assert.equal(pyramex.items.find((row) => row[0] === "SB5710D")[5], 41.16);
   assert.equal(pyramex.items.find((row) => row[0] === "SB5710D")[4], "Dozen (12)");
-  assert.equal(pyramex.items.find((row) => row[0] === "S2510ST")[5], 29.64);
+  assert.equal(pyramex.items.find((row) => row[0] === "S2510ST")[5], 27.81);
+  assert.equal(pyramex.items.find((row) => row[0] === "S2510ST")[4], "Dozen (12)");
+  assert.equal(pyramex.items.find((row) => row[0] === "S4110STM")[5], 29.08);
+  assert.equal(pyramex.items.find((row) => row[0] === "S4110STM")[4], "Dozen (12)");
+  assert.equal(pyramex.items.find((row) => row[0] === "GL601L")[5], 39.53);
   assert.equal(pyramex.items.find((row) => row[0] === "GL601L")[4], "Dozen (12 pairs)");
+  assert.equal(pyramex.items.find((row) => row[0] === "GL507CL")[5], 106.02);
+  assert.equal(pyramex.items.find((row) => row[0] === "GL507CL")[4], "Dozen (12 pairs)");
+  assert.equal(pyramex.items.find((row) => row[0] === "GL3006CKFL")[5], 10.54);
+  assert.equal(pyramex.items.find((row) => row[0] === "GL3006CKFL")[4], "Pair");
+  assert.equal(pyramex.items.find((row) => row[0] === "HP44110")[5], 166.78);
+  assert.equal(pyramex.items.find((row) => row[0] === "HP44110")[4], "Case of 16");
+  assert.equal(pyramex.items.find((row) => row[0] === "HP54110")[5], 312);
+  assert.equal(pyramex.items.find((row) => row[0] === "HP54110")[4], "Case of 12");
+  assert.equal(pyramex.items.find((row) => row[0] === "RSZH3310L")[5], 65.9);
+  assert.equal(pyramex.items.find((row) => row[0] === "RSZH3310L")[4], "Each");
   assert.equal(fastenmaster.items.find((row) => row[0] === "O-FMTLOK04-INDY")[4], 117.19);
   assert.equal(fastenmaster.items.find((row) => row[0] === "O-FMTLOK04-INDY")[3], "Carton of 75");
   assert.equal(aerosmith.items.find((row) => row[0] === "GT012PFP")[4], 77.5);

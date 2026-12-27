@@ -1,11 +1,11 @@
 (function () {
     const FEATURED = [
-        { sku: "S2510ST", title: "Ztek Clear Anti-Fog Safety Glasses", price: 29.64, unit: "Dozen (12)" },
-        { sku: "S4110STM", title: "Intruder Clear H2MAX Anti-Fog Glasses", price: 30.96, unit: "Dozen (12)" },
-        { sku: "GL601L", title: "Micro-Foam Nitrile 15G Work Glove", price: 42.00, unit: "Dozen (12 pairs)" },
-        { sku: "GL507CL", title: "Insulated Cold-Weather Cut A4 Latex Glove", price: 112.68, unit: "Dozen (12 pairs)" },
-        { sku: "GL3006CKFL", title: "Fleece-Lined Goatskin Driver, Cut A5", price: 11.20, unit: "Pair" },
-        { sku: "HP44110", title: "Ridgeline Cap-Style Hard Hat", price: 177.28, unit: "Case of 16" },
+        { sku: "S2510ST", title: "Ztek Clear Anti-Fog Safety Glasses", price: 27.81, regularPrice: 29.64, unit: "Dozen (12)" },
+        { sku: "S4110STM", title: "Intruder Clear H2MAX Anti-Fog Glasses", price: 29.08, regularPrice: 30.96, unit: "Dozen (12)" },
+        { sku: "GL601L", title: "Micro-Foam Nitrile 15G Work Glove", price: 39.53, regularPrice: 42.00, unit: "Dozen (12 pairs)" },
+        { sku: "GL507CL", title: "Insulated Cold-Weather Cut A4 Latex Glove", price: 106.02, regularPrice: 112.68, unit: "Dozen (12 pairs)" },
+        { sku: "GL3006CKFL", title: "Fleece-Lined Goatskin Driver, Cut A5", price: 10.54, regularPrice: 11.20, unit: "Pair" },
+        { sku: "HP44110", title: "Ridgeline Cap-Style Hard Hat", price: 166.78, regularPrice: 177.28, unit: "Case of 16" },
         { sku: "HP54110", title: "Ridgeline Full-Brim Hard Hat", price: 312.00, unit: "Case of 12" },
         { sku: "RSZH3310L", title: "Class 3 Premium Hi-Vis Full-Zip Sweatshirt", price: 65.90, unit: "Each" },
     ];
@@ -52,12 +52,15 @@
                 : `<div class="winter-flyer-photo-fallback">${escapeHtml(feature.sku)}</div>`;
             const price = feature.price;
             const unit = sellUnitLabel(feature.unit || item.unit);
+            const was = feature.regularPrice
+                ? `<span class="winter-flyer-was">${money(feature.regularPrice)}</span>`
+                : "";
             return `
                 <a class="winter-flyer-card" href="${href}">
                     <div class="winter-flyer-photo">${photo}</div>
                     <h3>${escapeHtml(feature.title)}</h3>
                     <p class="winter-flyer-sku">${escapeHtml(feature.sku)}</p>
-                    <p class="winter-flyer-price">${money(price)}</p>
+                    <p class="winter-flyer-price">${money(price)}${was}</p>
                     <p class="winter-flyer-unit">${escapeHtml(unit)}</p>
                 </a>
             `;
