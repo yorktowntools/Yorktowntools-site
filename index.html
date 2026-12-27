@@ -567,11 +567,12 @@
             transform: translateY(-12px); 
             box-shadow: 0 25px 55px rgba(0,0,0,0.18); 
         }
-        .card img { 
-            width: 100%; 
-            height: clamp(200px, 37vw, 255px); 
-            object-fit: contain; 
-            background: #f7f9fc;
+        .card img {
+            width: 100%;
+            height: clamp(200px, 37vw, 255px);
+            object-fit: cover;
+            object-position: center;
+            overflow: hidden;
             display: block;
         }
         .card-content { padding: 1.6rem 1.4rem 2rem; text-align: center; }
