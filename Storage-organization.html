@@ -212,10 +212,19 @@
         .card img {
             width: 100%;
             height: clamp(200px, 38vw, 260px);
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
             overflow: hidden;
             display: block;
+            background: #ffffff;
+            padding: 6px;
+        }
+        .card img.card-img-full {
+            object-fit: cover;
+            padding: 0;
+        }
+        .card > div:has(> img) {
+            background: #ffffff;
         }
         .card-content {
             padding: 1.6rem 1.4rem 2rem;
@@ -367,7 +376,7 @@
 
             <!-- Modular Storage -->
             <div class="card" id="modular">
-                <div style="position:relative;"><img width="800" height="1200" src="Milwaukeepackout.JPG" alt="Modular Stackable Systems" loading="lazy"></div>
+                <div style="position:relative;"><img width="719" height="1289" src="Milwaukeepackout.JPG" alt="Modular Stackable Systems" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Modular Stackable Systems</h3>
                     <p>Interlocking, durable, customizable storage that stacks securely, perfect for pros on the move.</p>
@@ -394,7 +403,7 @@
 
             <!-- Tool Bags -->
             <div class="card" id="toolbags">
-                <div style="position:relative;"><img width="1024" height="1536" src="/img/opt/klientoolbag.webp" alt="Tool Bags" loading="lazy"></div>
+                <div style="position:relative;"><img width="892" height="1272" src="/img/opt/klientoolbag.webp" alt="Tool Bags" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Tool Bags</h3>
                     <p>Durable, padded, multi-pocket bags, backpack, tote, or roller styles for daily carry.</p>
@@ -420,7 +429,7 @@
 
             <!-- Small Parts Organizers -->
             <div class="card" id="smallparts">
-                <div style="position:relative;"><img width="1125" height="1117" src="/img/opt/dewaltsmallparts.webp" alt="Small Parts Organizers" loading="lazy"></div>
+                <div style="position:relative;"><img width="1125" height="1117" src="/img/opt/dewaltsmallparts.webp" alt="Small Parts Organizers" loading="lazy" class="card-img-full"></div>
                 <div class="card-content">
                     <h3>Small Parts Organizers</h3>
                     <p>Clear lids, removable bins, deep organizers, keep fasteners, bits, and small items sorted.</p>
@@ -445,7 +454,7 @@
 
             <!-- Jobsite Boxes -->
             <div class="card" id="jobsite">
-                <div style="position:relative;"><img width="1024" height="1024" src="/img/opt/knaack.webp" alt="Jobsite Boxes & Chests" loading="lazy"></div>
+                <div style="position:relative;"><img width="875" height="1153" src="/img/opt/knaack.webp" alt="Jobsite Boxes & Chests" loading="lazy"></div>
                 <div class="card-content">
                     <h3>Jobsite Boxes & Chests</h3>
                     <p>Heavy-duty, weatherproof, lockable storage for tools and materials left on site.</p>

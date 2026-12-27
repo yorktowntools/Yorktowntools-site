@@ -278,10 +278,19 @@
         .card img {
             width: 100%;
             height: clamp(200px, 38vw, 260px);
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
             overflow: hidden;
             display: block;
+            background: #ffffff;
+            padding: 6px;
+        }
+        .card img.card-img-full {
+            object-fit: cover;
+            padding: 0;
+        }
+        .card > div:has(> img) {
+            background: #ffffff;
         }
         .card-content {
             padding: 1.6rem 1.4rem 2rem;
@@ -568,7 +577,7 @@
 
             <div class="grid">
                 <a href="/precision-hand-tools.html" class="card">
-                    <img width="1536" height="1024" src="/img/opt/pliers.webp" alt="Precision hand tools that last a lifetime" loading="lazy">
+                    <img width="1536" height="1024" src="/img/opt/pliers.webp" alt="Precision hand tools that last a lifetime" loading="lazy" class="card-img-full">
                     <div class="card-content">
                         <h3>Precision Hand Tools</h3>
                         <p>Eliminate slippage, stripped bolts, and callbacks. Get torque-perfect results every time with wrenches, pliers, levels, and layout tools built for daily abuse.</p>
@@ -576,7 +585,7 @@
                 </a>
 
                 <a href="/Power-tools.html" class="card">
-                    <img src="/Dewalttoolpile.PNG" alt="Cordless power tools for fast, reliable work" loading="lazy">
+                    <img src="/Dewalttoolpile.PNG" alt="Cordless power tools for fast, reliable work" loading="lazy" class="card-img-full">
                     <div class="card-content">
                         <h3>Power Tools & Combo Kits</h3>
                         <p>Cut faster, drill straighter, drive stronger. Stock up on systems that keep your crew productive, includes high-output batteries and rapid chargers so you're never waiting.</p>
@@ -584,7 +593,7 @@
                 </a>
 
                 <a href="/Measuring tools.html" class="card">
-                    <img width="1125" height="757" src="/img/opt/bosch-laser.webp" alt="Measuring and layout tools for dead-accurate work" loading="lazy">
+                    <img width="1125" height="757" src="/img/opt/bosch-laser.webp" alt="Measuring and layout tools for dead-accurate work" loading="lazy" class="card-img-full">
                     <div class="card-content">
                         <h3>Measuring & Layout</h3>
                         <p>Dead-accurate levels, lasers, tapes, and squares that eliminate rework and speed layout on base and commercial projects, premium brands like Stabila, Bosch, and Dewalt for precision you can trust.</p>
@@ -598,7 +607,7 @@
             <p style="text-align:center;max-width:900px;margin:0 auto 2.5rem;color:#555;">Everything your crew needs to work safer, smarter, and faster, delivered free to your site or base.</p>
             <div class="grid">
                 <a href="/Bits-blades.html" class="card">
-                    <img width="1536" height="1024" src="/img/opt/blades.webp" alt="Long-lasting bits and blades" loading="lazy">
+                    <img width="1536" height="1024" src="/img/opt/blades.webp" alt="Long-lasting bits and blades" loading="lazy" class="card-img-full">
                     <div class="card-content">
                         <h3>Bits, Blades & Abrasives</h3>
                         <p>Stop wasting time on dull consumables. Get blades that stay sharp 3-5× longer, fewer changeouts, less downtime, lower cost per cut.</p>
@@ -606,14 +615,14 @@
                 </a>
 
                 <a href="/Fasteners.html" class="card">
-                    <img width="710" height="710" src="/img/opt/fasteners.webp" alt="Screws on a wood deck" loading="lazy">
+                    <img width="710" height="710" src="/img/opt/fasteners.webp" alt="Screws on a wood deck" loading="lazy" class="card-img-full">
                     <div class="card-content">
                         <h3>Fasteners</h3>
                         <p>Structural screws, deck fasteners, concrete anchors, powder-actuated and drywall fasteners, delivered free to the jobsite.</p>
                     </div>
                 </a>
                 <a href="/Hydraulics.html" class="card">
-                    <img width="512" height="569" src="/img/opt/durapac-sdl-card.webp" alt="Durapac Safe-D-Lock jack stand" loading="lazy" decoding="async">
+                    <img width="573" height="631" src="/img/opt/durapac-sdl-card.webp" alt="Durapac Safe-D-Lock jack stand" loading="lazy" decoding="async">
                     <div class="card-content">
                         <h3>Hydraulics & Heavy Lifting</h3>
                         <p>Cylinders, pumps, and jack stands for heavy equipment. When safety and precise control matter most.</p>
@@ -621,7 +630,7 @@
                 </a>
 
                 <a href="/Storage-organization.html" class="card">
-                    <img width="1024" height="1024" src="/img/opt/knaack.webp" alt="Jobsite storage and organization" loading="lazy">
+                    <img width="875" height="1153" src="/img/opt/knaack.webp" alt="Jobsite storage and organization" loading="lazy">
                     <div class="card-content">
                         <h3>Storage & Organization</h3>
                         <p>End lost tools and theft. Lockable boxes keep your investment secure and your crew rolling from job to job without missing a beat.</p>
@@ -629,7 +638,7 @@
                 </a>
 
                 <a href="/Safety-PPE.html" class="card">
-                    <img width="1125" height="1067" src="/img/opt/img-4175.webp" alt="OSHA-compliant safety gear" loading="lazy">
+                    <img width="1125" height="1067" src="/img/opt/img-4175.webp" alt="OSHA-compliant safety gear" loading="lazy" class="card-img-full">
                     <div class="card-content">
                         <h3>Safety & PPE</h3>
                         <p>Pass every safety inspection on day one. ANSI/OSHA-compliant gloves, eyewear, hearing protection, hi-vis, and fall protection, in stock and delivered free so your crew stays safe and on schedule.</p>
@@ -643,7 +652,7 @@
             <p style="text-align:center;max-width:900px;margin:0 auto 2.5rem;color:#555;">Heavy-duty fiberglass ladders that won’t fail inspections or your crew, Type IA & IAA rated for daily commercial use.</p>
             <div class="grid">
                 <a href="/Ladders.html" class="card">
-                    <img width="1125" height="756" src="/img/opt/laddercloseup.webp" alt="Professional ladders for safe access" loading="lazy">
+                    <img width="1125" height="756" src="/img/opt/laddercloseup.webp" alt="Professional ladders for safe access" loading="lazy" class="card-img-full">
                     <div class="card-content">
                         <h3>Professional Ladders & Platforms</h3>
                         <p>Werner ladders that adjust in seconds, support 375+ lbs, and pass base safety checks every time, free delivery direct to your job trailer.</p>
