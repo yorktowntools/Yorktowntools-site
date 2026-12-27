@@ -437,8 +437,10 @@ footer .price-change-note {
 .sku-card-body { padding: 1rem 1.05rem 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
 .sku-card h3 { color: var(--navy); font-size: 1.12rem; margin: 0; }
 .sku-meta { color: #555; font-size: 0.92rem; overflow-wrap: anywhere; }
-.sku-price { color: var(--red); font-weight: 800; font-size: 1.45rem; margin: 0.2rem 0; }
+.sku-price { color: var(--red); font-weight: 800; font-size: 1.45rem; margin: 0.2rem 0 0; }
 .sku-price small { display: block; color: #555; font-size: 0.82rem; font-weight: 600; }
+.sku-sell-unit { color: var(--navy); font-weight: 800; font-size: 0.98rem; margin: 0.1rem 0 0.15rem; }
+.sku-price-note { color: #555; font-size: 0.82rem; font-weight: 600; }
 .sku-actions { display: flex; gap: 0.5rem; margin-top: auto; padding-top: 0.6rem; }
 .sku-actions input { width: 72px; text-align: center; padding: 0.7rem 0.4rem; border: 2px solid #dee2e6; border-radius: 12px; }
 .btn, .btn-secondary, .add-cart-btn, .cart-submit {

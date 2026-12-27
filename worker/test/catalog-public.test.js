@@ -127,7 +127,14 @@ test("Pyramex public catalog is sell-price-only with official image paths and no
     assert.equal(skus.has(sku), true);
     assert.ok(pyramex.items.find((row) => row[0] === sku)[6]);
   }
-  assert.equal(pyramex.items.find((row) => row[0] === "SB5710D")[5], 3.43);
+  assert.equal(pyramex.items.find((row) => row[0] === "SB5710D")[5], 41.16);
+  assert.equal(pyramex.items.find((row) => row[0] === "SB5710D")[4], "Dozen (12)");
+  assert.equal(pyramex.items.find((row) => row[0] === "S2510ST")[5], 29.64);
+  assert.equal(pyramex.items.find((row) => row[0] === "GL601L")[4], "Dozen (12 pairs)");
+  assert.equal(fastenmaster.items.find((row) => row[0] === "O-FMTLOK04-INDY")[4], 117.19);
+  assert.equal(fastenmaster.items.find((row) => row[0] === "O-FMTLOK04-INDY")[3], "Carton of 75");
+  assert.equal(aerosmith.items.find((row) => row[0] === "GT012PFP")[4], 77.5);
+  assert.equal(aerosmith.items.find((row) => row[0] === "GT012PFP")[3], "Box of 1,000");
   assert.match(pyramex.items.find((row) => row[0] === "SB5710D")[6], /SB5710D/i);
   assert.equal(pyramex.items.find((row) => row[0] === "GL621CVPL")[6], "");
   assert.doesNotMatch(pyramexBlob, /privateCost|costSource|gross margin|MARGIN|IMAP|20%|Home Depot|Lowe'?s|Yorktown Tools LLC/i);
