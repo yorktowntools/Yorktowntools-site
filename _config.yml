@@ -1,7 +1,8 @@
 # GitHub Pages serves this repo from the root. Listing exclude replaces
 # Jekyll's defaults, so the defaults stay here too.
-# shared/, george/ (except the test plan), worker/config/, and data/ stay
-# published: the browser chat imports them.
+# shared/, george/ (except the test plan), and data/ stay published:
+# the browser chat imports them. The whole worker/ folder stays off Pages
+# so internal quote config is not publicly reachable.
 exclude:
   - .sass-cache/
   - .jekyll-cache/
@@ -13,12 +14,6 @@ exclude:
   - vendor/cache/
   - vendor/gems/
   - vendor/ruby/
-  - worker/src
-  - worker/test
-  - worker/package.json
-  - worker/wrangler.toml
-  - worker/wrangler*.toml
-  - worker/.dev.vars.example
+  - worker/
   - george/TEST-PLAN.md
   - README.md
-  - worker/config/jackery-catalog.json

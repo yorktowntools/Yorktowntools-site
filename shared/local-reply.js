@@ -22,7 +22,7 @@ import { acceptingQuote, answeredClarifyingQuestion, chatStage, clarifyingQuesti
 import { askedForReach, cartFromThread, eachQty, isLastNameAsk, listReadback, readIdentity, readyClose, sawGuide, washingtonReply } from "./job.js";
 import { extractModelCodes } from "./models.js";
 import { acceptsModel, brandLabel, interpretLine, isThanks, pendingModelConfirm } from "./trade.js";
-import { accessoryAsked, accessoryOffer, isAccessoryQuestion } from "../worker/config/accessories.js";
+import { accessoryAsked, accessoryOffer, isAccessoryQuestion } from "./accessories.js";
 import {
   discountPercent,
   extractQty,

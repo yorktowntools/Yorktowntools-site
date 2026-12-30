@@ -35,7 +35,7 @@ const BRANDS = {
         aliases: ["victory", "victory series", "victory-series"],
         category: "Safety & PPE",
         categoryPage: "/Safety-PPE.html",
-        blurb: "House brand drivers gloves at the Bronze commercial price of $24.99.",
+        blurb: "House brand drivers gloves at the commercial price of $24.99.",
         notice: "",
         hubs: [
             { id: "drivers-gloves", title: "Drivers Gloves", fallback: "/img/opt/victoryglovescloseup.webp", match: () => true },
@@ -47,7 +47,7 @@ const BRANDS = {
         aliases: ["pyramex"],
         category: "Safety & PPE",
         categoryPage: "/Safety-PPE.html",
-        blurb: "Safety eyewear, gloves, hard hats, hi-vis, and related PPE at the Bronze commercial price.",
+        blurb: "Safety eyewear, gloves, hard hats, hi-vis, and related PPE at the commercial price.",
         notice: "",
         hubs: [
             { id: "safety-eyewear", title: "Safety Eyewear", categories: ["Eyewear"] },
@@ -86,7 +86,7 @@ const BRANDS = {
         aliases: ["voltec"],
         category: "Cords, Power & Lighting",
         categoryPage: "/cords-power-lighting.html",
-        blurb: "Extension cords, jobsite power, work lights, and temporary power at the Bronze commercial price.",
+        blurb: "Extension cords, jobsite power, work lights, and temporary power at the commercial price.",
         notice: "Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change.",
         hubs: [
             { id: "extension-cords", title: "Extension Cords", categories: ["Outdoor 300V Extension Cords", "Workbench Cords", "Cord Reels"] },
@@ -119,7 +119,7 @@ const BRANDS = {
         aliases: ["fastenmaster", "fasten master"],
         category: "Fasteners",
         categoryPage: "/Fasteners.html",
-        blurb: "TimberLOK, LedgerLOK, HeadLOK, ThruLOK, FlatLOK, Cortex, and TigerClaw at the Bronze commercial price.",
+        blurb: "TimberLOK, LedgerLOK, HeadLOK, ThruLOK, FlatLOK, Cortex, and TigerClaw at the commercial price.",
         notice: "",
         hubs: [
             { id: "structural", title: "Structural Wood Screws", categories: ["Timberlok", "Ledgerlok", "Headlok", "Thrulok", "Flatlok", "Versalok"] },
@@ -134,7 +134,7 @@ const BRANDS = {
         aliases: ["aerosmith"],
         category: "Fasteners",
         categoryPage: "/Fasteners.html",
-        blurb: "Wedge anchors, concrete screws, drop-ins, epoxy, and gas tools at the Bronze commercial price.",
+        blurb: "Wedge anchors, concrete screws, drop-ins, epoxy, and gas tools at the commercial price.",
         notice: "",
         hubs: [
             { id: "wedge-anchors", title: "Wedge Anchors", fallback: "/img/opt/wedge-anchor.webp", match: (item) => /wedge anchor|sure-bolt|concrete bolts/i.test(item.category || "") },
@@ -154,11 +154,16 @@ const CATEGORY_DIRECTORY = [
     { id: "fasteners", title: "Fasteners", page: "/Fasteners.html", image: "/img/opt/fasteners.webp", brands: ["fastenmaster", "aerosmith"] },
 ];
 
+function itemPrice(item) {
+    return Number(item?.price ?? item?.bronzePrice);
+}
+
 function loadCart() {
     try {
         const raw = localStorage.getItem(CART_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
+        if (!Array.isArray(parsed)) return [];
+        return parsed.map((line) => ({ ...line, price: itemPrice(line) }));
     } catch {
         return [];
     }
@@ -174,7 +179,7 @@ function cartCount(cart = loadCart()) {
 }
 
 function priceLabel(item) {
-    return item.pricingRule === "MAP_EXACT_MSRP" ? "MSRP" : "Bronze";
+    return item.pricingRule === "MAP_EXACT_MSRP" ? "MSRP" : "Commercial";
 }
 
 function sellUnitLabel(unit) {
@@ -197,8 +202,8 @@ function addToCart(item, qty = 1) {
             brand: item.brand,
             unit: item.unit || "each",
             packaging: item.packaging || "",
-            bronzePrice: Number(item.bronzePrice),
-            pricingRule: item.pricingRule || "BRONZE",
+            price: itemPrice(item),
+            pricingRule: item.pricingRule || "COMMERCIAL",
             qty: amount,
         });
     }
@@ -214,7 +219,7 @@ function setQty(sku, qty) {
 }
 
 function cartTotal(cart = loadCart()) {
-    return cart.reduce((sum, line) => sum + Number(line.bronzePrice) * Number(line.qty), 0);
+    return cart.reduce((sum, line) => sum + itemPrice(line) * Number(line.qty), 0);
 }
 
 function lineLabel(line) {
@@ -246,10 +251,10 @@ function renderCart() {
         <div class="cart-line">
             <div>
                 <strong>${escapeHtml(lineLabel(line))}</strong>
-                <div class="sku-meta">${escapeHtml(line.brand)} · ${money(line.bronzePrice)} ${escapeHtml(priceLabel(line))}${line.packaging ? ` · ${escapeHtml(line.packaging)}` : ""} · ${escapeHtml(sellUnitLabel(line.unit))}</div>
+                <div class="sku-meta">${escapeHtml(line.brand)} · ${money(itemPrice(line))} ${escapeHtml(priceLabel(line))}${line.packaging ? ` · ${escapeHtml(line.packaging)}` : ""} · ${escapeHtml(sellUnitLabel(line.unit))}</div>
             </div>
             <input type="number" min="1" value="${Number(line.qty)}" data-qty-sku="${escapeHtml(line.sku)}" aria-label="Quantity for ${escapeHtml(line.sku)}">
-            <div>${money(line.bronzePrice * line.qty)}</div>
+            <div>${money(itemPrice(line) * line.qty)}</div>
             <button type="button" class="cart-remove" data-remove-sku="${escapeHtml(line.sku)}" aria-label="Remove ${escapeHtml(line.sku)}">Remove</button>
         </div>
     `).join("");
@@ -370,7 +375,7 @@ function syncUrl(replace = false) {
 
 function applyFilters() {
     shopState.filtered = sortHubProducts(shopState.items.filter((item) => {
-        if (item.bronzePrice == null) return false;
+        if (itemPrice(item) == null || Number.isNaN(itemPrice(item))) return false;
         if (shopState.brand && item.brand !== shopState.brand) return false;
         if (shopState.hub && !itemInHub(item, hubConfig())) return false;
         if (shopState.group && item.group !== shopState.group) return false;
@@ -457,9 +462,9 @@ function cardHtml(item) {
                 <div class="sku-meta">${escapeHtml(item.categoryLabel || item.group || item.category || "")}</div>
                 ${packaging}
                 ${copper}
-                <div class="sku-price">${money(item.bronzePrice)}</div>
+                <div class="sku-price">${money(itemPrice(item))}</div>
                 <div class="sku-sell-unit">${escapeHtml(sellUnitLabel(item.unit))}</div>
-                <div class="sku-price-note">${item.pricingRule === "MAP_EXACT_MSRP" ? "Exact MSRP" : "Bronze commercial price"}</div>
+                <div class="sku-price-note">${item.pricingRule === "MAP_EXACT_MSRP" ? "Exact MSRP" : "Commercial price"}</div>
                 <div class="sku-actions">
                     <input type="number" min="1" value="1" data-add-qty="${escapeHtml(item.sku)}" aria-label="Quantity for ${escapeHtml(item.sku)}">
                     <button type="button" class="add-cart-btn" data-add-sku="${escapeHtml(item.sku)}">Add to Local Delivery Order</button>
@@ -721,7 +726,7 @@ function renderQuoteBrands(catalog) {
 
 function cartMessage(form) {
     const cart = loadCart();
-    const lines = cart.map((line) => `${line.qty} x ${lineLabel(line)} at ${money(line.bronzePrice)} ${priceLabel(line)}`).join("\n");
+    const lines = cart.map((line) => `${line.qty} x ${lineLabel(line)} at ${money(itemPrice(line))} ${priceLabel(line)}`).join("\n");
     const requestType = form.request_type.value;
     return [
         `Request type: ${requestType}`,
@@ -786,7 +791,7 @@ function normalizeVictory(item) {
         group: item.category || "Safety & PPE",
         categoryLabel: item.category || "Safety & PPE",
         packaging: "",
-        pricingRule: "BRONZE",
+        pricingRule: "COMMERCIAL",
         unit: item.unit || "pair",
         brandId: "victory-series",
     };
@@ -805,12 +810,12 @@ function normalizePyramex(payload) {
             series: row[3],
             packaging: "",
             unit: row[4] || "each",
-            bronzePrice: Number(row[5]),
+            price: Number(row[5]),
             image: row[6] ? `${payload.imagePrefix || ""}${row[6]}` : "",
             brand: "Pyramex",
             brandId: "pyramex",
             category: row[2],
-            pricingRule: "BRONZE",
+            pricingRule: "COMMERCIAL",
             mapCompliant: true,
         };
         item.hay = `${item.sku} ${item.brand} ${item.name} ${item.categoryLabel} ${item.series} ${item.group}`.toLowerCase();
@@ -830,12 +835,12 @@ function normalizeVoltec(payload) {
             series: row[3],
             packaging: "",
             unit: row[4] || "each",
-            bronzePrice: Number(row[5]),
+            price: Number(row[5]),
             image: row[6] ? `${payload.imagePrefix || ""}${row[6]}` : "",
             brand: "Voltec",
             brandId: "voltec",
             category: row[2],
-            pricingRule: "BRONZE",
+            pricingRule: "COMMERCIAL",
             mapCompliant: true,
         };
         item.hay = `${item.sku} ${item.brand} ${item.name} ${item.categoryLabel} ${item.series} ${item.group}`.toLowerCase();
@@ -845,7 +850,7 @@ function normalizeVoltec(payload) {
 
 function normalizePricedBrand(payload, brand, brandId, featuredKey) {
     if (featuredKey) shopState[featuredKey] = payload.featuredSkus || [];
-    const pricingRule = payload.pricingRule === "MAP_EXACT_MSRP" ? "MAP_EXACT_MSRP" : "BRONZE";
+    const pricingRule = payload.pricingRule === "MAP_EXACT_MSRP" ? "MAP_EXACT_MSRP" : "COMMERCIAL";
     return (payload.items || []).map((row) => {
         const item = {
             sku: row[0],
@@ -854,7 +859,7 @@ function normalizePricedBrand(payload, brand, brandId, featuredKey) {
             group: row[2],
             packaging: "",
             unit: row[3] || "each",
-            bronzePrice: Number(row[4]),
+            price: Number(row[4]),
             image: row[5] ? `${payload.imagePrefix || ""}${row[5]}` : "",
             brand,
             brandId,
@@ -878,7 +883,7 @@ function normalizeTekton(payload) {
             categoryLabel: row[2],
             group: row[3],
             packaging: row[4],
-            bronzePrice: Number(row[5]),
+            price: Number(row[5]),
             image: row[6] ? `${prefix}${row[6]}` : "",
             brand: "Tekton",
             brandId: "tekton",

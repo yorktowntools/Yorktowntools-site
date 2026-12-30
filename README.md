@@ -237,7 +237,7 @@ Until `https://yorktown-george.yorktowntools.workers.dev/api/health` returns `"m
 | `data/prices.json` | The short price list |
 | `data/catalog-public.json` | Public Bronze sell prices for the shop page |
 | `shop.html` | Priced catalog, local delivery cart, and quote request |
-| `accounts.html` | Bronze, Silver, and Gold account tiers |
+| `accounts.html` | Commercial accounts, credit application, and consignment |
 | `worker/` | The Cloudflare program |
 | `george/TEST-PLAN.md` | What to click |
 
