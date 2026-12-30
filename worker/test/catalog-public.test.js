@@ -314,8 +314,11 @@ test("public accounts page is a commercial account page with no tier names", () 
   assert.match(accountsCopy, /Free local delivery/);
   assert.match(accountsCopy, /Consignment restock/);
   assert.doesNotMatch(accountsCopy, /Bronze|Silver|Gold|Account Tiers|margin|markup|above cost/i);
-  assert.doesNotMatch(shopHtml, /Bronze|Account Tiers/);
-  assert.doesNotMatch(indexHtml, /Account Tiers/);
+  assert.doesNotMatch(shopHtml, /Bronze|Account Tiers|accounts\.html|>Accounts</);
+  assert.doesNotMatch(indexHtml, /Account Tiers|accounts\.html|>Accounts</);
+  assert.doesNotMatch(accountsHtml, /accounts\.html" class="active">Accounts|>Accounts</);
+  const sitemap = readFileSync(new URL("../../sitemap.xml", import.meta.url), "utf8");
+  assert.doesNotMatch(sitemap, /accounts\.html/);
   assert.match(shopJs, /Commercial price/);
   assert.doesNotMatch(shopJs, /Bronze commercial price|Bronze prices/);
   assert.doesNotMatch(accountsCopy, /Yorktown Tools LLC/);
