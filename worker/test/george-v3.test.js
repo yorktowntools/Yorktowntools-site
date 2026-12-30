@@ -595,6 +595,9 @@ test("SITE NOTES asks for quantities before closing, widget clears stale session
   assert.match(instructions, /ask once more for their name/i);
   assert.match(instructions, /We carry 600\+ brands/i);
   assert.match(instructions, /Never say we lack a warehouse/i);
+  assert.match(instructions, /quotes are tailored to each account/i);
+  assert.match(instructions, /Never mention account tiers, Bronze, Silver, Gold, a margin percent, a markup, or how a price is built/i);
+  assert.doesNotMatch(instructions, /Every account starts at Bronze/i);
 
   const widgetSource = readFileSync(new URL("../../george/george.js", import.meta.url), "utf8");
   assert.match(widgetSource, /sessionStorage\.removeItem\("george-lead-sent"\)/);
