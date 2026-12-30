@@ -325,6 +325,19 @@ test("public accounts page is a commercial account page with no tier names", () 
   assert.doesNotMatch(accountsCopy, /—/);
 });
 
+test("homepage and about page link the 2027 line card, and the old URL serves the same bytes", () => {
+  const indexHtml = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
+  const aboutHtml = readFileSync(new URL("../../about.html", import.meta.url), "utf8");
+  assert.match(indexHtml, /href="\/Yorktown-Tools-Line-Card-2027\.pdf"/);
+  assert.match(aboutHtml, /href="\/Yorktown-Tools-Line-Card-2027\.pdf"/);
+  assert.doesNotMatch(indexHtml, /Yorktown-Tools-Line-Card-2026\.pdf/);
+  assert.doesNotMatch(aboutHtml, /Yorktown-Tools-Line-Card-2026\.pdf/);
+  const card2027 = readFileSync(new URL("../../Yorktown-Tools-Line-Card-2027.pdf", import.meta.url));
+  const card2026 = readFileSync(new URL("../../Yorktown-Tools-Line-Card-2026.pdf", import.meta.url));
+  assert.equal(card2027.equals(card2026), true);
+  assert.equal(card2027.length > 1000, true);
+});
+
 test("public Jackery catalog keeps models and drops expired promo prices", () => {
   assert.equal(jackery.length, 91);
   for (const item of jackery) {

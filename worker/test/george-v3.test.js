@@ -116,7 +116,7 @@ test("a brands question includes the line card link", async () => {
       output_text: `Our core brands are DeWalt, Milwaukee, and Makita. Here's the line card: ${LINE_CARD_URL}`,
     }),
   }));
-  assert.match(body.reply, /Yorktown-Tools-Line-Card-2026\.pdf/);
+  assert.match(body.reply, /Yorktown-Tools-Line-Card-2027\.pdf/);
   assertNoPrices(body.reply);
 });
 
