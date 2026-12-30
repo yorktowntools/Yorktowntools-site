@@ -325,6 +325,27 @@ test("public accounts page is a commercial account page with no tier names", () 
   assert.doesNotMatch(accountsCopy, /—/);
 });
 
+test("about page newsletter and press cards stay current and local", () => {
+  const aboutHtml = readFileSync(new URL("../../about.html", import.meta.url), "utf8");
+  assert.match(aboutHtml, /From the Founder's Desk/);
+  assert.match(aboutHtml, /Real stories and lessons from building Yorktown Tools, from day one to today\./);
+  assert.match(aboutHtml, /href="https:\/\/yorktowntools\.beehiiv\.com\/"/);
+  assert.match(aboutHtml, /Read the Full Newsletter Series/);
+  assert.doesNotMatch(aboutHtml, /First 6 Months|first six months|Starting a Tool Company/i);
+  assert.match(aboutHtml, /src="\/img\/press\/virginian-pilot-yorktown-tools\.webp"/);
+  assert.match(aboutHtml, /src="\/img\/press\/voyage-virginia-zachary-barber\.webp"/);
+  assert.match(aboutHtml, /href="https:\/\/www\.pilotonline\.com\/2026\/06\/10\/yorktown-tools-army-veteran\/"/);
+  assert.match(aboutHtml, /href="https:\/\/voyagevirginia\.com\/interview\/meet-zachary-barber-of-yorktown-tools\/"/);
+  assert.match(aboutHtml, /Read the Article/);
+  assert.doesNotMatch(aboutHtml, /class="press-links"/);
+  assert.doesNotMatch(aboutHtml, /Yorktown Tools LLC/);
+  assert.doesNotMatch(aboutHtml, /—/);
+  const pilotPhoto = readFileSync(new URL("../../img/press/virginian-pilot-yorktown-tools.webp", import.meta.url));
+  const voyagePhoto = readFileSync(new URL("../../img/press/voyage-virginia-zachary-barber.webp", import.meta.url));
+  assert.equal(pilotPhoto.length > 1000, true);
+  assert.equal(voyagePhoto.length > 1000, true);
+});
+
 test("homepage and about page link the 2027 line card, and the old URL serves the same bytes", () => {
   const indexHtml = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
   const aboutHtml = readFileSync(new URL("../../about.html", import.meta.url), "utf8");

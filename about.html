@@ -257,17 +257,86 @@
         }
         .btn:hover { background:#a00d22; transform:translateY(-4px); }
 
-        .press-links {
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-            align-items: center;
-            margin-top: 1.5rem;
+        .press-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.75rem;
+            text-align: left;
         }
 
-        .press-links .btn {
-            margin-top: 0;
-            min-width: 280px;
+        .press-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .press-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .press-card-body {
+            padding: 1.35rem 1.25rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .press-outlet {
+            color: var(--red);
+            font-weight: 700;
+            font-size: 0.86rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 0.45rem;
+        }
+
+        .press-card h3 {
+            text-align: left;
+            font-size: 1.18rem;
+            line-height: 1.35;
+            margin-bottom: 0.45rem;
+        }
+
+        .press-date {
+            color: #5c6570;
+            font-size: 0.92rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .press-excerpt {
+            font-size: 1rem;
+            line-height: 1.55;
+            color: #333;
+            margin-bottom: 1.1rem;
+            flex: 1;
+        }
+
+        .press-card .btn {
+            margin-top: auto;
+            align-self: flex-start;
+            padding: 0.9rem 1.6rem;
+            font-size: 1.02rem;
+        }
+
+        @media (max-width: 768px) {
+            .press-grid {
+                grid-template-columns: 1fr;
+            }
+            .press-card img {
+                height: 200px;
+            }
+            .press-card .btn {
+                width: 100%;
+                text-align: center;
+            }
         }
 
                 
@@ -364,8 +433,8 @@
 
         <!-- 2. Newsletter -->
         <section class="section-card">
-            <h2>Starting a Tool Company: First 6 Months</h2>
-            <p>Real stories and lessons from the first six months of building Yorktown Tools. Yorktown Tools shares the journey, challenges, and vision behind the company.</p>
+            <h2>From the Founder's Desk</h2>
+            <p>Real stories and lessons from building Yorktown Tools, from day one to today.</p>
             <a href="https://yorktowntools.beehiiv.com/" target="_blank" class="btn">Read the Full Newsletter Series →</a>
         </section>
 
@@ -381,9 +450,27 @@
         <section class="section-card">
             <h2>Press Coverage</h2>
             <p>Yorktown Tools has been featured in local media across Virginia.</p>
-            <div class="press-links">
-                <a href="https://www.pilotonline.com/2026/06/10/yorktown-tools-army-veteran/" target="_blank" rel="noopener noreferrer" class="btn">The Virginian-Pilot →</a>
-                <a href="https://voyagevirginia.com/interview/meet-zachary-barber-of-yorktown-tools/" target="_blank" rel="noopener noreferrer" class="btn">Voyage Virginia Interview →</a>
+            <div class="press-grid">
+                <article class="press-card">
+                    <img src="/img/press/virginian-pilot-yorktown-tools.webp" width="1125" height="1099" alt="RIDGID pipe wrenches offered by Yorktown Tools, from The Virginian-Pilot article" loading="lazy" decoding="async">
+                    <div class="press-card-body">
+                        <p class="press-outlet">The Virginian-Pilot</p>
+                        <h3>Yorktown Tools is Army veteran's business 'dream in action'</h3>
+                        <p class="press-date"><time datetime="2026-06-10">June 10, 2026</time></p>
+                        <p class="press-excerpt">The tool supplier operates as a business-to-business company and delivers free to job sites across Hampton Roads.</p>
+                        <a href="https://www.pilotonline.com/2026/06/10/yorktown-tools-army-veteran/" target="_blank" rel="noopener noreferrer" class="btn">Read the Article</a>
+                    </div>
+                </article>
+                <article class="press-card">
+                    <img src="/img/press/voyage-virginia-zachary-barber.webp" width="1200" height="1216" alt="Zachary Barber, founder of Yorktown Tools, from the Voyage Virginia interview" loading="lazy" decoding="async">
+                    <div class="press-card-body">
+                        <p class="press-outlet">Voyage Virginia</p>
+                        <h3>Meet Zachary Barber of Yorktown Tools</h3>
+                        <p class="press-date"><time datetime="2026-07-23">July 23, 2026</time></p>
+                        <p class="press-excerpt">Founder Zachary Barber shares how he launched Yorktown Tools while finishing a 20-year Army career.</p>
+                        <a href="https://voyagevirginia.com/interview/meet-zachary-barber-of-yorktown-tools/" target="_blank" rel="noopener noreferrer" class="btn">Read the Article</a>
+                    </div>
+                </article>
             </div>
         </section>
     </main>
