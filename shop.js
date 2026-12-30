@@ -1074,6 +1074,18 @@ async function bootShop() {
         ];
         shopState.items = items;
         shopState.bySku = new Map(items.map((item) => [item.sku, item]));
+        const savedCart = loadCart();
+        let savedCartChanged = false;
+        for (const line of savedCart) {
+            if (line.brand !== "Pyramex") continue;
+            const current = shopState.bySku.get(line.sku);
+            if (current && current.brand === "Pyramex" && Number.isFinite(current.price) && current.price > 0 && (line.price !== current.price || line.unit !== current.unit)) {
+                line.price = current.price;
+                line.unit = current.unit;
+                savedCartChanged = true;
+            }
+        }
+        if (savedCartChanged) saveCart(savedCart);
         window.__ytCatalog = { ...catalog, items };
         const search = document.getElementById("shop-search");
         if (search) search.placeholder = `Search ${formatCount(items.length)} commercial SKUs by part number, brand, or product...`;

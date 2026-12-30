@@ -142,7 +142,7 @@ test("Pyramex public catalog is sell-price-only with official image paths and no
   assert.equal(pyramex.items.find((row) => row[0] === "GL3006CKFL")[4], "Pair");
   assert.equal(pyramex.items.find((row) => row[0] === "HP44110")[5], 166.78);
   assert.equal(pyramex.items.find((row) => row[0] === "HP44110")[4], "Case of 16");
-  assert.equal(pyramex.items.find((row) => row[0] === "HP54110")[5], 312);
+  assert.equal(pyramex.items.find((row) => row[0] === "HP54110")[5], 299.76);
   assert.equal(pyramex.items.find((row) => row[0] === "HP54110")[4], "Case of 12");
   assert.equal(pyramex.items.find((row) => row[0] === "RSZH3310L")[5], 65.9);
   assert.equal(pyramex.items.find((row) => row[0] === "RSZH3310L")[4], "Each");
