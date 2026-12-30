@@ -11,7 +11,7 @@ export const GREETING = "Hey, I’m George. Welcome to Yorktown Tools. What tool
 export const DELIVERY_LINE =
   "Delivery is free with no minimum, to jobsites, shops, and warehouses, on and off military installations. Free local delivery covers Richmond to Virginia Beach.";
 
-export const LINE_CARD_URL = "https://yorktowntools.com/Yorktown-Tools-Line-Card-2026.pdf";
+export const LINE_CARD_URL = "https://yorktowntools.com/Yorktown-Tools-Line-Card-2027.pdf";
 
 export const HANDOFF_LINE = "I can send this to our team once I have your name and a cell or email.";
 

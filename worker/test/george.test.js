@@ -1055,7 +1055,7 @@ test("the sales script and the invoice handoff", async () => {
   assert.match(norfolkBody.reply, /sales@yorktowntools\.com/);
 
   const line = localReply({ message: "Can I see the line card?", catalog, discount: 0 });
-  assert.match(line.reply, /Yorktown-Tools-Line-Card-2026\.pdf/);
+  assert.match(line.reply, /Yorktown-Tools-Line-Card-2027\.pdf/);
 
   const store = localReply({ message: "Do you do consignment?", catalog, discount: 0 });
   assert.match(store.reply, /pay only for what you use/i);

@@ -548,7 +548,7 @@ For hazardous applications, point to manufacturer instructions and applicable sa
 ## 20. ADDITIONAL RESOURCES
 
 Offer the line card when relevant:
-https://yorktowntools.com/Yorktown-Tools-Line-Card-2026.pdf
+https://yorktowntools.com/Yorktown-Tools-Line-Card-2027.pdf
 
 Mention consignment only when the customer is ordering consumables or asks about it:
 https://yorktowntools.com/Consignment-Card.pdf
