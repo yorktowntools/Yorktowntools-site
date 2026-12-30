@@ -6,7 +6,7 @@
         { sku: "GL507CL", title: "Insulated Cold-Weather Cut A4 Latex Glove", price: 106.02, regularPrice: 112.68, unit: "Dozen (12 pairs)" },
         { sku: "GL3006CKFL", title: "Fleece-Lined Goatskin Driver, Cut A5", price: 10.54, regularPrice: 11.20, unit: "Pair" },
         { sku: "HP44110", title: "Ridgeline Cap-Style Hard Hat", price: 166.78, regularPrice: 177.28, unit: "Case of 16" },
-        { sku: "HP54110", title: "Ridgeline Full-Brim Hard Hat", price: 312.00, unit: "Case of 12" },
+        { sku: "HP54110", title: "Ridgeline Full-Brim Hard Hat", price: 299.76, unit: "Case of 12" },
         { sku: "RSZH3310L", title: "Class 3 Premium Hi-Vis Full-Zip Sweatshirt", price: 65.90, unit: "Each" },
     ];
 
