@@ -302,6 +302,20 @@ test("Aerosmith public catalog is sell-price-only and keeps photos only when a U
   assert.match(shopJs, /Victory Series", "Tekton", "Pyramex", "Voltec", "Jackery", "FastenMaster", "Aerosmith"/);
 });
 
+test("public account tiers keep Bronze, Silver, and Gold without margin percentages", () => {
+  const accountsHtml = readFileSync(new URL("../../accounts.html", import.meta.url), "utf8");
+  const accountsCopy = accountsHtml.replace(/<style[\s\S]*?<\/style>/gi, "");
+  assert.match(accountsCopy, /Bronze: Standard Commercial Account/);
+  assert.match(accountsCopy, /Silver: Preferred Account/);
+  assert.match(accountsCopy, /Gold: Top-Tier Volume Account/);
+  assert.match(accountsCopy, /competitive pricing from day one/i);
+  assert.match(accountsCopy, /Better pricing as you build repeat orders/);
+  assert.match(accountsCopy, /Our best pricing for our most loyal, on-time partners/);
+  assert.doesNotMatch(accountsCopy, /20%|17\.5%|17%|15%|above cost|cost-plus|cost plus|\bmargin\b|\bmarkup\b/i);
+  assert.doesNotMatch(accountsCopy, /Yorktown Tools LLC/);
+  assert.doesNotMatch(accountsCopy, /—/);
+});
+
 test("public Jackery catalog keeps models and drops expired promo prices", () => {
   assert.equal(jackery.length, 91);
   for (const item of jackery) {
