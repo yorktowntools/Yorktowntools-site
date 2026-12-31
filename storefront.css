@@ -460,6 +460,7 @@ footer .price-change-note {
     background: var(--navy);
 }
 .add-cart-btn { flex: 1; }
+.call-availability-btn { text-align: center; line-height: 1.25; }
 .btn:hover, .add-cart-btn:hover, .cart-submit:hover { background: #a00d22; }
 .btn-secondary:hover { background: #08152e; }
 

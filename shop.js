@@ -104,7 +104,7 @@ const BRANDS = {
         aliases: ["jackery"],
         category: "Portable Power",
         categoryPage: "/portable-power.html",
-        blurb: "Power stations, solar generators, and Red Cross Series units at exact MSRP.",
+        blurb: "Power stations, solar generators, and Red Cross Series units at current commercial prices.",
         notice: "",
         hubs: [
             { id: "power-stations", title: "Portable Power Stations", categories: ["Power Stations"] },
@@ -189,7 +189,12 @@ function sellUnitLabel(unit) {
     return raw;
 }
 
+function isCallForAvailability(item) {
+    return item?.availability === "call";
+}
+
 function addToCart(item, qty = 1) {
+    if (isCallForAvailability(item)) return;
     const amount = Math.max(1, Number(qty) || 1);
     const cart = loadCart();
     const existing = cart.find((line) => line.sku === item.sku);
@@ -452,6 +457,14 @@ function cardHtml(item) {
     const packaging = item.brand === "Tekton" && item.packaging ? `<div class="sku-meta">Packaging: ${escapeHtml(item.packaging)}</div>` : "";
     const copper = item.brand === "Voltec" ? `<div class="sku-copper-note">${escapeHtml(shopState.voltecCopperNotice)}</div>` : "";
     const variant = item.variant ? ` · ${escapeHtml(item.variant)}` : "";
+    const actions = isCallForAvailability(item)
+        ? `<div class="sku-actions">
+                    <a class="add-cart-btn call-availability-btn" href="tel:+17579405171">Call for availability<br>(757) 940-5171</a>
+                </div>`
+        : `<div class="sku-actions">
+                    <input type="number" min="1" value="1" data-add-qty="${escapeHtml(item.sku)}" aria-label="Quantity for ${escapeHtml(item.sku)}">
+                    <button type="button" class="add-cart-btn" data-add-sku="${escapeHtml(item.sku)}">Add to Local Delivery Order</button>
+                </div>`;
     return `
         <article class="sku-card">
             ${image}
@@ -465,10 +478,7 @@ function cardHtml(item) {
                 <div class="sku-price">${money(itemPrice(item))}</div>
                 <div class="sku-sell-unit">${escapeHtml(sellUnitLabel(item.unit))}</div>
                 <div class="sku-price-note">${item.pricingRule === "MAP_EXACT_MSRP" ? "Exact MSRP" : "Commercial price"}</div>
-                <div class="sku-actions">
-                    <input type="number" min="1" value="1" data-add-qty="${escapeHtml(item.sku)}" aria-label="Quantity for ${escapeHtml(item.sku)}">
-                    <button type="button" class="add-cart-btn" data-add-sku="${escapeHtml(item.sku)}">Add to Local Delivery Order</button>
-                </div>
+                ${actions}
             </div>
         </article>
     `;
@@ -751,6 +761,12 @@ async function submitCart(event) {
     const form = event.currentTarget;
     const status = document.getElementById("cart-status");
     const cart = loadCart();
+    const blocked = cart.filter((line) => isCallForAvailability(shopState.bySku.get(line.sku)));
+    if (blocked.length) {
+        status.className = "cart-status err";
+        status.textContent = "Some items in the cart need a call for availability. Call or text (757) 940-5171, or remove those items before sending.";
+        return;
+    }
     if (!cart.length && !form.notes.value.trim()) {
         status.className = "cart-status err";
         status.textContent = "Add a priced item or tell us which unpriced brands you need quoted.";
@@ -866,6 +882,7 @@ function normalizePricedBrand(payload, brand, brandId, featuredKey) {
             category: row[2],
             pricingRule,
             mapCompliant: true,
+            availability: payload.availability?.[row[0]] || "",
         };
         item.hay = `${item.sku} ${item.brand} ${item.name} ${item.categoryLabel} ${item.group}`.toLowerCase();
         return item;
@@ -1076,16 +1093,24 @@ async function bootShop() {
         shopState.bySku = new Map(items.map((item) => [item.sku, item]));
         const savedCart = loadCart();
         let savedCartChanged = false;
+        const nextCart = [];
         for (const line of savedCart) {
-            if (line.brand !== "Pyramex") continue;
             const current = shopState.bySku.get(line.sku);
-            if (current && current.brand === "Pyramex" && Number.isFinite(current.price) && current.price > 0 && (line.price !== current.price || line.unit !== current.unit)) {
-                line.price = current.price;
-                line.unit = current.unit;
+            if (current && isCallForAvailability(current)) {
                 savedCartChanged = true;
+                continue;
             }
+            if (line.brand === "Pyramex" || line.brand === "Jackery") {
+                if (current && current.brand === line.brand && Number.isFinite(current.price) && current.price > 0 && (line.price !== current.price || line.unit !== current.unit || line.pricingRule !== current.pricingRule)) {
+                    line.price = current.price;
+                    line.unit = current.unit;
+                    line.pricingRule = current.pricingRule || line.pricingRule;
+                    savedCartChanged = true;
+                }
+            }
+            nextCart.push(line);
         }
-        if (savedCartChanged) saveCart(savedCart);
+        if (savedCartChanged) saveCart(nextCart);
         window.__ytCatalog = { ...catalog, items };
         const search = document.getElementById("shop-search");
         if (search) search.placeholder = `Search ${formatCount(items.length)} commercial SKUs by part number, brand, or product...`;

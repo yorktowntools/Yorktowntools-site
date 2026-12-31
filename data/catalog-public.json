@@ -1,15 +1,15 @@
 {
   "currency": "USD",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "priceList": "commercial",
-  "readme": "Public sell prices only. Victory Series, Pyramex, Voltec, FastenMaster, and Aerosmith posted numbers are the posted commercial price. Tekton posted numbers live in data/tekton-public.json and must stay at exact MSRP. Jackery posted numbers live in data/jackery-public.json and must stay at exact MSRP. Pyramex posted numbers live in data/pyramex-public.json. Voltec posted numbers live in data/voltec-public.json. FastenMaster posted numbers live in data/fastenmaster-public.json. Aerosmith posted numbers live in data/aerosmith-public.json. Do not put cost, margin, supplier, or vendor details in this file. Add a newly cleared brand by appending brand and item rows. Leave price off any SKU that is not cleared for the public site.",
+  "readme": "Public sell prices only. Victory Series, Pyramex, Voltec, FastenMaster, and Aerosmith posted numbers are the posted commercial price. Tekton posted numbers live in data/tekton-public.json and must stay at exact MSRP. Jackery posted numbers live in data/jackery-public.json and are the posted commercial price. Pyramex posted numbers live in data/pyramex-public.json. Voltec posted numbers live in data/voltec-public.json. FastenMaster posted numbers live in data/fastenmaster-public.json. Aerosmith posted numbers live in data/aerosmith-public.json. Do not put cost, margin, supplier, or vendor details in this file. Add a newly cleared brand by appending brand and item rows. Leave price off any SKU that is not cleared for the public site.",
   "notices": {
     "localDelivery": "Local Delivery Only (No Shipping): Free delivery straight to your commercial jobsite, shop, or trailer across Hampton Roads and the Virginia Peninsula. Prices and availability are subject to change.",
     "priceChange": "Prices and availability are subject to change.",
     "voltecCopper": "Copper and wire pricing fluctuates monthly; Voltec prices and availability are subject to change.",
     "unpricedBrands": "Request a Quote: Not every brand on our 600+ line card shows live pricing online. Send your list to sales@yorktowntools.com or text (757) 940-5171 for fast commercial pricing and free local delivery.",
     "copperVolatility": "Copper Market Note: Copper prices move month to month. Buying cords or temp power in bulk for a jobsite run? Call or text (757) 940-5171 or click Request a Quote to confirm current volume pricing.",
-    "commercialRate": "Victory Series, Pyramex, Voltec, FastenMaster, and Aerosmith posted prices are the commercial price. Tekton and Jackery posted prices are exact MSRP. Account quotes are tailored to each account, except where a brand requires exact advertised MSRP."
+    "commercialRate": "Victory Series, Pyramex, Voltec, FastenMaster, Aerosmith, and Jackery posted prices are the commercial price. Tekton posted prices are exact MSRP. Account quotes are tailored to each account, except where a brand requires exact advertised MSRP."
   },
   "brandNoteTemplates": {
     "copperVolatility": {
@@ -65,7 +65,7 @@
       "priced": true,
       "category": "Portable Power",
       "page": "/shop.html?brand=jackery",
-      "pricingRule": "MAP_EXACT_MSRP",
+      "pricingRule": "COMMERCIAL",
       "catalogFile": "/data/jackery-public.json",
       "notes": []
     },

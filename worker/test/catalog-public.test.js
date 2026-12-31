@@ -254,20 +254,79 @@ function assertCompactCatalog(payload, blob, { brand, pricingRule, count, pictur
   assert.doesNotMatch(blob, /—/);
 }
 
-test("Jackery public catalog is exact MSRP with official image paths and no cost fields", () => {
+test("Jackery public catalog is commercial sell-price-only with official image paths and no cost fields", () => {
   assertCompactCatalog(jackeryPublic, jackeryPublicBlob, {
     brand: "Jackery",
-    pricingRule: "MAP_EXACT_MSRP",
+    pricingRule: "COMMERCIAL",
     count: 81,
     pictured: 72,
     unpictured: 9,
     imagePrefix: "https://cdn.shopify.com/s/files/1/0970/9262/",
     featuredNeedPhoto: true,
   });
+  const jackeryCatalog = JSON.parse(readFileSync(new URL("../../data/catalog/jackery.json", import.meta.url), "utf8"));
+  assert.deepEqual(jackeryCatalog, jackeryPublic);
+  assert.equal(catalog.brands.find((brand) => brand.id === "jackery").pricingRule, "COMMERCIAL");
+  const jackeryPrices = {
+    "21-0001-000292": 559,
+    "21-0001-000457": 589,
+    "21-0001-000445": 649,
+    "21-0001-000449": 749,
+    "21-0001-000450": 739,
+    "21-0001-000368": 949,
+    "21-0001-000301": 1199,
+    "21-0001-000266": 999,
+    "21-0001-000402": 1199,
+    "21-0001-000337": 1499,
+    "21-0001-000340": 1899,
+    "21-0001-000288": 3499,
+    "21-0008-000050": 999,
+    "21-0008-000034": 1499,
+    "21-0008-000024": 2899,
+    "21-0006-000117": 1299,
+    "21-0006-000144": 269,
+    "21-0002-000113": 299,
+    "21-0002-000063": 429,
+    "21-0001-000519": 702.5,
+    "21-0001-000518": 1069,
+    "21-0001-000544": 1609,
+  };
+  for (const [sku, price] of Object.entries(jackeryPrices)) {
+    assert.equal(jackeryPublic.items.find((row) => row[0] === sku)[4], price);
+  }
+  assert.equal(jackeryPublic.items.find((row) => row[0] === "21-0001-000274")[4], 449);
   assert.equal(jackeryPublic.items.find((row) => row[0] === "21-0001-000360")[4], 249);
   assert.equal(jackeryPublic.items.find((row) => row[0] === "21-0001-000274")[5], "");
+  assert.doesNotMatch(jackeryPublicBlob, /MAP_EXACT_MSRP|exact MSRP/i);
+  assert.doesNotMatch(shopHtml, /Jackery exact MSRP|Tekton or Jackery exact MSRP|Tekton and Jackery exact MSRP/);
+  assert.match(shopJs, /Power stations, solar generators, and Red Cross Series units at current commercial prices\./);
   assert.match(shopJs, /jackery-public\.json/);
   assert.match(shopHtml, /Jackery/);
+  assert.match(shopHtml, /Prices and availability are subject to change/);
+});
+
+test("Jackery bundle SKUs stay listed at price and require a call for availability", () => {
+  const callSkus = jackeryPublic.items
+    .map((row) => row[0])
+    .filter((sku) => String(sku).startsWith("60-") || sku === "21-0009-000182");
+  assert.equal(callSkus.length, 31);
+  assert.equal(Object.keys(jackeryPublic.availability).length, 31);
+  for (const sku of callSkus) {
+    assert.equal(jackeryPublic.availability[sku], "call");
+    const row = jackeryPublic.items.find((item) => item[0] === sku);
+    assert.equal(typeof row[4], "number");
+    assert.ok(row[4] > 0);
+  }
+  assert.equal(jackeryPublic.availability["21-0001-000266"], undefined);
+  assert.equal(jackeryPublic.items.find((row) => row[0] === "21-0009-000182")[4], 419);
+  assert.match(shopJs, /availability: payload\.availability\?\.\[row\[0\]\] \|\| ""/);
+  assert.match(shopJs, /Call for availability/);
+  assert.match(shopJs, /tel:\+17579405171/);
+  assert.match(shopJs, /\(757\) 940-5171/);
+  assert.match(shopJs, /if \(isCallForAvailability\(item\)\) return;/);
+  assert.match(shopJs, /isCallForAvailability\(current\)/);
+  assert.match(shopJs, /line\.brand === "Pyramex" \|\| line\.brand === "Jackery"/);
+  assert.match(shopJs, /current\.brand === line\.brand/);
 });
 
 test("FastenMaster public catalog is sell-price-only with official image paths", () => {
